@@ -69,4 +69,4 @@ References:
 
 The owner published the OAuth app and signed in again. Fresh consent was saved at 2026-11-17T20:51:56.479405+00:00. A subsequent explicit token refresh and real Search Console/Analytics report reads succeeded. Terminal `term_f9n4nygrhj` is closed and port 8765 was unexposed. The weekly Google report remains enabled for Mondays at 10:15 Europe/Nicosia. The client configuration and redirect URI remain available for future reauthorization; no new credentials are required.
 
-The runtime was migrated to `/home/andreas/.bb/thread-storage/spitakimou-assistant/business-ops` for archive safety. Run manual commands from its parent or use absolute paths. All four BB scripts use that root. Dashboard: `/plugins/spitakimou-assistant/dashboard`.
+The runtime was migrated to `/home/andreas/workspace/spitakimou-assistant/business-ops` for archive safety. Run manual commands from its parent or use absolute paths. All four BB scripts use that root. Dashboard: `/plugins/spitakimou-assistant/dashboard`.

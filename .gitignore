@@ -20,3 +20,12 @@
 **/reports/
 **/research/
 **/*.log
+**/backups/
+**/*.bundle
+**/*.gpg
+**/*.pem
+**/*.key
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/.pytest_cache/

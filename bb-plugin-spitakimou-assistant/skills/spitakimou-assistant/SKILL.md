@@ -4,7 +4,7 @@ description: Read Spitakimou's business dashboard, report history, website check
 ---
 
 The private dashboard is at `/plugins/spitakimou-assistant/dashboard` in BB.
-The assistant's durable data directory is `/home/andreas/.bb/thread-storage/spitakimou-assistant/business-ops`.
+The assistant's durable data directory is `/home/andreas/workspace/spitakimou-assistant/business-ops`.
 Do not use the old setup chat's disposable personal workspace.
 
 - `bb spitakimou-assistant status --json` reads metrics, report dates, website observations, pending connections and current schedules.
@@ -21,3 +21,5 @@ The four BB automation IDs and live state are visible through the status command
 Zoho Mail: use `bb spitakimou-assistant zoho check --json` for the live verification status and `zoho tools --json` for the selected tool schemas. The native `spitakimou_mail_read` tool supports status, schemas and selected read calls, with mutations blocked. The dashboard’s Connect Zoho Mail link starts an MCP OAuth/PKCE flow; callback requires matching state and browser cookie. OAuth credentials stay in the private `zoho-oauth.json` file. A saved URL is not proof of mailbox access: green requires an actual accounts read. After changing the URL, the credential watcher updates the state. Do not use the older Python discovery helper for OAuth-backed calls; the plugin’s MCP SDK transport maintains tokens.
 
 Zoho callback diagnostics: reports/zoho-callback-status.json contains only stage/reason and presence booleans. Never print callback query values, browser nonce or private state. The Connect link must use publicOrigin (HTTPS), matching the callback origin; relative links can lose the browser cookie when starting on another BB address.
+
+Migration and recovery: source repository `/home/andreas/workspace/spitakimou-assistant`, private GitHub remote `papas-coder/spitakimou-assistant`. Root RECOVERY.md documents `business-ops/backup.py create|verify|restore`, GPG encryption and manual retention. Backup archives, reports, config and credentials are excluded from Git. Keep the recovery passphrase independently; never print it. Off-machine encrypted runtime backup is unfinished. Preserve plugin ID/settings/KV by installing the new local path without uninstalling.

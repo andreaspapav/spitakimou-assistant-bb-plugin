@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-11-17",
-  "timezone": "Europe/Nicosia",
+  "capturedAt": "2026-11-17T23:03:15.947250+00:00",
   "automations": [
     {
       "id": "auto_--ltqcb56i0",
+      "projectId": "proj_personal",
       "name": "Spitakimou weekly Google SEO report",
       "enabled": true,
       "trigger": {
@@ -11,10 +11,34 @@
         "cron": "15 10 * * 1",
         "timezone": "Europe/Nicosia"
       },
-      "lastRunStatus": "succeeded"
+      "execution": {
+        "mode": "script",
+        "scriptFile": "google_weekly.6ad3ebef-9bde-48ac-a994-8c65b8b32e28.sh",
+        "interpreter": "sh",
+        "timeoutMs": 300000,
+        "env": {
+          "SPITAKIMOU_ROOT": "/home/andreas/workspace/spitakimou-assistant/business-ops"
+        },
+        "workingDirectory": {
+          "type": "path",
+          "path": "/home/andreas/workspace/spitakimou-assistant"
+        },
+        "storedScriptPath": "/home/andreas/.bb/plugins/automations/scripts/auto_--ltqcb56i0/google_weekly.6ad3ebef-9bde-48ac-a994-8c65b8b32e28.sh"
+      },
+      "origin": "agent",
+      "nextRunAt": 1795421700000,
+      "lastRunAt": null,
+      "runCount": 0,
+      "lastRunStatus": "succeeded",
+      "lastRunThreadId": null,
+      "lastError": null,
+      "createdAt": 1794947357959,
+      "updatedAt": 1794956461204,
+      "nextRunIso": "2026-11-23T08:15:00+00:00"
     },
     {
       "id": "auto_ictyrcqepoc",
+      "projectId": "proj_personal",
       "name": "Spitakimou three-day social reminder",
       "enabled": false,
       "trigger": {
@@ -22,10 +46,36 @@
         "cron": "0 10 * * *",
         "timezone": "Europe/Nicosia"
       },
-      "lastRunStatus": null
+      "execution": {
+        "mode": "script",
+        "scriptFile": "monitor.py",
+        "interpreter": "python3",
+        "timeoutMs": 60000,
+        "env": {
+          "SPITAKIMOU_ROOT": "/home/andreas/workspace/spitakimou-assistant/business-ops",
+          "SPITAKIMOU_MODE": "social",
+          "SPITAKIMOU_NOTIFY": "1"
+        },
+        "workingDirectory": {
+          "type": "path",
+          "path": "/home/andreas/workspace/spitakimou-assistant"
+        },
+        "storedScriptPath": "/home/andreas/.bb/plugins/automations/scripts/auto_ictyrcqepoc/monitor.py"
+      },
+      "origin": "agent",
+      "nextRunAt": null,
+      "lastRunAt": null,
+      "runCount": 0,
+      "lastRunStatus": null,
+      "lastRunThreadId": null,
+      "lastError": null,
+      "createdAt": 1794940016442,
+      "updatedAt": 1794956461527,
+      "nextRunIso": null
     },
     {
       "id": "auto_qqdf6jh17je",
+      "projectId": "proj_personal",
       "name": "Spitakimou weekly SEO spot checks",
       "enabled": true,
       "trigger": {
@@ -33,10 +83,36 @@
         "cron": "0 10 * * 1",
         "timezone": "Europe/Nicosia"
       },
-      "lastRunStatus": null
+      "execution": {
+        "mode": "script",
+        "scriptFile": "monitor.py",
+        "interpreter": "python3",
+        "timeoutMs": 240000,
+        "env": {
+          "SPITAKIMOU_ROOT": "/home/andreas/workspace/spitakimou-assistant/business-ops",
+          "SPITAKIMOU_MODE": "audit",
+          "SPITAKIMOU_NOTIFY": "1"
+        },
+        "workingDirectory": {
+          "type": "path",
+          "path": "/home/andreas/workspace/spitakimou-assistant"
+        },
+        "storedScriptPath": "/home/andreas/.bb/plugins/automations/scripts/auto_qqdf6jh17je/monitor.py"
+      },
+      "origin": "agent",
+      "nextRunAt": 1795420800000,
+      "lastRunAt": null,
+      "runCount": 0,
+      "lastRunStatus": null,
+      "lastRunThreadId": null,
+      "lastError": null,
+      "createdAt": 1794940016129,
+      "updatedAt": 1794956461847,
+      "nextRunIso": "2026-11-23T08:00:00+00:00"
     },
     {
       "id": "auto_has-45hptgu",
+      "projectId": "proj_personal",
       "name": "Spitakimou website availability",
       "enabled": true,
       "trigger": {
@@ -44,7 +120,32 @@
         "cron": "0 9,15,21 * * *",
         "timezone": "Europe/Nicosia"
       },
-      "lastRunStatus": "skipped"
+      "execution": {
+        "mode": "script",
+        "scriptFile": "monitor.py",
+        "interpreter": "python3",
+        "timeoutMs": 120000,
+        "env": {
+          "SPITAKIMOU_ROOT": "/home/andreas/workspace/spitakimou-assistant/business-ops",
+          "SPITAKIMOU_MODE": "health",
+          "SPITAKIMOU_NOTIFY": "1"
+        },
+        "workingDirectory": {
+          "type": "path",
+          "path": "/home/andreas/workspace/spitakimou-assistant"
+        },
+        "storedScriptPath": "/home/andreas/.bb/plugins/automations/scripts/auto_has-45hptgu/monitor.py"
+      },
+      "origin": "agent",
+      "nextRunAt": 1794985200000,
+      "lastRunAt": 1794942008563,
+      "runCount": 1,
+      "lastRunStatus": "skipped",
+      "lastRunThreadId": null,
+      "lastError": null,
+      "createdAt": 1794940015817,
+      "updatedAt": 1794956462169,
+      "nextRunIso": "2026-11-18T07:00:00+00:00"
     }
   ]
 }

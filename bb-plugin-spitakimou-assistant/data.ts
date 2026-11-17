@@ -1,7 +1,7 @@
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
 type Data = Record<string, any>;
-export const DEFAULT_ROOT = '/home/andreas/.bb/thread-storage/spitakimou-assistant/business-ops';
+export const DEFAULT_ROOT = '/home/andreas/workspace/spitakimou-assistant/business-ops';
 export async function readJson(root: string, name: string): Promise<Data | null> {
   try {
     const path = join(root, name), stat = await lstat(path);

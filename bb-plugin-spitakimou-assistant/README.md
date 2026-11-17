@@ -9,3 +9,7 @@ The default data directory is the durable sibling `business-ops` directory. The 
 Google reports appear automatically each Monday. The dashboard polls while open; Refresh view reloads saved data without spending Google quota. Schedule state is read from BB on each refresh. `Setup & connections` shows verified Google/Zoho access and the pending Metricool connection. The persistent assistant root contains PLAN.md and RECOVERY.md for remaining work and recovery.
 
 Validation: `node --experimental-strip-types --test data.test.ts zoho.test.ts`, `node_modules/.bin/tsc --noEmit`, `bb plugin build` and live plugin CLI/RPC/browser checks. No external services were purchased and no customer messages or social posts were sent.
+
+## Operating location and recovery
+
+Source: `/home/andreas/workspace/spitakimou-assistant`; runtime: its sibling `business-ops/`. Private source remote: https://github.com/papas-coder/spitakimou-assistant. See the root RECOVERY.md for GPG backup/restore commands, dependency rebuilds, stored-script refresh and retention. Local backups are excluded from Git; off-machine runtime backup remains unfinished.

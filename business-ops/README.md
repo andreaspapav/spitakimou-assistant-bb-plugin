@@ -104,7 +104,7 @@ Use actual published timestamps and the upcoming queue to explain reminders. A p
 
 ## Durable runtime and archive safety
 
-All active scripts, reports, config, virtual environment and private credentials live at `/home/andreas/.bb/thread-storage/spitakimou-assistant/business-ops`, independently of the setup chat’s managed personal workspace. All four script automations use this root and its durable working directory. Their stored monitor copies have been refreshed. The dashboard source is the durable sibling `bb-plugin-spitakimou-assistant`; read receipts use plugin KV. Archiving the setup chat must not remove this runtime. The dashboard loads fixed report paths and never serves credential files.
+All active scripts, reports, config, virtual environment and private credentials live at `/home/andreas/workspace/spitakimou-assistant/business-ops`, independently of the setup chat’s managed personal workspace. All four script automations use this root and its durable working directory. Their stored monitor copies have been refreshed. The dashboard source is the durable sibling `bb-plugin-spitakimou-assistant`; read receipts use plugin KV. Archiving the setup chat must not remove this runtime. The dashboard loads fixed report paths and never serves credential files.
 
 ## Latest account details
 

@@ -24,10 +24,10 @@ The existing SEO summaries are generated from fixed rules. Scheduled model-led b
 
 ### 1. Protect and document the installation
 
-- Keep plugin code and business data outside the setup chat workspace.
-- Create a local Git checkpoint for source, operating scripts and these documents, excluding private data and credentials.
-- Export a portable source bundle and document restoration.
-- Set up an off-machine copy of source and a separate encrypted backup of private runtime data. Destination and encryption-key ownership still need to be chosen.
+- Migrated source and runtime to `/home/andreas/workspace/spitakimou-assistant`; the original source checkpoint is preserved. The old installation is retained only for rollback.
+- Private source remote: `https://github.com/papas-coder/spitakimou-assistant`. Credentials, runtime config, reports, dependencies and backups are excluded.
+- Local portable Git bundle plus GPG-encrypted runtime/BB snapshots: `backups/`. `business-ops/backup.py` verifies source restoration, decryption, file hashes and database integrity.
+- Source is backed up to private GitHub. Encrypted runtime backup remains local: an off-machine encrypted copy is UNFINISHED. The owner chose a passphrase entered through BB’s secure form; it must be saved separately in their password manager. See RECOVERY.md for status and commands.
 - Completion: source can be restored from the bundle; data and credentials have a verified off-machine recovery route. A local checkpoint alone does not complete disaster recovery.
 
 ### 2. Finish the remaining account connection
