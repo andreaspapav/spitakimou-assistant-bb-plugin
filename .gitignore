@@ -1,0 +1,22 @@
+# Default deny: version only the explicitly allowed source locations below.
+/*
+!/.gitignore
+!/PLAN.md
+!/RECOVERY.md
+!/schedule-inventory.json
+!/bb-plugin-spitakimou-assistant/
+!/business-ops/
+/business-ops/*
+!/business-ops/*.py
+!/business-ops/*.sh
+!/business-ops/*.md
+!/business-ops/requirements-google.lock.txt
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/.env*
+**/private/
+**/reports/
+**/research/
+**/*.log

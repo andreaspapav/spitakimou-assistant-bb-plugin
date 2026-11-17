@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-11-17",
+  "timezone": "Europe/Nicosia",
+  "automations": [
+    {
+      "id": "auto_--ltqcb56i0",
+      "name": "Spitakimou weekly Google SEO report",
+      "enabled": true,
+      "trigger": {
+        "triggerType": "schedule",
+        "cron": "15 10 * * 1",
+        "timezone": "Europe/Nicosia"
+      },
+      "lastRunStatus": "succeeded"
+    },
+    {
+      "id": "auto_ictyrcqepoc",
+      "name": "Spitakimou three-day social reminder",
+      "enabled": false,
+      "trigger": {
+        "triggerType": "schedule",
+        "cron": "0 10 * * *",
+        "timezone": "Europe/Nicosia"
+      },
+      "lastRunStatus": null
+    },
+    {
+      "id": "auto_qqdf6jh17je",
+      "name": "Spitakimou weekly SEO spot checks",
+      "enabled": true,
+      "trigger": {
+        "triggerType": "schedule",
+        "cron": "0 10 * * 1",
+        "timezone": "Europe/Nicosia"
+      },
+      "lastRunStatus": null
+    },
+    {
+      "id": "auto_has-45hptgu",
+      "name": "Spitakimou website availability",
+      "enabled": true,
+      "trigger": {
+        "triggerType": "schedule",
+        "cron": "0 9,15,21 * * *",
+        "timezone": "Europe/Nicosia"
+      },
+      "lastRunStatus": "skipped"
+    }
+  ]
+}
