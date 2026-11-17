@@ -35,7 +35,7 @@ The ignored install scripts are unnecessary for the current source tests/build (
 
 ## Encrypted local backups
 
-`business-ops/backup.py` uses established GPG symmetric AES-256 encryption. The owner supplies the recovery passphrase via BB's secure form and must keep a copy in a password manager or another independent location. Never commit, print, or store the only recovery key beside the backup. A temporary `.env.backup-recovery` file is excluded from Git and is removed after successful verification and confirmation that the owner saved the passphrase separately.
+`business-ops/backup.py` uses established GPG symmetric AES-256 encryption. The owner supplied the recovery passphrase via BB's secure form and confirmed a separate copy was saved in their password manager or another independent location. Never commit, print, or store the only recovery key beside the backup. A temporary `.env.backup-recovery` file is excluded from Git and is removed after successful verification and confirmation that the owner saved the passphrase separately.
 
 From the repository root, with reviewed source committed:
 
@@ -72,3 +72,5 @@ Retention: create a backup after connection/configuration changes and before upg
 Migration validation: 13 Node tests and 33 Python tests passed; TypeScript `tsc --noEmit` and plugin build passed. Local source plugin is running. Dashboard overview, report inbox and historical report rendered in a real browser. Existing report content and read state matched the pre-migration data. Google Search Console/Analytics report queries and Zoho's account read succeeded without new sign-in. All four automation IDs, cron/timezones, enabled/paused states, next-run times and notification environment settings were preserved; stored copies were refreshed and checked. The social reminder remains paused. No customer messages, social posts or Google settings were changed.
 
 The private GitHub source remote is an off-machine source copy once pushed. **Encrypted runtime off-machine backup remains unfinished**: no authorized destination has been identified. Local source and encrypted runtime backups protect against accidental edits, not loss of this machine. Full disaster recovery requires a verified off-machine runtime copy and a usable independently held recovery key. Neither local decryption nor GitHub source alone proves full disaster recovery.
+
+Local recovery drill completed 2026-11-17T23:05Z: the source bundle cloned to a temporary directory with an identical HEAD; GPG decrypted all 69 runtime/BB files and their hashes matched the manifest; both SQLite snapshots passed integrity checks. The explicit restore command also extracted to a separate temporary directory, verified all hashes and mode-600 Google/Zoho credentials, then removed the temporary data. See the latest `backups/verified-*.json` receipt for the exact archive and checksum. The temporary passphrase file was removed after owner confirmation of a separate saved copy.
