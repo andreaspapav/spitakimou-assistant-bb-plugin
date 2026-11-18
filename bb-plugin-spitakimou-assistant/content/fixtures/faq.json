@@ -1,0 +1,12 @@
+{
+  "family":"faq",
+  "objective":"Synthetic fixture to test reusable Greek typography",
+  "language":"el",
+  "platforms":["instagram"],
+  "headline":"Συνθετικό παράδειγμα ερώτησης",
+  "caption":"Illustrative fixture only. This is not a customer question.",
+  "cta":"Δείτε περισσότερα",
+  "sources":[],
+  "sourceState":"illustrative",
+  "slides":[{"headline":"Πώς οργανώνω την αναζήτησή μου;","body":"Ξεκινήστε με μια περιοχή και καταγράψτε όσα χρειάζεστε από το επόμενο σπίτι σας.","footnote":"Συνθετικό θέμα για έλεγχο σχεδίασης."}]
+}

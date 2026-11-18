@@ -84,3 +84,17 @@ Google and current mail access are read-only. No customer email has been sent an
 
 - Google Search Console metrics: https://support.google.com/webmasters/answer/7042828?hl=en
 - Ahrefs Site Explorer scope: https://ahrefs.com/site-explorer
+
+## Social content deliverable 1 · 18 November 2026
+
+Implemented the draft-creation foundation, separately from publishing:
+
+- Versioned visual kit, unchanged live wordmark, self-hosted Greek/English Commissioner/Manrope fonts with OFL notices, tokens, asset provenance and caption guidance in `bb-plugin-spitakimou-assistant/content/BRAND.md`.
+- Six HTML/CSS template families: listing, tutorial, feature, article, dated news and FAQ. Portrait PNG rendering, configurable canvas dimensions, ordered carousels, source-review stamps, minimum font sizes, contrast checks and explicit overflow/missing-image errors. Original listing photos are contained without feature alteration; tutorials use fresh website captures.
+- Typed structured drafts with stable UUIDs/revisions, source checks, intended accounts, editable text, unchanged asset/checksum references and exact per-render snapshots. Runtime under ignored `business-ops/content/`; source/templates/synthetic fixtures only in Git.
+- Mobile-friendly Content gallery and stable draft detail routes, caption/source/asset review, editing, slide order controls, save/regenerate, persistence across reload and previous-preview retention on errors. Project and BB CLI commands documented in `CONTENT.md` and the operating skill.
+- Six sourced bilingual examples (eight slides): a currently advertised property listing, two-step website tutorial, Greek filters feature, actual home-wishlist article, CBN's dated Q2 2026 property-price brief, and Greek translation of a genuine website FAQ. Listing availability means visibly advertised on the checked date; confirm with agency before future publication. Agency photograph reuse rights remain to be confirmed for future public social use.
+
+Verification includes focused persistence, concurrency, path/symlink, source-data, text-fit, Unicode, multi-slide, failure-recovery and contrast tests, existing connection/monitor tests, TypeScript, plugin build and actual desktop/mobile browser checks. Deployment preserves the installed plugin ID/settings/KV and all existing account connections. No OAuth scope, automation state or stored reminder script is changed by this deliverable.
+
+Remaining: owner reviews the visual direction/examples; future deliverables define approval enforcement, refresh checks before publishing, verified destination bindings, Metricool write permissions and publishing/scheduling, recurring generation, video/reels and performance analysis. Existing reminder history-coverage and off-machine runtime-backup limitations remain open.

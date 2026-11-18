@@ -7,7 +7,8 @@
     "jsx": "react-jsx",
     "lib": [
       "ES2022",
-      "DOM"
+      "DOM",
+      "DOM.Iterable"
     ],
     "types": [
       "node"
@@ -22,11 +23,7 @@
     "allowImportingTsExtensions": true
   },
   "include": [
-    "server.ts",
-    "app.tsx",
-    "data.ts",
-    "data.test.ts",
-    "zoho.ts",
-    "zoho.test.ts"
+    "*.ts",
+    "*.tsx"
   ]
 }
