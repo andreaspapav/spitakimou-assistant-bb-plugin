@@ -18,7 +18,7 @@ const now=()=>new Date().toISOString();
 function errorText(error:unknown){return error instanceof Error?error.message.slice(0,600):'Request failed. Retry the check.';}
 export class Publisher {
  db:PublishingDB;store:ContentStore;delivery:MediaDelivery;connectionUrl:string;provider:Provider;
- constructor(root:string,provider:Provider,delivery:MediaDelivery=new TigrisDelivery(root),connectionUrl=''){this.db=new PublishingDB(root);this.store=new ContentStore(root);this.provider=provider;this.delivery=delivery;this.connectionUrl=connectionUrl;}
+ constructor(root:string,provider:Provider,delivery:MediaDelivery=new TigrisDelivery(async()=>null),connectionUrl=''){this.db=new PublishingDB(root);this.store=new ContentStore(root);this.provider=provider;this.delivery=delivery;this.connectionUrl=connectionUrl;}
  close(){this.db.close();}
  async snapshot(id:string){
   const d=await this.store.get(id),intent=this.db.get<Intent>('intent',id);const issues=sourceWarnings(d.input);let at='';
