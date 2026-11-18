@@ -8,7 +8,7 @@ import {experimental_scanPublicSdkOnly} from '@get-bb/plugin-sdk/testing';
 import {fileURLToPath} from 'node:url';
 
 test('plugin uses the public SDK and declared React runtime',()=>{
-  const result=experimental_scanPublicSdkOnly(fileURLToPath(new URL('.',import.meta.url)),{allow:[/^puppeteer-core$/,/^react$/,/^@modelcontextprotocol\/sdk\/client\/(index|auth|streamableHttp)\.js$/]});
+  const result=experimental_scanPublicSdkOnly(fileURLToPath(new URL('.',import.meta.url)),{allow:[/^@aws-sdk\/(client-s3|s3-request-presigner)$/,/^puppeteer-core$/,/^react$/,/^@modelcontextprotocol\/sdk\/client\/(index|auth|streamableHttp)\.js$/]});
   assert.deepEqual(result.violations,[]);
   assert.deepEqual(result.privateDependencies,[]);
 });

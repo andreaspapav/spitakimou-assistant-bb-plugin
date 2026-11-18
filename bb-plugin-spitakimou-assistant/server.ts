@@ -5,6 +5,11 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { DEFAULT_ROOT, loadDashboard, readReport } from './data';
 import {ZohoConnection,ZohoCallbackError,authorizationUrls} from './zoho';
+import {Publisher} from './publishing';
+import {PublishingConnection,publishingConnectionUrls} from './publishing-connection';
+import {MetricoolPublisher} from './publishing-provider';
+import {intentSchema,reviewSchema} from './publishing-schema';
+import {assertOwnerBrowser,issueReviewToken,consumeReviewToken} from './owner-review';
 import {ContentStore} from './content-store';
 import {renderDraft} from './content-render';
 import {draftSchema,draftInputSchema,assetSchema,uuid} from './content-schema';
@@ -20,6 +25,12 @@ const dashboardSchema=z.object({zohoStartUrl:z.string().url(),updatedAt:z.string
   connections:z.array(z.object({id:z.string(),name:z.string(),ready:z.boolean(),detail:z.string(),next:z.string(),statusLabel:z.string().optional()})),warnings:z.array(z.string()),
   schedules:z.array(z.object({id:z.string(),name:z.string(),enabled:z.boolean(),cron:z.string(),timezone:z.string(),nextRunAt:z.number().nullable(),lastRunStatus:str}))});
 export const rpcContract=defineRpcContract({
+  publishing_review:{input:z.object({id:uuid}).strict(),output:reviewSchema},
+  publishing_plan:{input:intentSchema,output:reviewSchema},
+  publishing_submit:{input:z.object({id:uuid,version:z.string().regex(/^[a-f0-9]{64}$/)}).strict(),output:reviewSchema},
+  publishing_cancel:{input:z.object({id:uuid,version:z.string()}).strict(),output:reviewSchema},
+  publishing_pause:{input:z.object({paused:z.boolean()}).strict(),output:z.object({paused:z.boolean()})},
+  publishing_reconcile:{input:z.null(),output:z.object({ok:z.boolean()})},
   content_list:{input:z.null(),output:z.object({drafts:z.array(draftSchema),errors:z.array(z.string())})},
   content_get:{input:z.object({id:uuid}).strict(),output:draftSchema},
   content_save:{input:z.object({id:uuid.optional(),revision:z.number().int().positive().optional(),input:draftInputSchema}).strict(),output:draftSchema},
@@ -34,6 +45,12 @@ export default async function plugin(bb:BbPluginApi){
   bb.agents.configure(projectAgentConfiguration);
   const settings=bb.settings.define({businessOpsRoot:{type:'string',label:'Assistant data directory',default:DEFAULT_ROOT},publicOrigin:{type:'string',label:'Public BB origin for Zoho sign-in',default:'https://papas.getbb.app'}});
   const zoho=new ZohoConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('changed',{}));
+  const publishingConnection=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('content-changed',{}));
+  bb.onDispose(()=>publishingConnection.dispose());
+  const publishingReads=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>{},undefined,'read');
+  bb.onDispose(()=>publishingReads.dispose());
+  async function withPublisher<T>(fn:(publisher:Publisher)=>Promise<T>|T):Promise<T>{const config=await settings.get();const publisher=new Publisher(config.businessOpsRoot,new MetricoolPublisher(publishingConnection,{readTool:async(name,args)=>await publishingConnection.ready()?publishingConnection.call(name,args):publishingReads.call(name,args)}),undefined,publishingConnectionUrls(config.publicOrigin).start);try{return await fn(publisher);}finally{publisher.close();}}
+  async function changed<T>(fn:(publisher:Publisher)=>Promise<T>|T){const result=await withPublisher(fn);bb.realtime.publish('content-changed',{});return result;}
   bb.onDispose(()=>zoho.dispose());
   const run=promisify(execFile);
   async function schedules(){try{
@@ -47,6 +64,12 @@ export default async function plugin(bb:BbPluginApi){
   }
   const content=async()=>new ContentStore((await settings.get()).businessOpsRoot);
   bb.rpc.register(rpcContract,{
+    publishing_review:({id})=>withPublisher(p=>p.review(id)),
+    publishing_plan:input=>changed(p=>p.plan(input)),
+    publishing_submit:({id,version})=>changed(p=>p.submit(id,version)),
+    publishing_cancel:({id,version})=>changed(async p=>{p.cancel(id,version);return p.review(id);}),
+    publishing_pause:({paused})=>changed(p=>p.pause(paused)),
+    publishing_reconcile:()=>changed(p=>p.reconcile()),
     content_list:async()=> (await content()).list(),
     content_get:async({id})=> (await content()).get(id),
     content_assets:async()=> (await content()).assets(),
@@ -57,10 +80,19 @@ export default async function plugin(bb:BbPluginApi){
       await bb.storage.kv.set('readReports',[id,...read.filter(x=>x!==id)].slice(0,90));bb.realtime.publish('changed',{});return {ok:true};}});
   bb.cli.register({name:'spitakimou-assistant',summary:'Read the Spitakimou dashboard and saved SEO reports',commands:[
     {name:'content',summary:'List, inspect, save or render content drafts',usage:'bb spitakimou-assistant content list|get ID|save --input-json JSON|render ID --revision N'},
+    {name:'publishing',summary:'Review status or submit an owner-approved exact version; agents cannot approve',usage:'bb spitakimou-assistant publishing review ID|plan --input-json JSON|submit ID VERSION|reconcile'},
     {name:'status',summary:'Dashboard data',usage:'bb spitakimou-assistant status [--json]'},
     {name:'report',summary:'Read a saved report',usage:'bb spitakimou-assistant report YYYY-MM-DD [--json]'},
     {name:'zoho',summary:'Verify mailbox access or list selected tools',usage:'bb spitakimou-assistant zoho check|tools --json'}],
     async run(argv){const args=argv.filter(x=>x!=='--json');
+      if(args[0]==='publishing'){let value;
+        if(args[1]==='review')value=await withPublisher(p=>p.review(args[2]));
+        else if(args[1]==='plan'){const at=args.indexOf('--input-json');if(at<0||!args[at+1]||args[at+1].length>5000)throw new Error('Supply --input-json with id, revision, localTime and destinations.');value=await changed(p=>p.plan(JSON.parse(args[at+1])));}
+        else if(args[1]==='submit')value=await changed(p=>p.submit(args[2],args[3]));
+        else if(args[1]==='reconcile')value=await changed(p=>p.reconcile());
+        else throw new Error('Use publishing review|plan|submit|reconcile. Owner approval is available only in the dashboard.');
+        return {exitCode:0,stdout:JSON.stringify(value)};
+      }
       if(args[0]==='content'){const store=await content();let value;
         if(args[1]==='list')value=await store.list();
         else if(args[1]==='get')value=await store.get(args[2]);
@@ -81,6 +113,15 @@ export default async function plugin(bb:BbPluginApi){
       if(!input.tool)throw new Error('Choose a Mail read tool first.');
       return JSON.stringify(await zoho.readTool(input.tool,input.arguments??{}));
     }catch{return {content:[{type:'text',text:'Zoho Mail could not complete this read. Check the connection in the Spitakimou dashboard.'}],isError:true};}}});
+  // Review nonces bind the browser confirmation to the exact saved version. They are
+  // single-use, expire after ten minutes, and never enter agent CLI/RPC interfaces.
+  bb.http.route('POST','/content/review-token',async c=>{try{assertOwnerBrowser(c.req.header('origin'),c.req.header('sec-fetch-site'),c.req.url,(await settings.get()).publicOrigin);const input=z.object({id:uuid,version:z.string().regex(/^[a-f0-9]{64}$/)}).strict().parse(await c.req.json());const token=await withPublisher(p=>issueReviewToken(p,input.id,input.version));c.header('Cache-Control','no-store');c.header('Set-Cookie',`spitakimou_review=${token}; Path=/api/v1/plugins/spitakimou-assistant/http/content; HttpOnly; SameSite=Strict; Max-Age=600${c.req.header('origin')?.startsWith('https:')?'; Secure':''}`);return c.json({token});}catch(e){return c.json({error:e instanceof Error?e.message:'Owner review failed'},400);}});
+  bb.http.route('POST','/content/approve',async c=>{try{assertOwnerBrowser(c.req.header('origin'),c.req.header('sec-fetch-site'),c.req.url,(await settings.get()).publicOrigin);const input=z.object({id:uuid,version:z.string().regex(/^[a-f0-9]{64}$/),token:z.string().regex(/^[a-f0-9]{64}$/),rightsNote:z.string().min(20).max(1000),confirmed:z.literal(true)}).strict().parse(await c.req.json());const cookie=(c.req.header('cookie')??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('spitakimou_review='))?.slice(18);const result=await changed(async p=>{consumeReviewToken(p,input.id,input.version,input.token,cookie??'');return p.approve(input.id,input.version,input.rightsNote);});return c.json(result);}catch(e){return c.json({error:e instanceof Error?e.message:'Approval failed.'},400);}});
+  bb.http.route('GET','/metricool-publishing/start',async c=>{try{const result=await publishingConnection.begin();c.header('Cache-Control','no-store');c.header('Set-Cookie',`spitakimou_publishing_browser=${result.browser}; Path=/api/v1/plugins/spitakimou-assistant/http/metricool-publishing; HttpOnly; Secure; SameSite=Lax; Max-Age=900`);return c.redirect(result.url,303);}catch{return c.text('Publishing sign-in could not start. Existing read connection is unchanged.',502);}});
+  bb.http.route('GET','/metricool-publishing/callback',async c=>{c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');const cookie=(c.req.header('cookie')??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('spitakimou_publishing_browser='))?.split('=')[1]??'';c.header('Set-Cookie','spitakimou_publishing_browser=; Path=/api/v1/plugins/spitakimou-assistant/http/metricool-publishing; HttpOnly; Secure; SameSite=Lax; Max-Age=0');try{await publishingConnection.callback(c.req.query('state')??'',cookie,c.req.query('code')??'',!!c.req.query('error'));return c.redirect('/plugins/spitakimou-assistant/dashboard/content',303);}catch{return c.text('Publishing authorization failed. Retry from Content studio; your existing read connection is retained.',400);}});
+  bb.background.schedule('content-publication-reconcile','*/5 * * * *',async()=>{await changed(p=>p.reconcile());});
+  // Startup recovery also runs without an open chat; it never creates new provider posts.
+  bb.background.service('content-publication-recovery',{async start(signal){if(!signal.aborted)await changed(p=>p.reconcile());}});
   bb.http.route('GET','/content/preview',async c=>{
     c.header('Cache-Control','private, no-store');c.header('X-Content-Type-Options','nosniff');
     try{const bytes=await (await content()).preview(c.req.query('id')??'',c.req.query('renderId')??'',Number(c.req.query('index')??'invalid'));c.header('Content-Type','image/png');return c.body(new Uint8Array(bytes));}catch{return c.text('Preview unavailable. Regenerate this draft.',404);}

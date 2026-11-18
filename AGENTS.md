@@ -27,7 +27,7 @@ Layout HTML is in `content-render.ts`, feed-image styles in `content/templates/f
 
 ## Current scope and source quality
 
-The implemented content workflow creates, saves, edits and previews private drafts. Approval enforcement, publishing, scheduling, recurring generation, Reels/video and performance analysis remain future deliverables. Do not enable automations, call Metricool writes or change OAuth scopes as part of draft/template work. A future explicit user instruction may authorize a later deliverable; do not treat a loaded skill as that authorization.
+The content workflow supports drafts, exact-version owner approval and guarded Metricool scheduling with durable per-platform reconciliation. Read CONTENT.md before publishing work. Agents must never grant live owner approval or bypass uncertain jobs; only submit an explicitly owner-approved content ID/digest. Recurring generation, Reels/video and performance analysis remain future deliverables. Do not enable automations, call Metricool writes or change OAuth scopes as part of draft/template work. A future explicit user instruction may authorize a later deliverable; do not treat a loaded skill as that authorization.
 
 Use real, unchanged property photographs and current website screenshots. Verify listing facts/price against the live website and preserve VAT/agency caveats. News needs a credible source and publication date. FAQs must be a genuine published question or an explicitly labelled suggested topic. Never fabricate customer questions, quotations, statistics or property features. Keep asset credits and rights notes; advertising a property publicly does not by itself establish social reuse rights.
 

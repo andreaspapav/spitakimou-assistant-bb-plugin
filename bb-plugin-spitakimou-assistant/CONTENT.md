@@ -2,7 +2,7 @@
 
 Open `/plugins/spitakimou-assistant/dashboard/content`. Gallery cards open stable `/content/<UUID>` detail paths. There are six template families, editable slides in array order, captions, objectives, languages, intended accounts, provenance, source status and finished PNG previews. Saved input is retained even when rendering fails. Save & regenerate saves changes before rendering; failures retain the previous preview and mark it outdated. Refresh/reload reads persisted drafts, not browser storage.
 
-This deliverable creates drafts only. No approve/schedule/publish controls, Metricool writes, OAuth changes or generation schedules are implemented. Existing connection transports, reminders and report jobs remain separate. Intended accounts are draft metadata, not a publishing destination binding.
+Content studio now supports owner approval and guarded Metricool scheduling. Draft generation/rendering never approves or submits content. Recurring generation, video and performance analysis remain outside this deliverable. Existing reminders, report jobs and read connections are retained. See the publishing operating guide below.
 
 ## Agent commands
 
@@ -45,7 +45,7 @@ The abbreviated JSON above is descriptive, not a runnable payload: use the compl
 
 ## Checks and failure states
 
-Sources have URL, optional ID, label, publication date where applicable, note and `checkedAt`. `verified` needs a checked source; verified news needs a publication date. Edits to verified input become `needs-review` until sources are explicitly checked again. The dashboard's record-check action timestamps the user's declared check; it does not fetch or fact-check a page. Never click it without doing the check. Source age is surfaced at 24 hours for listings, 72 hours for news and 30 days for other content. `needs-source`, `illustrative` and `needs-review` drafts remain editable/renderable but receive a visible review stamp. These are quality labels, not approval enforcement.
+Sources have URL, optional ID, label, publication date where applicable, note and `checkedAt`. `verified` needs a checked source; verified news needs a publication date. Edits to verified input become `needs-review` until sources are explicitly checked again. The dashboard's record-check action timestamps the user's declared check; it does not fetch or fact-check a page. Never click it without doing the check. Source age is surfaced at 24 hours for listings, 72 hours for news and 30 days for other content. `needs-source`, `illustrative` and `needs-review` drafts remain editable/renderable but receive a visible review stamp. The publishing server blocks these states, stale sources, illustrative media, missing/damaged assets and outdated/failed renders. Checks must also remain fresh at the proposed publishing time.
 
 The renderer embeds logo, fonts and raster assets into HTML, blocks network requests and scripts through CSP, measures text and shrinks only to minimum sizes. Overlong copy produces a slide-specific error. Current typography is tested for intended contrast pairs. All property features remain in the original photograph; media is never enhanced or generated. Different aspect ratios fit without stretching; purpose-built future formats will need new layouts.
 
@@ -92,3 +92,62 @@ Keep field bindings, asset-kind validation, `data-fit` / `data-min` hooks, visib
 Feed CSS, colours and embedded brand assets are read from disk during rendering, so subsequent renders pick up those source changes. Rendering-code or dashboard-code changes require rebuilding/reloading the installed plugin. Even a CSS-only redesign should pass relevant rendering checks and visual review before the owner uses it. Store new asset origins/licences alongside the brand kit.
 
 Use isolated runtime storage for synthetic layout trials (`--root /tmp/...`), or deliberately regenerate selected saved review drafts within the user's task. Review all affected families in Greek and English with long/short headlines, different prices, optional fields, photo aspect ratios and multi-slide order. Run the relevant render/persistence tests, TypeScript and plugin build; verify changed dashboard flows in a browser at desktop/mobile sizes. A 9:16 canvas currently letterboxes the portrait composition: create a dedicated layout with appropriate safe areas before describing it as Story-ready. Video/Reels output is not implemented.
+
+
+## Approval, scheduling and publishing · 18 November 2026
+
+The owner opens a saved draft, saves a publishing plan in **Europe/Nicosia**, then opens **Review final version**. The review shows every final PNG in slide order, byte SHA-256 hashes, exact caption, verified account IDs, source checks and rights evidence. The owner records the rights basis for all original images, the logo and fonts and confirms the exact version. Approval alone makes no provider request. Resume new submissions if paused, then submit the approved version. Status is separate for each destination.
+
+An approval digest includes the entire draft input/revision, render ID, ordered PNG byte hashes, unchanged original asset metadata/checksums, destination bindings and schedule. Caption, slide order, original media/provenance, sources, time, accounts, revision or render changes invalidate it. Missing/stale sources and a time less than five minutes away block approval and submission. A listing's sources expire after 24 hours, news after 72 hours, other sources after 30 days; the source check must also be fresh at publication. Illustrative content/media never publishes. Rights evidence is an owner declaration, not an automatic copyright determination.
+
+Approval exists only in the authenticated owner dashboard HTTP flow, with same-origin browser checks, an HttpOnly cookie and a single-use ten-minute nonce bound to the content ID and digest. There is no approval CLI, RPC or agent tool. The BB instance is a single-owner, full-trust environment: these controls prevent accidental generation/rendering approval and cross-site requests; they do not sandbox trusted plugins or an agent with filesystem access. **Agents must never create approval records, use browser automation to approve live content, or treat a build request/sample draft as permission to publish.** Ask the owner to approve the concrete review in the dashboard. A new time/version requires fresh owner approval.
+
+### Agent operations
+
+```sh
+bb spitakimou-assistant publishing review UUID --json
+bb spitakimou-assistant publishing plan --input-json '{"id":"UUID","revision":1,"localTime":"2026-11-19T18:00","destinations":[{"platform":"instagram","accountId":"spitakimou.cy"},{"platform":"facebook","accountId":"100968922499497"}]}' --json
+# Only after explicit owner approval of this digest in the dashboard:
+bb spitakimou-assistant publishing submit UUID EXACT_64_CHARACTER_VERSION --json
+bb spitakimou-assistant publishing reconcile --json
+```
+
+UUID and version above are placeholders; get current values from `content get` and `publishing review`. Narrow RPCs mirror review/plan/submit/reconcile and expose pause/local cancellation for the owner controls. They never accept arbitrary provider payloads, file paths or destination IDs. The server rechecks the digest, freshness, pause and live brand bindings before the write. Existing generation/render commands cannot grant approval. Never call the underlying non-idempotent Metricool MCP write directly.
+
+### Authorization and account bindings
+
+Live discovery on 18 November exposed `createScheduledPost`, `getScheduledPosts`, brand/analytics reads and review/update tools. No delete/cancel tool is exposed. The application only enables the narrow creation operation through approved jobs; no generic write tool is registered. Verified brand: `8183987`, label `spitakimou.cy`; Instagram `spitakimou.cy`, Facebook Page `100968922499497`. Both original read and publishing authorizations are checked against these bindings before scheduling.
+
+**Connect publishing** starts separate PKCE/browser-bound OAuth requesting `mcp:read mcp:write`. The existing `metricool-oauth.json` read connection is retained. Publishing tokens/client/refresh state live only in ignored `private/metricool-publishing-oauth.json`; inventory/status files are private runtime reports. OAuth consent must be completed by the owner. Do not print authorization files, callback queries or tokens. Advertised tools do not prove write consent; a scheduling attempt remains blocked until write scope is recorded.
+
+### Approved media delivery
+
+Local runtime files remain the originals. Metricool's MCP requires publicly fetchable direct image URLs, so private BB previews are unsuitable. `publishing-media.ts` uses the authorized existing Tigris **spitakimou-develop** bucket. Private configuration is `private/publishing-media.json` with endpoint, bucket, region, accessKeyId and secretAccessKey; the current endpoint is `https://fly.storage.tigris.dev`, region `auto`. Never put this file or signed URLs into Git or chat.
+
+Only owner-approved rendered PNGs are copied to `spitakimou-content-approved/<content UUID>/<approval digest>/<slide>-<sha256>.png`. Uploads explicitly use private ACLs, never change the bucket policy and never expose drafts, originals or arbitrary paths. Before sending anything to Metricool, the server checks that unsigned access is denied and fetches each seven-day, object-scoped, read-only presigned URL without credentials, comparing every byte hash with the approval. A public bucket policy that overrides privacy blocks submission; configure a private prefix/bucket policy before retrying. No live upload has been used to test the implementation.
+
+Scheduling is deliberately limited to **six days ahead** so a seven-day S3 link lasts beyond the proposed publishing time. This avoids assuming that Metricool imports every asset immediately. URL regeneration is safe only before a provider request; after any request may have been accepted, never replace the payload or resubmit to repair a URL. Uploaded artwork is retained; there is no automatic bucket cleanup. Expiry stops the signed link, not object storage. Retain assets and journal through reconciliation/recovery; any later cleanup must target only this prefix and confirmed terminal jobs.
+
+Supported formats are the existing one-to-eight image feed slides: Instagram POST (carousel for several images) and Facebook POST (ordered multi-photo post). PNGs must be at most 8 MB; Instagram uses the conservative 4:5 to 1.91:1 range, width at most 1440, caption at most 2,200 characters and five hashtags. Facebook requires a caption. Stories, Reels/video, boosts, tags/collaborators, first comments and paid services are not added.
+
+### Durable jobs, reconciliation and recovery
+
+`content/publishing/jobs.sqlite` uses SQLite WAL, FULL synchronous commits and short immediate transactions. It stores plans, exact approvals, immutable payload snapshots, per-platform jobs, attempt IDs, signed delivery references, raw provider receipts/IDs, pause state and reconciler health. Treat the journal as sensitive runtime data. Unique draft/revision/platform jobs plus cross-revision guards prevent duplicates. Persisted attempt claims fence expired workers before writing. Multiple clicks/processes may share a job; they cannot create a second request for it.
+
+States shown in the dashboard:
+
+- **Approved locally**: the owner approved the digest; no confirmed provider schedule.
+- **Submission in progress**: a durable claim exists. The attempt timestamp is committed before the provider call.
+- **Scheduled · confirmed by Metricool**: a subsequent queue read matches the saved media order/URLs, caption, single destination, auto-publish setting and Cyprus time and returns a provider ID.
+- **Published · verified**: a previously confirmed schedule has positive per-platform history evidence with exact full caption, expected time and a unique public platform URL. A scheduling response is never publication proof.
+- **Failed**: preparation failed before any provider submission; fix the issue and retry safely.
+- **Outcome uncertain**: the request may have been accepted, response/schema/payload cannot be confirmed, or eventual publication evidence is unavailable. Reconciliation never resends it.
+- **Cancelled locally**: confirmed only before any provider attempt. Metricool scheduled cancellation is unsupported by the discovered MCP; use its provider link to cancel there. Queue disappearance alone is not a confirmed cancellation.
+
+The durable plugin schedule `content-publication-reconcile` runs every five minutes while BB/plugin are running. Startup recovery also checks stored jobs, so no chat needs to remain open. A submission interrupted during preparation becomes safely retryable after three minutes; a persisted provider attempt becomes uncertain and is reconciled without resending. A fenced old preparation worker cannot submit later. The publishing pause blocks new submissions; in-flight requests and posts already scheduled in Metricool are unaffected. Reconciliation continues while paused. Existing business automation scripts/schedules are not changed.
+
+After a crash/reload, run `publishing review` and `publishing reconcile`; check plugin schedule lastStatus/lastError and dashboard last reconciliation. Never delete the journal, reset provider IDs, remove uncertain attempts or recreate a draft to bypass duplicate protection. Restore the complete content directory and SQLite online backup together. `business-ops/backup.py` now snapshots the publishing WAL consistently and verifies its integrity. Never copy just a live database without its WAL, or replace a journal under running BB. Stop submissions before recovery and reconcile provider state before resuming.
+
+**Provider limits:** `getScheduledPosts` only lists not-yet-published posts; Meta analytics coverage remains incomplete. Absence never proves publication, failure or cancellation. Unrecognized queue shapes or Metricool-rehosted media URLs currently remain uncertain rather than guessing a match. Confirm/adapt a returned schema from a real approved pilot without resending. Cancellation via MCP is unavailable. The actual Metricool saved payload and eventual publication remain unverified until an explicitly approved pilot runs. Tigris bucket access has been checked read-only; actual upload/private ACL behavior is first exercised only for approved artwork.
+
+Primary references: [Metricool MCP scheduling](https://help.metricool.com/schedule-and-edit-posts-through-an-llm-with-metricools-mcp-p8y4b), [public media requirements](https://help.metricool.com/how-to-add-images-and-videos-to-your-posts-in-metricool-b26gi), [Instagram requirements](https://help.metricool.com/schedule-and-post-on-instagram-6b6q5), [supported OAuth scopes](https://ai.metricool.com/.well-known/oauth-authorization-server), [Tigris presigned URLs](https://www.tigrisdata.com/features/).
