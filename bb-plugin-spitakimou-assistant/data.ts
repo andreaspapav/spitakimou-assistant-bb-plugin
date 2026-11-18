@@ -49,9 +49,9 @@ export async function loadDashboard(root: string) {
     try { return await readJson(root, name); }
     catch (error) { warnings.push((error as Error).message); return null; }
   }
-  const [config, google, googleStatus, healthData, auditData,zohoStatus] = await Promise.all([
+  const [config, google, googleStatus, healthData, auditData,zohoStatus,metricoolStatus,social] = await Promise.all([
     read('config.json'), read('reports/google-baseline.json'), read('reports/google-status.json'),
-    read('reports/health-latest.json'), read('reports/audit-latest.json'),read('reports/zoho-status.json')]);
+    read('reports/health-latest.json'), read('reports/audit-latest.json'),read('reports/zoho-status.json'),read('reports/metricool-status.json'),read('reports/social-sync.json')]);
   const health = monitorView(healthData, 18), audit = monitorView(auditData, 8 * 24);
   const generatedAt = typeof google?.generated_at === 'string' ? google.generated_at : null;
   const reportStale = !generatedAt || !Number.isFinite(Date.parse(generatedAt)) || Date.now()-Date.parse(generatedAt)>9*86400000;
@@ -79,6 +79,7 @@ export async function loadDashboard(root: string) {
   if(health.state==='stale') alerts.push({id:'health-stale',title:'Website check is overdue',detail:'The last check is too old to establish current website availability.',time:health.checkedAt});
   const ready=(id:string)=>String(config?.connections?.[id]??'').startsWith('verified');
   const metricoolConfigured=config?.account_setup?.metricool_social_accounts_configured_by_owner===true;
+  const socialFresh=social?.state==='success'&&typeof social.syncedAt==='string'&&Number.isFinite(Date.parse(social.syncedAt))&&Date.now()-Date.parse(social.syncedAt)>=0&&Date.now()-Date.parse(social.syncedAt)<36*3600000;
   const connections=[
     {id:'search_console',name:'Google Search Console',ready:ready('search_console'),detail:'Read-only search performance and query positions.',next:''},
     {id:'analytics',name:'Google Analytics',ready:ready('analytics'),detail:'Read-only acquisition and recorded events.',next:''},
@@ -86,9 +87,10 @@ export async function loadDashboard(root: string) {
     {id:'email',name:'Zoho Mail',ready:zohoStatus?.state==='connected',detail:typeof zohoStatus?.message==='string'?zohoStatus.message:'EU mailbox · waiting for a saved URL and Zoho authorization.',
       statusLabel:zohoStatus?.state==='connected'?'Connected':zohoStatus?.state==='authorization_required'?'Authorization required':zohoStatus?.state==='error'?'Check failed':'Setup required',
       next:zohoStatus?.state==='connected'?'Read tools are ready. Agency follow-up rules and monitoring still need setup.':'Click Connect Zoho Mail to finish sign-in, then check the connection.'},
-    {id:'instagram',name:'Instagram',ready:false,detail:'spitakimou.cy · publishing and post history not connected to BB.',next:metricoolConfigured?'Already linked in Metricool. Authorize Metricool in BB, then verify post history.':'Connect the professional account and confirm its linked Facebook Page.'},
-    {id:'facebook',name:'Facebook Page',ready:false,detail:'Spitakimou · publishing and post history not connected to BB.',next:metricoolConfigured?'Already linked in Metricool. Authorize Metricool in BB, then prepare and approve the content queue.':'Connect the Page, then prepare and approve a content queue.'}];
+    {id:'metricool',name:'Metricool',ready:false,detail:typeof metricoolStatus?.message==='string'?metricoolStatus.message:'Authorize your existing Metricool account to verify social access.',statusLabel:metricoolStatus?.state==='authorized'?'Authorized · verification pending':metricoolStatus?.state==='error'?'Check failed':'Authorization required',next:'Social history and scheduled posts must be verified before reminders can run.'},
+    {id:'instagram',name:'Instagram',ready:socialFresh,detail:social?.platforms?.instagram?'spitakimou.cy · identity verified through Metricool.':'spitakimou.cy · account identity not yet verified.',statusLabel:socialFresh?'Identity verified':social?.state==='failed'?'Sync failed':social?.syncedAt?'Sync stale':'Not verified',next:metricoolConfigured?'History coverage remains unverified; social reminders stay paused.':'Connect the professional account and confirm its linked Facebook Page.'},
+    {id:'facebook',name:'Facebook Page',ready:socialFresh,detail:social?.platforms?.facebook?'Spitakimou · Page name and ID returned by Metricool.':'Spitakimou · Page identity not yet verified.',statusLabel:socialFresh?'Identity verified':social?.state==='failed'?'Sync failed':social?.syncedAt?'Sync stale':'Not verified',next:'History coverage remains unverified; social reminders stay paused.'}];
   return {updatedAt:new Date().toISOString(),generatedAt,reportStale,startDate:google?.periods?.current?.startDate??null,endDate:google?.periods?.current?.endDate??null,
     previousStartDate:google?.periods?.previous?.startDate??null,previousEndDate:google?.periods?.previous?.endDate??null,
-    metrics,reports,health,audit,alerts,connections,warnings};
+    metrics,reports,health,audit,alerts,connections,warnings,social:social??null};
 }

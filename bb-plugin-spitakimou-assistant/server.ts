@@ -5,6 +5,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { DEFAULT_ROOT, loadDashboard, readReport } from './data';
 import {ZohoConnection,ZohoCallbackError,authorizationUrls} from './zoho';
+import {MetricoolConnection,metricoolUrls} from './metricool';
+import {syncSocial} from './social';
 import {Publisher} from './publishing';
 import {TigrisDelivery} from './publishing-media';
 import {MediaSetup,mediaSettingDescriptors} from './media-settings';
@@ -24,7 +26,9 @@ import {performanceReview} from './growth-performance';
 import {setTimeout as sleep} from 'node:timers/promises';
 const str=z.string().nullable();
 const monitor=z.object({checkedAt:str,state:z.string(),issues:z.array(z.string()),pages:z.array(z.object({url:z.string(),status:z.number().nullable(),seconds:z.number().nullable()}))});
-const dashboardSchema=z.object({zohoStartUrl:z.string().url(),updatedAt:z.string(),generatedAt:str,reportStale:z.boolean(),startDate:str,endDate:str,previousStartDate:str,previousEndDate:str,
+const post=z.object({at:z.string(),text:z.string(),url:str});
+const social=z.object({state:z.string(),attemptedAt:z.string(),syncedAt:z.string().optional(),error:str,queueEnd:z.string().optional(),queueState:z.string().optional(),platforms:z.object({instagram:z.object({name:z.string(),recent:z.array(post)}),facebook:z.object({name:z.string(),recent:z.array(post)})}).optional()}).nullable();
+const dashboardSchema=z.object({social,zohoStartUrl:z.string().url(),metricoolStartUrl:z.string().url(),updatedAt:z.string(),generatedAt:str,reportStale:z.boolean(),startDate:str,endDate:str,previousStartDate:str,previousEndDate:str,
   metrics:z.array(z.object({id:z.string(),label:z.string(),unit:z.string(),current:z.number().nullable(),previous:z.number().nullable()})),
   reports:z.array(z.object({id:z.string(),title:z.string(),generatedAt:str,startDate:str,endDate:z.string(),read:z.boolean()})),
   health:monitor,audit:monitor,alerts:z.array(z.object({id:z.string(),title:z.string(),detail:z.string(),time:str})),
@@ -52,7 +56,9 @@ export const rpcContract=defineRpcContract({
   dashboard:{input:z.null(),output:dashboardSchema},
   report:{input:z.object({id:z.string().regex(/^\d{4}-\d{2}-\d{2}$/)}).strict(),output:z.object({id:z.string(),markdown:z.string()})},
   mark_read:{input:z.object({id:z.string().regex(/^\d{4}-\d{2}-\d{2}$/)}).strict(),output:z.object({ok:z.boolean()})},
-  zoho_check:{input:z.null(),output:z.object({state:z.string(),checkedAt:z.string(),message:z.string(),accountCount:z.number().optional(),toolCount:z.number().optional()})}});
+  zoho_check:{input:z.null(),output:z.object({state:z.string(),checkedAt:z.string(),message:z.string(),accountCount:z.number().optional(),toolCount:z.number().optional()})},
+  metricool_check:{input:z.null(),output:z.object({state:z.string(),checkedAt:z.string(),message:z.string()})},
+  social_sync:{input:z.null(),output:z.object({ok:z.boolean()})}});
 export type Dashboard=z.infer<typeof dashboardSchema>;
 export default async function plugin(bb:BbPluginApi){
   bb.agents.configure(projectAgentConfiguration);
@@ -60,6 +66,7 @@ export default async function plugin(bb:BbPluginApi){
   const mediaSetup=new MediaSetup(settings,{get:async()=>await bb.storage.kv.get('publishing-media-health')??null,set:value=>bb.storage.kv.set('publishing-media-health',value)});
   settings.onChange(()=>{bb.realtime.publish('media-changed',{});bb.realtime.publish('content-changed',{});});
   const zoho=new ZohoConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('changed',{}));
+  const metricool=new MetricoolConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('changed',{}));
   const publishingConnection=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('content-changed',{}));
   bb.onDispose(()=>publishingConnection.dispose());
   const publishingReads=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>{},undefined,'read');
@@ -70,6 +77,9 @@ export default async function plugin(bb:BbPluginApi){
   async function withPublisher<T>(fn:(publisher:Publisher)=>Promise<T>|T):Promise<T>{const config=await settings.get();const publisher=new Publisher(config.businessOpsRoot,new MetricoolPublisher(publishingConnection,{readTool:async(name,args)=>await publishingConnection.ready()?publishingConnection.call(name,args):publishingReads.call(name,args)}),new TigrisDelivery(()=>mediaSetup.config()),publishingConnectionUrls(config.publicOrigin).start);try{return await fn(publisher);}finally{publisher.close();}}
   async function changed<T>(fn:(publisher:Publisher)=>Promise<T>|T){const result=await withPublisher(fn);bb.realtime.publish('content-changed',{});return result;}
   bb.onDispose(()=>zoho.dispose());
+  bb.onDispose(()=>metricool.dispose());
+  let socialRun:Promise<any>|null=null;
+  async function sync(){if(!socialRun)socialRun=syncSocial(metricool,(await settings.get()).businessOpsRoot).finally(()=>{socialRun=null;});const result=await socialRun;bb.realtime.publish('changed',{});return result;}
   const run=promisify(execFile);
   async function schedules(){try{
     const {stdout}=await run(process.env.BB_CLI||'bb',['automation','list','--project','proj_personal','--json'],{timeout:10000,maxBuffer:200000});
@@ -78,7 +88,8 @@ export default async function plugin(bb:BbPluginApi){
   async function dashboard():Promise<Dashboard>{
     const {businessOpsRoot,publicOrigin}=await settings.get();
     const [data,read,scheduleRows]=await Promise.all([loadDashboard(businessOpsRoot),bb.storage.kv.get<string[]>('readReports'),schedules()]);
-    return {...data,zohoStartUrl:authorizationUrls(publicOrigin).start,reports:data.reports.map(r=>({...r,read:(read??[]).includes(r.id)})),schedules:scheduleRows??[],warnings:[...data.warnings,...(scheduleRows===null?['Schedules could not be checked.']:[])]};
+    const parsedSocial=social.safeParse(data.social);
+    return {...data,social:parsedSocial.success?parsedSocial.data:null,zohoStartUrl:authorizationUrls(publicOrigin).start,metricoolStartUrl:metricoolUrls(publicOrigin).start,reports:data.reports.map(r=>({...r,read:(read??[]).includes(r.id)})),schedules:scheduleRows??[],warnings:[...data.warnings,...(scheduleRows===null?['Schedules could not be checked.']:[])]};
   }
   const content=async()=>new ContentStore((await settings.get()).businessOpsRoot);
   bb.rpc.register(rpcContract,{
@@ -97,7 +108,7 @@ export default async function plugin(bb:BbPluginApi){
     content_assets:async()=> (await content()).assets(),
     content_save:async({id,revision,input})=>{const result=await (await content()).save(input,id,revision);bb.realtime.publish('content-changed',{});return result;},
     content_render:async({id,revision})=>{const result=await renderDraft(await content(),id,revision);bb.realtime.publish('content-changed',{});return result;},
-    dashboard,zoho_check:()=>zoho.check(),report:async({id})=>({id,markdown:await readReport((await settings.get()).businessOpsRoot,id)}),
+    dashboard,zoho_check:()=>zoho.check(),metricool_check:()=>metricool.check(),social_sync:async()=>({ok:(await sync()).state==='success'}),report:async({id})=>({id,markdown:await readReport((await settings.get()).businessOpsRoot,id)}),
     mark_read:async({id})=>{await readReport((await settings.get()).businessOpsRoot,id);const read=await bb.storage.kv.get<string[]>('readReports')??[];
       await bb.storage.kv.set('readReports',[id,...read.filter(x=>x!==id)].slice(0,90));bb.realtime.publish('changed',{});return {ok:true};}});
   bb.cli.register({name:'spitakimou-assistant',summary:'Read the Spitakimou dashboard and saved SEO reports',commands:[
@@ -106,7 +117,8 @@ export default async function plugin(bb:BbPluginApi){
     {name:'publishing',summary:'Review status or submit an owner-approved exact version; agents cannot approve',usage:'bb spitakimou-assistant publishing review ID|plan --input-json JSON|submit ID VERSION|reconcile'},
     {name:'status',summary:'Dashboard data',usage:'bb spitakimou-assistant status [--json]'},
     {name:'report',summary:'Read a saved report',usage:'bb spitakimou-assistant report YYYY-MM-DD [--json]'},
-    {name:'zoho',summary:'Verify mailbox access or list selected tools',usage:'bb spitakimou-assistant zoho check|tools --json'}],
+    {name:'zoho',summary:'Verify mailbox access or list selected tools',usage:'bb spitakimou-assistant zoho check|tools --json'},
+    {name:'metricool',summary:'Check or sync Metricool',usage:'bb spitakimou-assistant metricool check|sync --json'}],
     async run(argv){const args=argv.filter(x=>x!=='--json');
       if(args[0]==='growth'){
         let value;const at=args.indexOf('--input-json');const payload=()=>{if(at<0||!args[at+1]||args[at+1].length>40000)throw new Error('Supply bounded --input-json.');return JSON.parse(args[at+1]);};
@@ -141,6 +153,8 @@ export default async function plugin(bb:BbPluginApi){
         bb.realtime.publish('content-changed',{});return {exitCode:0,stdout:JSON.stringify(value)};
       }if(args[0]==='status')return {exitCode:0,stdout:JSON.stringify(await dashboard())};
       if(args[0]==='zoho'&&args[1]==='check')return {exitCode:0,stdout:JSON.stringify(await zoho.check())};
+      if(args[0]==='metricool'&&args[1]==='check')return {exitCode:0,stdout:JSON.stringify(await metricool.check())};
+      if(args[0]==='metricool'&&args[1]==='sync'){const result=await sync();return {exitCode:result.state==='success'?0:1,stdout:JSON.stringify({state:result.state,attemptedAt:result.attemptedAt,syncedAt:result.syncedAt??null})};}
       if(args[0]==='zoho'&&args[1]==='tools')return {exitCode:0,stdout:JSON.stringify(await zoho.listTools())};
       if(args[0]==='report'&&args[1]){const markdown=await readReport((await settings.get()).businessOpsRoot,args[1]);return {exitCode:0,stdout:argv.includes('--json')?JSON.stringify({id:args[1],markdown}):markdown};}
       return {exitCode:0,stdout:'bb spitakimou-assistant status [--json]\nbb spitakimou-assistant report YYYY-MM-DD [--json]'};}});
@@ -165,6 +179,19 @@ export default async function plugin(bb:BbPluginApi){
   bb.http.route('GET','/content/preview',async c=>{
     c.header('Cache-Control','private, no-store');c.header('X-Content-Type-Options','nosniff');
     try{const bytes=await (await content()).preview(c.req.query('id')??'',c.req.query('renderId')??'',Number(c.req.query('index')??'invalid'));c.header('Content-Type','image/png');return c.body(new Uint8Array(bytes));}catch{return c.text('Preview unavailable. Regenerate this draft.',404);}
+  });
+  bb.http.route('GET','/metricool/start',async c=>{
+    c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');
+    try{const result=await metricool.begin();c.header('Set-Cookie',`spitakimou_metricool_browser=${result.browser}; Path=/api/v1/plugins/spitakimou-assistant/http/metricool; HttpOnly; Secure; SameSite=Lax; Max-Age=900`);return c.redirect(result.url,303);}
+    catch{return c.html('<h1>Metricool sign-in could not start</h1><p>Return to the dashboard and retry.</p><a href="/plugins/spitakimou-assistant/dashboard/connections">Return to Spitakimou</a>',502);}
+  });
+  bb.http.route('GET','/metricool/callback',async c=>{
+    c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');
+    const cookie=(c.req.header('cookie')??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('spitakimou_metricool_browser='))?.split('=')[1]??'';
+    c.header('Set-Cookie','spitakimou_metricool_browser=; Path=/api/v1/plugins/spitakimou-assistant/http/metricool; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
+    try{const result=await metricool.callback(c.req.query('state')??'',cookie,c.req.query('code')??'',!!c.req.query('error'));
+      return c.html(`<meta name="viewport" content="width=device-width,initial-scale=1"><h1>Metricool authorization received</h1><p>${result.message}</p><a href="/plugins/spitakimou-assistant/dashboard/connections">Return to Spitakimou dashboard</a>`);}
+    catch{return c.html('<meta name="viewport" content="width=device-width,initial-scale=1"><h1>Metricool authorization was not completed</h1><p>The sign-in expired, did not match this browser, or the token exchange failed. Start again from the dashboard.</p><a href="/plugins/spitakimou-assistant/dashboard/connections">Return to Spitakimou dashboard</a>',400);}
   });
   bb.http.route('GET','/zoho/start',async c=>{
     c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');

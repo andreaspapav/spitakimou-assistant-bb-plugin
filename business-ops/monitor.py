@@ -21,6 +21,8 @@ UTC = dt.timezone.utc
 
 
 def timestamp(value):
+    if not isinstance(value, str):
+        raise ValueError("Timestamp must be a string")
     parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise ValueError("Timestamp requires a timezone")
@@ -148,6 +150,46 @@ def notification_key(mode, issues, now, timezone):
     return mode + ":" + day + ":" + hashlib.sha256("\n".join(issues).encode()).hexdigest()[:16]
 
 
+def social_reminders(observations, state):
+    """Alert once for each verified last-published timestamp, per account.
+
+    Unknown and stale observations never clear a delivered reminder. Equivalent
+    timestamps in different offsets represent the same published post.
+    """
+    delivered = state.get("delivered_posts", {})
+    if not isinstance(delivered, dict):
+        delivered = {}
+    candidates = []
+    for item in observations:
+        if item.get("status") != "overdue":
+            continue
+        try:
+            published = timestamp(item["last_published_at"]).isoformat()
+            if delivered.get(item["platform"]) != published:
+                candidates.append((item["platform"], published))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return candidates
+
+
+def reset_social_reminders(observations, state):
+    delivered = state.get("delivered_posts")
+    if not isinstance(delivered, dict):
+        return False
+    changed = False
+    for item in observations:
+        if item.get("status") not in ("current", "overdue"):
+            continue
+        try:
+            platform = item["platform"]
+            if platform in delivered and timestamp(item["last_published_at"]) > timestamp(delivered[platform]):
+                del delivered[platform]
+                changed = True
+        except (KeyError, TypeError, ValueError):
+            continue
+    return changed
+
+
 def notify(config, mode, issues):
     executable = os.environ.get("BB_CLI") or shutil.which("bb")
     if not executable:
@@ -190,14 +232,31 @@ def main():
               "observations": observations, "issues": issues}
     reports = root / "reports"
     reports.mkdir(exist_ok=True)
+    if args.mode == "social" and args.notify:
+        state_path = reports / "social-notifications.json"
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        if reset_social_reminders(observations, state):
+            state_path.write_text(json.dumps(state, indent=2))
     if issues and args.notify:
         state_path = reports / (args.mode + "-notifications.json")
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
-        key = notification_key(args.mode, issues, now, config["timezone"])
-        if state.get("last_mobile_key") != key:
-            report["notification"] = notify(config, args.mode, issues)
-            if report["notification"]["mobile_delivered"]:
-                state_path.write_text(json.dumps({"last_mobile_key": key, "delivered_at": now.isoformat()}, indent=2))
+        if args.mode == "social":
+            candidates = social_reminders(observations, state)
+            if candidates:
+                pending_issues = [platform + ": no post for at least 3 days" for platform, _ in candidates]
+                report["notification"] = notify(config, args.mode, pending_issues)
+                if report["notification"]["mobile_delivered"]:
+                    delivered = state.get("delivered_posts")
+                    if not isinstance(delivered, dict):
+                        delivered = {}
+                    delivered.update(dict(candidates))
+                    state_path.write_text(json.dumps({"delivered_posts": delivered, "delivered_at": now.isoformat()}, indent=2))
+        else:
+            key = notification_key(args.mode, issues, now, config["timezone"])
+            if state.get("last_mobile_key") != key:
+                report["notification"] = notify(config, args.mode, issues)
+                if report["notification"]["mobile_delivered"]:
+                    state_path.write_text(json.dumps({"last_mobile_key": key, "delivered_at": now.isoformat()}, indent=2))
     output = json.dumps(report, indent=2, ensure_ascii=False)
     (reports / (args.mode + "-latest.json")).write_text(output + "\n")
     archive = reports / (now.strftime("%Y-%m-%dT%H%M%S") + "-" + args.mode + ".json")

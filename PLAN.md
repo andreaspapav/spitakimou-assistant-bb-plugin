@@ -15,8 +15,8 @@ One private dashboard showing the few business actions that need the owner: agen
 | Website | HTTP/HTML checks at 09:00, 15:00 and 21:00 Cyprus time; weekly SEO spot checks | Browser checks of search, property detail and enquiry journeys; incident recovery handling |
 | Notifications | Phone delivery tested; reports live in the dashboard | Plugin-specific deep links are unsupported by the current push API; pushes open BB |
 | Zoho Mail | OAuth consent saved; live account-list read verified one EU mailbox; selected read tools available | Inbox sync, agency matching, follow-up rules, reviewable drafts and pipeline UI |
-| Instagram/Facebook | Owner has linked both accounts in Metricool | Metricool is discoverable but not installed/connected in BB; post history and scheduling unverified |
-| Social reminders | Reminder script exists | Paused until last-post history is verified; unknown history must not be treated as overdue |
+| Instagram/Facebook | Direct Metricool MCP OAuth authorized; brand `spitakimou.cy`, Instagram handle and Facebook Page name/ID returned; feed/reel analytics and a one-year scheduled-post read succeeded | Returned history may omit Meta content and is not proof of latest actual post; non-empty queue status classification remains unverified |
+| Social reminders | Per-platform deduplication implemented and fixture-tested; paused automation runtime successfully invoked live Metricool sync without a model | Paused until complete and timely last-post history is verified; stored reminder script is still the original; unknown history must not be treated as overdue |
 
 The existing SEO summaries are generated from fixed rules. Scheduled model-led business analysis and agency monitoring are not yet running. Current scheduled scripts do not invoke a model; later generation and reasoning use the selected agent/model and any service plan requirements.
 
@@ -32,10 +32,11 @@ The existing SEO summaries are generated from fixed rules. Scheduled model-led b
 
 ### 2. Finish the remaining account connection
 
-- Authorize the existing Metricool account in BB using the earlier connection card.
+- Existing Metricool account authorized using the dashboard OAuth flow. Live brand, analytics and schedule reads succeeded; dashboard refresh is currently manual and shows the last successful sync and any stale/failure state.
 - Verify the actual Spitakimou brand, Instagram and Facebook Page, recent published posts, scheduled posts and available scheduling permissions.
 - Surface the last published date and queue in the dashboard; enable the three-day reminder only after a successful history read.
 - Completion: a real post-history read succeeds and a controlled overdue/queue-low test produces one useful alert. Do not assume the account subscription permits every connector operation before testing it.
+- Metricool's live discovery advertises read/write scopes and dynamic registration; this client requests `mcp:read` and exposes only four explicitly allowed read calls internally. Feed/reel analytics returned older posts but not guaranteed complete latest history. The scheduler's script runtime successfully called the same live sync on 18 November, then its original script was restored. The reminder stays paused. Investigate Metricool's history availability and whether its analytics misses recent content; compare the account directly and consider Metricool support's historical sync if applicable before using it as a 72-hour source.
 
 ### 3. Build agency conversation tracking
 

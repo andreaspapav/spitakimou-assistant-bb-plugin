@@ -1,7 +1,7 @@
 import copy
 import datetime as dt
 import unittest
-from monitor import Metadata, notification_key, social_checks, website_checks
+from monitor import Metadata, notification_key, reset_social_reminders, social_checks, social_reminders, website_checks
 
 NOW = dt.datetime(2026, 11, 17, 12, tzinfo=dt.timezone.utc)
 CONFIG = {
@@ -31,6 +31,30 @@ class MonitorTests(unittest.TestCase):
         config = copy.deepcopy(CONFIG)
         config["social"]["instagram"]["last_published_at"] = "2026-11-17T10:00:00Z"
         self.assertEqual(social_checks(config, NOW)[0]["status"], "current")
+
+    def test_reminder_is_per_platform_and_deduplicated_by_published_instant(self):
+        observations = social_checks(CONFIG, NOW)
+        observations.append({"platform": "facebook", "status": "overdue", "last_published_at": "2026-11-14T14:00:00+02:00"})
+        first = social_reminders(observations, {})
+        self.assertEqual(len(first), 2)
+        state = {"delivered_posts": dict(first)}
+        self.assertEqual(social_reminders(observations, state), [])
+        observations[1]["last_published_at"] = "2026-11-15T12:00:00Z"
+        self.assertEqual([x[0] for x in social_reminders(observations, state)], ["facebook"])
+        observations[1]["status"] = "stale_observation"
+        self.assertEqual(social_reminders(observations, state), [])
+
+    def test_unknown_and_failed_observations_do_not_trigger_reminders(self):
+        observations = [{"platform": "instagram", "status": "failed_sync"},
+                        {"platform": "facebook", "status": "overdue", "last_published_at": None}]
+        self.assertEqual(social_reminders(observations, {}), [])
+
+    def test_verified_new_post_resets_only_its_platform(self):
+        state = {"delivered_posts": {"instagram": "2026-11-14T12:00:00+00:00", "facebook": "2026-11-14T12:00:00+00:00"}}
+        observations = [{"platform": "instagram", "status": "current", "last_published_at": "2026-11-17T11:00:00Z"},
+                        {"platform": "facebook", "status": "failed_sync", "last_published_at": "2026-11-17T11:00:00Z"}]
+        self.assertTrue(reset_social_reminders(observations, state))
+        self.assertEqual(list(state["delivered_posts"]), ["facebook"])
 
     def test_future_and_naive_dates_are_invalid(self):
         for value in ("2026-11-18T12:00:00Z", "2026-11-14T12:00:00"):
