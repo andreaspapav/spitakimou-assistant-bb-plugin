@@ -18,6 +18,9 @@ import {renderDraft} from './content-render';
 import {draftSchema,draftInputSchema,assetSchema,uuid} from './content-schema';
 import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
+import {GrowthService,growthStatusSchema} from './growth-service';
+import {generationConfigSchema} from './growth-contract';
+import {performanceReview} from './growth-performance';
 import {setTimeout as sleep} from 'node:timers/promises';
 const str=z.string().nullable();
 const monitor=z.object({checkedAt:str,state:z.string(),issues:z.array(z.string()),pages:z.array(z.object({url:z.string(),status:z.number().nullable(),seconds:z.number().nullable()}))});
@@ -28,6 +31,10 @@ const dashboardSchema=z.object({zohoStartUrl:z.string().url(),updatedAt:z.string
   connections:z.array(z.object({id:z.string(),name:z.string(),ready:z.boolean(),detail:z.string(),next:z.string(),statusLabel:z.string().optional()})),warnings:z.array(z.string()),
   schedules:z.array(z.object({id:z.string(),name:z.string(),enabled:z.boolean(),cron:z.string(),timezone:z.string(),nextRunAt:z.number().nullable(),lastRunStatus:str}))});
 export const rpcContract=defineRpcContract({
+  growth_status:{input:z.null(),output:growthStatusSchema},
+  growth_configure:{input:generationConfigSchema,output:generationConfigSchema},
+  growth_sync:{input:z.null(),output:z.object({ok:z.boolean(),google:z.boolean()}).passthrough()},
+  growth_review:{input:z.null(),output:z.object({ok:z.boolean()})},
   media_status:{input:z.null(),output:mediaStatusSchema},
   media_check:{input:z.null(),output:mediaStatusSchema},
   media_disconnect:{input:z.null(),output:mediaStatusSchema},
@@ -57,6 +64,9 @@ export default async function plugin(bb:BbPluginApi){
   bb.onDispose(()=>publishingConnection.dispose());
   const publishingReads=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>{},undefined,'read');
   bb.onDispose(()=>publishingReads.dispose());
+  const growth=new GrowthService(bb,async()=>(await settings.get()).businessOpsRoot,{call:(name,args)=>publishingReads.call(name,args)});
+  bb.background.schedule('content-performance-sync','0 * * * *',async()=>{await growth.sync();});
+  bb.background.schedule('content-generation-watch','*/5 * * * *',()=>growth.recover());
   async function withPublisher<T>(fn:(publisher:Publisher)=>Promise<T>|T):Promise<T>{const config=await settings.get();const publisher=new Publisher(config.businessOpsRoot,new MetricoolPublisher(publishingConnection,{readTool:async(name,args)=>await publishingConnection.ready()?publishingConnection.call(name,args):publishingReads.call(name,args)}),new TigrisDelivery(()=>mediaSetup.config()),publishingConnectionUrls(config.publicOrigin).start);try{return await fn(publisher);}finally{publisher.close();}}
   async function changed<T>(fn:(publisher:Publisher)=>Promise<T>|T){const result=await withPublisher(fn);bb.realtime.publish('content-changed',{});return result;}
   bb.onDispose(()=>zoho.dispose());
@@ -72,6 +82,7 @@ export default async function plugin(bb:BbPluginApi){
   }
   const content=async()=>new ContentStore((await settings.get()).businessOpsRoot);
   bb.rpc.register(rpcContract,{
+    growth_status:()=>growth.status(),growth_configure:input=>growth.configure(input),growth_sync:()=>growth.sync(),growth_review:async()=>{await growth.with(g=>performanceReview(g));return {ok:true};},
     media_status:()=>mediaSetup.status(),
     media_check:async()=>{const result=await mediaSetup.check();bb.realtime.publish('media-changed',{});bb.realtime.publish('content-changed',{});return result;},
     media_disconnect:async()=>{const result=await mediaSetup.disconnect();bb.realtime.publish('media-changed',{});bb.realtime.publish('content-changed',{});return result;},
@@ -90,12 +101,29 @@ export default async function plugin(bb:BbPluginApi){
     mark_read:async({id})=>{await readReport((await settings.get()).businessOpsRoot,id);const read=await bb.storage.kv.get<string[]>('readReports')??[];
       await bb.storage.kv.set('readReports',[id,...read.filter(x=>x!==id)].slice(0,90));bb.realtime.publish('changed',{});return {ok:true};}});
   bb.cli.register({name:'spitakimou-assistant',summary:'Read the Spitakimou dashboard and saved SEO reports',commands:[
+    {name:'growth',summary:'Weekly plans, draft generation and read-only performance',usage:'bb spitakimou-assistant growth status|runtime|prepare|context|accept --input-json JSON|finish|sync|review|configure|automation|verify-initial'},
     {name:'content',summary:'List, inspect, save or render content drafts',usage:'bb spitakimou-assistant content list|get ID|save --input-json JSON|render ID --revision N'},
     {name:'publishing',summary:'Review status or submit an owner-approved exact version; agents cannot approve',usage:'bb spitakimou-assistant publishing review ID|plan --input-json JSON|submit ID VERSION|reconcile'},
     {name:'status',summary:'Dashboard data',usage:'bb spitakimou-assistant status [--json]'},
     {name:'report',summary:'Read a saved report',usage:'bb spitakimou-assistant report YYYY-MM-DD [--json]'},
     {name:'zoho',summary:'Verify mailbox access or list selected tools',usage:'bb spitakimou-assistant zoho check|tools --json'}],
     async run(argv){const args=argv.filter(x=>x!=='--json');
+      if(args[0]==='growth'){
+        let value;const at=args.indexOf('--input-json');const payload=()=>{if(at<0||!args[at+1]||args[at+1].length>40000)throw new Error('Supply bounded --input-json.');return JSON.parse(args[at+1]);};
+        if(args[1]==='status')value=await growth.status();
+        else if(args[1]==='runtime')value=await growth.runtime();
+        else if(args[1]==='prepare'){const ownerAt=args.indexOf('--owner');value=await growth.with(g=>g.prepare(ownerAt>=0?z.string().regex(/^thr_[a-z0-9]+$/).parse(args[ownerAt+1]):null));}
+        else if(args[1]==='context')value=await growth.with(g=>g.context(args[2]));
+        else if(args[1]==='accept')value=await growth.with(g=>g.accept(payload()));
+        else if(args[1]==='finish'){const p=at>=0?payload():{};value=await growth.finish(p.batchId,p.gap??'');}
+        else if(args[1]==='sync')value=await growth.sync();
+        else if(args[1]==='review')value=await growth.with(g=>performanceReview(g));
+        else if(args[1]==='configure')value=await growth.configure(payload());
+        else if(args[1]==='automation')value=await growth.installAutomation(payload());
+        else if(args[1]==='verify-initial')value=await growth.verifyInitial();
+        else throw new Error('Use growth status|runtime|prepare|context|accept|finish|sync|review|configure|automation|verify-initial');
+        bb.realtime.publish('content-changed',{});return {exitCode:0,stdout:JSON.stringify(value)};
+      }
       if(args[0]==='publishing'){let value;
         if(args[1]==='review')value=await withPublisher(p=>p.review(args[2]));
         else if(args[1]==='plan'){const at=args.indexOf('--input-json');if(at<0||!args[at+1]||args[at+1].length>5000)throw new Error('Supply --input-json with id, revision, localTime and destinations.');value=await changed(p=>p.plan(JSON.parse(args[at+1])));}

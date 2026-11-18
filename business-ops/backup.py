@@ -99,6 +99,7 @@ def main():
             snapshot_db(args.bb_data / 'plugins/automations/data.db', bb / 'automations.db')
             shutil.copytree(args.bb_data / 'plugins/automations/scripts', bb / 'automation-scripts')
             (bb / 'automations.json').write_bytes(run(['bb', 'automation', 'list', '--project', 'proj_personal', '--json']))
+            (bb / 'content-automations.json').write_bytes(run(['bb', 'automation', 'list', '--project', 'proj_5x2rusdkjs', '--json']))
             manifest = {str(p.relative_to(stage)): digest(p) for p in stage.rglob('*') if p.is_file()}
             (stage / 'manifest.json').write_text(json.dumps(manifest, indent=2))
             plain = Path(tmp) / 'runtime.tar.gz'

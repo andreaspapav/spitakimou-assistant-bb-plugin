@@ -2,7 +2,7 @@
 
 Open `/plugins/spitakimou-assistant/dashboard/content`. Gallery cards open stable `/content/<UUID>` detail paths. There are six template families, editable slides in array order, captions, objectives, languages, intended accounts, provenance, source status and finished PNG previews. Saved input is retained even when rendering fails. Save & regenerate saves changes before rendering; failures retain the previous preview and mark it outdated. Refresh/reload reads persisted drafts, not browser storage.
 
-Content studio now supports owner approval and guarded Metricool scheduling. Draft generation/rendering never approves or submits content. Recurring generation, video and performance analysis remain outside this deliverable. Existing reminders, report jobs and read connections are retained. See the publishing operating guide below.
+Content studio now supports owner approval and guarded Metricool scheduling. Draft generation/rendering never approves or submits content. Recurring agent generation, post-performance snapshots and provisional evidence reviews are documented in [GENERATION.md](GENERATION.md). Video remains future work. Existing reminders, report jobs and read connections are retained. See the publishing operating guide below.
 
 ## Agent commands
 
@@ -157,3 +157,8 @@ After a crash/reload, run `publishing review` and `publishing reconcile`; check 
 **Provider limits:** `getScheduledPosts` only lists not-yet-published posts; Meta analytics coverage remains incomplete. Absence never proves publication, failure or cancellation. Unrecognized queue shapes or Metricool-rehosted media URLs currently remain uncertain rather than guessing a match. Confirm/adapt a returned schema from a real approved pilot without resending. Cancellation via MCP is unavailable. The actual Metricool saved payload and eventual publication remain unverified until an explicitly approved pilot runs. The new dedicated bucket is not yet connected. Actual upload/private ACL behavior is first exercised only for approved artwork.
 
 Primary references: [Metricool MCP scheduling](https://help.metricool.com/schedule-and-edit-posts-through-an-llm-with-metricools-mcp-p8y4b), [public media requirements](https://help.metricool.com/how-to-add-images-and-videos-to-your-posts-in-metricool-b26gi), [Instagram requirements](https://help.metricool.com/schedule-and-post-on-instagram-6b6q5), [supported OAuth scopes](https://ai.metricool.com/.well-known/oauth-authorization-server), [Tigris presigned URLs](https://www.tigrisdata.com/features/).
+
+
+## Weekly generation and results
+
+Content → Weekly plan shows batch progress, rationale, proposed timing, source gaps and the review/publishing queue. Content → Results shows live per-post observations, missed snapshot ages, metric definitions, freshness, read failures, campaign sessions and a sample-aware weekly review. Pause/configuration controls affect only the new generation automation. The exact-version approval and publishing boundaries above still apply. Read [GENERATION.md](GENERATION.md) before operating or recovering this workflow.
