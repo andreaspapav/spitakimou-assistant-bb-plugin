@@ -72,3 +72,23 @@ bb plugin install /home/andreas/workspace/spitakimou-assistant/bb-plugin-spitaki
 ```
 
 Do not uninstall first. The packaged server resolves the brand/template source alongside the plugin directory; include `content/` when restoring/copying source. Verify `bb spitakimou-assistant content list`, then gallery, edit, regenerate and reload on desktop and mobile. Existing Python monitor/Google tests belong to the sibling business-ops source; content work does not update stored automation scripts.
+
+## Template redesign and agent handoff
+
+Future agents discover the bundled `spitakimou-content` skill; repository `AGENTS.md` points to it and to this guide. The general `spitakimou-assistant` skill covers the dashboard, reports and account connections. New BB threads discover installed skill revisions; an already-running thread may retain its earlier skill catalog.
+
+Templates, drafts and renders are separate objects. A template is shared HTML/CSS/brand source. A draft is structured content and provenance. A render is an output snapshot. Editing draft fields does not redesign its template; redesigning a template does not replace previously generated images. Regenerate chosen drafts to review a new design. An agent may research/prepare input, but the current render command itself makes no AI-model call.
+
+For a design change, inspect these files:
+
+- `content/templates/feed.css`: the six feed-image layout styles. This is separate from `content.css`, which styles the dashboard interface.
+- `content-render.ts`: HTML structure, draft-field bindings, local asset/font embedding, fitting checks and final PNG output.
+- `content/brand/tokens.json`: brand values. Colours are mapped into CSS variables; the file also documents typography/spacing values. Other values are not all wired dynamically: inspect the CSS and renderer before assuming a token edit changes output.
+- `content/brand/`: original wordmark and local font subsets with licences. Preserve provenance and identity unless a redesign explicitly includes them.
+- `content-schema.ts`: supported fields, family/template IDs and the currently accepted literal template version. A genuine version change needs coordinated schema compatibility/migration and tests. Archived input/HTML/PNG snapshots preserve prior renders; version metadata is not an automatic registry of executable old template implementations.
+
+Keep field bindings, asset-kind validation, `data-fit` / `data-min` hooks, visible source/review states and slide numbering when changing markup. Do not bypass errors by clipping/hiding text or reducing fonts below their readability thresholds. HTML/CSS templates can be more expressive while still accepting the same structured draft inputs. The current image treatment contains whole photographs; preserve actual property features and watermarks.
+
+Feed CSS, colours and embedded brand assets are read from disk during rendering, so subsequent renders pick up those source changes. Rendering-code or dashboard-code changes require rebuilding/reloading the installed plugin. Even a CSS-only redesign should pass relevant rendering checks and visual review before the owner uses it. Store new asset origins/licences alongside the brand kit.
+
+Use isolated runtime storage for synthetic layout trials (`--root /tmp/...`), or deliberately regenerate selected saved review drafts within the user's task. Review all affected families in Greek and English with long/short headlines, different prices, optional fields, photo aspect ratios and multi-slide order. Run the relevant render/persistence tests, TypeScript and plugin build; verify changed dashboard flows in a browser at desktop/mobile sizes. A 9:16 canvas currently letterboxes the portrait composition: create a dedicated layout with appropriate safe areas before describing it as Story-ready. Video/Reels output is not implemented.

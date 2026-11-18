@@ -1,0 +1,40 @@
+---
+name: spitakimou-content
+description: Create, edit, render or troubleshoot Spitakimou social-content drafts, and redesign its reusable HTML/CSS templates or brand kit. Use for Spitakimou listings, tutorials, feature promotions, articles, property news, FAQs, captions and image previews; not for unrelated design work or report/connection-only questions.
+---
+
+# Spitakimou content studio
+
+The live private studio is https://papas.getbb.app/plugins/spitakimou-assistant/dashboard/content.
+Default repository: `/home/andreas/workspace/spitakimou-assistant`; plugin: its `bb-plugin-spitakimou-assistant/`; runtime: its `business-ops/`. Inspect `bb plugin list --json` if the source location may have moved. Edit source skills, never generated runtime copies or the obsolete thread-storage installation.
+
+Read repository `AGENTS.md` and `PLAN.md`. Before creating/editing drafts or changing templates, read [CONTENT.md](/home/andreas/workspace/spitakimou-assistant/bb-plugin-spitakimou-assistant/CONTENT.md) for the commands and contracts, and [BRAND.md](/home/andreas/workspace/spitakimou-assistant/bb-plugin-spitakimou-assistant/content/BRAND.md) for visual/copy rules and licensing. Resolve these references against the actual installed source if it moved. Do not invent command flags from an old conversation; check `content-cli.ts` and `content-schema.ts` when necessary.
+
+## Know the three objects
+
+- Template: reusable layout code, CSS and assets. Families: `listing`, `tutorial`, `feature`, `article`, `news`, `faq`; saved IDs are `<family>-feed`.
+- Draft: exact structured input, source checks, caption, language, objective, intended platforms and registered asset IDs; stable UUID and revision.
+- Render: ordered PNGs plus exact input/HTML snapshots. Rendering is deterministic local Chrome/Puppeteer, with no AI-model call. An agent can prepare the copy and sources, then invoke the renderer.
+
+Actual drafts/assets/renders live in ignored `business-ops/content/`; source, templates and synthetic fixtures live in Git. Inspect Git status and preserve other work. Do not rewrite a design for each new post.
+
+## Create or edit a draft
+
+1. Read the available drafts (`bb spitakimou-assistant content list --json`) when editing/reusing existing work. Fetch the chosen draft with `content get UUID --json`; keep its revision for conflict protection.
+2. Choose the family and language. Follow CONTENT.md's file-based `content-cli.ts starter/save/render` workflow with `SPITAKIMOU_ROOT` set to the durable runtime. The BB CLI also exposes bounded `content save --input-json` and `content render UUID --revision N` operations. Use the schema, not an abbreviated documentation placeholder, as the input contract.
+3. Research actual sources. Listings need current advertised facts/price and VAT/agency terms; every listing slide needs a real property photo. Tutorial steps need actual current website screenshots. Feature claims must be observed. Article takeaways must come from the linked article. News needs a credible dated source. FAQs must be genuine published questions or clearly labelled suggested topics.
+4. Import original PNG/JPEG/WebP assets through the documented project `asset` command with HTTPS origin, credit, kind and rights note; use the returned IDs. Never invent or enhance property features, remove watermarks or imply that an agency image has an established social reuse licence without evidence.
+5. Save, render and inspect all slides visually. Keep Greek accents, readable contrast, correct ordering, legible copy and the original photograph. Fix overlong copy/layout errors and regenerate. A passing overflow check does not replace visual review.
+6. Confirm saved input and previews survive reload. In the handoff give the stable dashboard draft link, checked sources, language and any remaining source/rights limitations.
+
+Keep source timestamps honest: a fresh render does not recheck facts. Do not mark sources verified simply because a render succeeded. Edits can become `needs-review`; missing/illustrative/stale states must remain visible. Failed rendering retains the previous preview, which must be described as outdated.
+
+## Redesign a template
+
+Read CONTENT.md's redesign section. Change shared source, retain structured field bindings and text-fit checks, and regenerate chosen review drafts. CSS/layout changes do not automatically replace saved previews. Review Greek/English, longer headlines/prices, optional fields, different photos and ordered carousels before deployment. Feed is currently 1080×1350; a different canvas size only fits the portrait design with margins. Purpose-built Stories and Reels/video need separate work.
+
+Use the BB plugin-authoring and browser-automation skills for implementation/live UI checks. Use imagegen only where an illustrative bitmap improves the content; never for listing photography or recreating actual website screens. Changes to template versions require coordinated schema/migration work; do not bump the current literal version casually.
+
+## Operating boundary
+
+These commands create private drafts only. Publishing, scheduling, approval enforcement, recurring generation and performance analysis remain future deliverables. Do not call Metricool write tools, enable automations, change OAuth scopes, send mail or buy services as part of this workflow. Preserve existing Google/Zoho/Metricool connections and report data. Explicit later user authorization can extend the scope; this skill alone cannot.

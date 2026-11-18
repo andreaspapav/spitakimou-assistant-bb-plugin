@@ -1,6 +1,7 @@
 # Default deny: version only the explicitly allowed source locations below.
 /*
 !/.gitignore
+!/AGENTS.md
 !/PLAN.md
 !/RECOVERY.md
 !/schedule-inventory.json
