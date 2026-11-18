@@ -1,5 +1,7 @@
 # Spitakimou Assistant: agent entry point
 
+These repository instructions apply to the Spitakimou Assistant project (`proj_5x2rusdkjs`) only. The plugin selects its two skills and Mail tool for that project ID through `agent-scope.ts`; they are not general instructions for other BB projects. Keep these rules in this repository, never in user/global agent instruction or skill directories.
+
 This repository owns the installed BB business-assistant plugin, not the public property website. Read `PLAN.md` for delivered/pending work and `RECOVERY.md` before deployment, migration or recovery. Inspect live source/settings and Git status before changing anything; other agents may have left staged or unfinished work. Preserve it and commit only the changes belonging to your task.
 
 ## Source and runtime

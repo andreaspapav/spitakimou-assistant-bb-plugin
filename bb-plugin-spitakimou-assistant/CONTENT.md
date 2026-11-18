@@ -75,7 +75,7 @@ Do not uninstall first. The packaged server resolves the brand/template source a
 
 ## Template redesign and agent handoff
 
-Future agents discover the bundled `spitakimou-content` skill; repository `AGENTS.md` points to it and to this guide. The general `spitakimou-assistant` skill covers the dashboard, reports and account connections. New BB threads discover installed skill revisions; an already-running thread may retain its earlier skill catalog.
+Only agents in BB project `proj_5x2rusdkjs` receive the bundled `spitakimou-content` and `spitakimou-assistant` skills. `agent-scope.ts`, registered through `bb.agents.configure` in `server.ts`, selects both skills and the Mail tool by stable project ID, across providers and worktrees. Other projects receive none of these contributions. Repository `AGENTS.md` stays local to this checkout and points to this guide; never copy it or these skills into global/user instruction directories. The general assistant skill covers the dashboard, reports and account connections. Selection updates when BB assembles agent configuration; already-loaded conversation text cannot be removed retroactively.
 
 Templates, drafts and renders are separate objects. A template is shared HTML/CSS/brand source. A draft is structured content and provenance. A render is an output snapshot. Editing draft fields does not redesign its template; redesigning a template does not replace previously generated images. Regenerate chosen drafts to review a new design. An agent may research/prepare input, but the current render command itself makes no AI-model call.
 

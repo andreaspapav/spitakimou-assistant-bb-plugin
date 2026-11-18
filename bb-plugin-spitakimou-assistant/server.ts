@@ -1,5 +1,6 @@
 import { defineRpcContract, type BbPluginApi } from '@get-bb/plugin-sdk';
 import { z } from 'zod';
+import {projectAgentConfiguration} from './agent-scope';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { DEFAULT_ROOT, loadDashboard, readReport } from './data';
@@ -30,6 +31,7 @@ export const rpcContract=defineRpcContract({
   zoho_check:{input:z.null(),output:z.object({state:z.string(),checkedAt:z.string(),message:z.string(),accountCount:z.number().optional(),toolCount:z.number().optional()})}});
 export type Dashboard=z.infer<typeof dashboardSchema>;
 export default async function plugin(bb:BbPluginApi){
+  bb.agents.configure(projectAgentConfiguration);
   const settings=bb.settings.define({businessOpsRoot:{type:'string',label:'Assistant data directory',default:DEFAULT_ROOT},publicOrigin:{type:'string',label:'Public BB origin for Zoho sign-in',default:'https://papas.getbb.app'}});
   const zoho=new ZohoConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>bb.realtime.publish('changed',{}));
   bb.onDispose(()=>zoho.dispose());
