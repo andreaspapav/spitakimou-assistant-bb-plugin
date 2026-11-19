@@ -6,6 +6,7 @@ import {renderDraft} from './content-render.ts';
 import {sourceWarnings,type Draft} from './content-schema.ts';
 import {generationConfigSchema,proposalSchema,type Batch,type GenerationConfig,type WeeklyReview} from './growth-contract.ts';
 import {collectSources,sourceCandidates,rankCandidates} from './growth-sources.ts';
+import {collectListings,selectListings} from './growth-listings.ts';
 
 export function weekId(date=new Date()){
   const local=new Date(date.toLocaleString('en-US',{timeZone:'Europe/Nicosia'}));
@@ -31,14 +32,23 @@ export class Growth {
       this.db.set('growth-collect-lease',id,{until:Date.now()+5*60000});
       this.put(old??{id,createdAt:now,updatedAt:now,deadline:new Date(Date.now()+config.maxMinutes*60000).toISOString(),state:'collecting',config,documents:[],candidates:[],items:[],gaps:[],error:null,ownerThread:owner});return true;});
     if(!claimed)return this.batch(id);
-    try{const {documents,gaps}=await collectSources(config);const ranked=await rankCandidates(this.root,sourceCandidates(documents),documents,config);
-      const b=this.batch(id);b.documents=documents;b.candidates=ranked.candidates;const review=this.db.get<WeeklyReview>('growth-review');const previousItems=this.batches().filter(x=>x.id!==id&&Date.now()-Date.parse(x.createdAt)<config.repeatDays*86400000).flatMap(x=>x.items);const recentPosts=this.records<any>('growth-post').filter(p=>Date.now()-Date.parse(p.publishedAt)<config.repeatDays*86400000);b.candidates=b.candidates.filter(c=>!previousItems.some(i=>i.key===c.key||i.topic===c.topic)).map(c=>{const covered=recentPosts.some(p=>(p.text??'').toLowerCase().includes(c.topic.toLowerCase()));const experiment=review?.experiments.some(e=>e.family===c.family);return {...c,score:c.score-(covered?1000:0)+(experiment?3:0),rationale:c.rationale+(experiment?' Small allocation to a recorded, provisional experiment.':'')};}).filter(c=>c.score>-500).sort((a,b)=>b.score-a.score);b.gaps=[...gaps,...ranked.errors];
-      const used=new Set<string>();const selected=[];
-      for(const c of b.candidates)if(!used.has(c.family)&&selected.length<config.batchSize){selected.push(c);used.add(c.family);}
-      for(const c of b.candidates)if(selected.length<config.batchSize&&!selected.some(x=>x.key===c.key))selected.push(c);
-      b.items=selected.map((c,i)=>{const suggested=review?.experiments.find(e=>e.family===c.family);const local=new Date(Date.now()+(i+1)*86400000).toLocaleDateString('en-CA',{timeZone:'Europe/Nicosia'});
-        return {key:c.key,contentId:randomUUID(),family:c.family,topic:c.topic,objective:c.family==='article'||c.family==='listing'?'Qualified website visits':'Useful discovery and engagement',rationale:c.rationale+(suggested?` Proposed experiment: ${suggested.hypothesis}`:''),platforms:['instagram','facebook'],proposedAt:local+'T18:00 Europe/Nicosia',state:'planned',error:null,...(suggested?{experiment:{hypothesis:suggested.hypothesis,variable:suggested.variable,change:suggested.change,baselineIds:suggested.baselineIds.filter(x=>/^[a-f0-9-]{36}$/.test(x))}}:{})};});
-      if(b.items.length<config.batchSize)b.gaps.push(`Only ${b.items.length}/${config.batchSize} reliable, unrepeated candidates. No filler generated.`);
+    try{const {documents,gaps}=await collectSources(config);
+      // Listing history spans 60 days regardless of repeatDays so the same property is not re-posted soon.
+      const batches=this.batches().filter(x=>x.id!==id),listingHistory=batches.filter(x=>Date.now()-Date.parse(x.createdAt)<60*86400000).flatMap(x=>x.items).filter(i=>i.listing).map(i=>({url:i.listing!.url,district:i.listing!.district,deal:i.listing!.deal,type:i.listing!.type,agency:i.listing!.agency,priceBand:i.listing!.priceBand}));
+      const listings=config.listingsPerWeek?await collectListings({week:id,quota:config.listingsPerWeek,history:listingHistory}):{documents:[],metas:[],gaps:[],considered:0};
+      documents.push(...listings.documents);gaps.push(...listings.gaps);
+      const ranked=await rankCandidates(this.root,sourceCandidates(documents),documents,config);
+      const b=this.batch(id);b.documents=documents;b.listingsConsidered=listings.considered;const review=this.db.get<WeeklyReview>('growth-review');const previousItems=batches.filter(x=>Date.now()-Date.parse(x.createdAt)<config.repeatDays*86400000).flatMap(x=>x.items);const recentPosts=this.records<any>('growth-post').filter(p=>Date.now()-Date.parse(p.publishedAt)<config.repeatDays*86400000);
+      b.candidates=ranked.candidates.filter(c=>c.family!=='listing'||listings.metas.some(m=>m.key===c.key)).filter(c=>c.family==='listing'||!previousItems.some(i=>i.key===c.key||i.topic===c.topic)).map(c=>{const covered=c.family!=='listing'&&recentPosts.some(p=>(p.text??'').toLowerCase().includes(c.topic.toLowerCase()));const experiment=review?.experiments.some(e=>e.family===c.family);return {...c,score:c.score-(covered?1000:0)+(experiment?3:0),rationale:c.rationale+(experiment?' Small allocation to a recorded, provisional experiment.':'')};}).filter(c=>c.score>-500).sort((a,b)=>b.score-a.score);b.gaps=[...gaps,...ranked.errors];
+      // Daily listings chosen by quality, freshness and variety; the remaining quota is one post from the least-used other family.
+      const chosenListings=selectListings(listings.metas.filter(m=>b.candidates.some(c=>c.key===m.key)),listingHistory,config.listingsPerWeek);
+      const others=[];const used=new Set<string>();for(const c of b.candidates)if(c.family!=='listing'&&!used.has(c.family)&&others.length<config.batchSize-config.listingsPerWeek){others.push(c);used.add(c.family);}
+      const slot=(day:number,time:string)=>new Date(Date.now()+day*86400000).toLocaleDateString('en-CA',{timeZone:'Europe/Nicosia'})+'T'+time+' Europe/Nicosia';
+      const toItem=(c:typeof b.candidates[number],proposedAt:string,listing?:typeof chosenListings[number])=>{const suggested=review?.experiments.find(e=>e.family===c.family);
+        return {key:c.key,contentId:randomUUID(),family:c.family,topic:c.topic,objective:c.family==='article'||c.family==='listing'?'Qualified website visits':'Useful discovery and engagement',rationale:(listing?`Daily listing: score ${listing.score} (${listing.reasons.join(', ')||'no special signals'}); ${listing.district} ${listing.deal}, ${listing.type}, ${listing.priceBand}${listing.agency?', '+listing.agency:''}. `:'')+c.rationale+(suggested?` Proposed experiment: ${suggested.hypothesis}`:''),platforms:['instagram','facebook'],proposedAt,state:'planned' as const,error:null,...(listing?{listing}:{}),...(suggested?{experiment:{hypothesis:suggested.hypothesis,variable:suggested.variable,change:suggested.change,baselineIds:suggested.baselineIds.filter(x=>/^[a-f0-9-]{36}$/.test(x))}}:{})};};
+      b.items=[...chosenListings.map((m,i)=>toItem(b.candidates.find(c=>c.key===m.key)!,slot(i+1,'18:00'),m)),...others.map((c,i)=>toItem(c,slot(3+i*2,'12:00')))];
+      if(chosenListings.length<config.listingsPerWeek)b.gaps.push(`Only ${chosenListings.length}/${config.listingsPerWeek} eligible, unrepeated listings with complete data. No filler generated.`);
+      if(others.length<config.batchSize-config.listingsPerWeek)b.gaps.push(`Only ${others.length}/${config.batchSize-config.listingsPerWeek} reliable non-listing posts. No filler generated.`);
       b.state=b.items.length?'ready':'partial';b.deadline=new Date(Date.now()+config.maxMinutes*60000).toISOString();return this.put(b);
     }catch{const b=this.batch(id);b.state='failed';b.error='Public source collection failed. Retry next run or inspect sources.';return this.put(b);}
     finally{this.db.set('growth-collect-lease',id,null);}

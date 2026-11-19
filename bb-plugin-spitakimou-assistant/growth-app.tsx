@@ -17,6 +17,7 @@ export function GrowthPanel({view,go}:{view:'plan'|'results';go:(path:string)=>v
         <p className="sk-muted">An agent researches and writes the drafts. Sources and renders run locally. This uses the configured model’s allowance; BB and this machine must remain running. Generated drafts require your exact-version approval before any submission.</p>
         <details><summary>Adjust generation</summary><div className="sc-fields">
           <label>Items per week<input type="number" min={1} max={8} value={config.batchSize} onChange={e=>setConfig({...config,batchSize:Number(e.target.value)})}/></label>
+          <label>Of which daily listings<input type="number" min={0} max={Math.min(7,config.batchSize)} value={config.listingsPerWeek} onChange={e=>setConfig({...config,listingsPerWeek:Number(e.target.value)})}/></label>
           <label>Weekly cron (Cyprus)<input value={config.cron} onChange={e=>setConfig({...config,cron:e.target.value})}/></label>
           <label>Language<select value={config.language} onChange={e=>setConfig({...config,language:e.target.value as GenerationConfig['language']})}><option value="mixed">Greek & English</option><option value="el">Greek</option><option value="en">English</option></select></label>
           <label>Maximum source pages<input type="number" min={3} max={20} value={config.maxSources} onChange={e=>setConfig({...config,maxSources:Number(e.target.value)})}/></label>

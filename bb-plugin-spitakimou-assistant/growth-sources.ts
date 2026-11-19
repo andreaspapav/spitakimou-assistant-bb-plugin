@@ -13,26 +13,27 @@ export function extractDocument(html:string,url:string,checkedAt:string):SourceD
   const publishedAt=html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1];
   return {id:createHash('sha256').update(url).digest('hex').slice(0,20),url,title,text,checkedAt,sha256:createHash('sha256').update(html).digest('hex'),links,images,...(publishedAt?{publishedAt}:{})};
 }
-export async function readSource(url:string,fetcher:typeof fetch=fetch):Promise<SourceDocument>{
+export async function fetchHtml(url:string,fetcher:typeof fetch=fetch){
   url=new URL(url).hostname==='www.spitakimou.com.cy'?publicSource(url):newsSource(url);const r=await fetcher(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'Spitakimou-Assistant/1.0 (private content research)'}});
   if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))throw new Error('Public page unavailable');
   const reader=r.body?.getReader();if(!reader)throw new Error('Empty source');let bytes=0;const parts:Uint8Array[]=[];
   for(;;){const p=await reader.read();if(p.done)break;bytes+=p.value.length;if(bytes>3_000_000){await reader.cancel();throw new Error('Source exceeds limit');}parts.push(p.value);}
-  const doc=extractDocument(Buffer.concat(parts).toString(),url,new Date().toISOString());if(doc.text.length<100||/Just a moment|Checking your browser/.test(doc.title))throw new Error('Source is unavailable or challenged');return doc;
+  return Buffer.concat(parts).toString();
+}
+export async function readSource(url:string,fetcher:typeof fetch=fetch):Promise<SourceDocument>{
+  url=new URL(url).hostname==='www.spitakimou.com.cy'?publicSource(url):newsSource(url);
+  const doc=extractDocument(await fetchHtml(url,fetcher),url,new Date().toISOString());if(doc.text.length<100||/Just a moment|Checking your browser/.test(doc.title))throw new Error('Source is unavailable or challenged');return doc;
 }
 export async function collectSources(config:GenerationConfig,fetcher:typeof fetch=fetch){
   const documents:SourceDocument[]=[],gaps:string[]=[];
-  const queue=[origin+'/en',origin+'/en/guides',origin+'/en/for-sale/property/nicosia/all',...config.extraSources,...config.newsSources];const seen=new Set<string>();
+  const queue=[origin+'/en',origin+'/en/guides',...config.extraSources,...config.newsSources];const seen=new Set<string>();
   while(queue.length&&seen.size<config.maxSources){const url=queue.shift()!;if(seen.has(url))continue;seen.add(url);
     try{const doc=await readSource(url,fetcher);documents.push(doc);
       if(/\/en\/guides\/buying/.test(new URL(url).pathname))queue.push(...doc.links.filter(x=>/\/en\/discover\//.test(x)).slice(0,2));
       if(new URL(url).pathname==='/en/guides')queue.push(...doc.links.filter(x=>/\/en\/guides\/buying\//.test(x)).slice(0,4));
-      // Listing detail links are discovered from a public results page, never a database.
-      if(/\/en\/for-sale/.test(url))queue.push(...doc.links.filter(x=>/\/en\/(?:listings|listing|property)\//.test(x)).slice(0,3));
     }catch{gaps.push(`Source unavailable: ${url}. No facts inferred.`);}
   }
   if(queue.some(u=>!seen.has(u)))gaps.push('Configured source-page limit reached; unread candidates have no freshness or fact-check claim.');
-  if(!documents.some(d=>/\/en\/(?:listings|listing|property)\//.test(d.url)))gaps.push('No fresh individual listing with reusable photograph discovered in the bounded public pages. Add an explicit public listing URL to extra sources.');
   if(!documents.some(d=>d.publishedAt&&new URL(d.url).hostname!=='www.spitakimou.com.cy'))gaps.push('No current, dated news source available. No news invented; configure a dated CBN or Central Bank public article.');
   return {documents,gaps};
 }
