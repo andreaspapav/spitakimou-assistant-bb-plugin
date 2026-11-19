@@ -8,6 +8,10 @@ A warm, editorial property-discovery system: existing multicolour wordmark, dark
 
 `brand/tokens.json` is the design contract; `templates/feed.css` implements it. Commissioner headings and Manrope body text reuse font assets available in the website repository; the currently deployed site falls back to system sans in inspected areas. This kit makes the established font assets explicit, without claiming they are currently applied everywhere on the live site.
 
+Feature graphics (19 Nov 2026): decorative icons only, chosen per draft via `graphic`; never imitate website screens.
+
+Visual system (CSS-only refresh, 18 Nov 2026): logo-palette stripe, soft gold/purple glows, pill label and CTA button, shadowed cards, numbered badges. Photographs are still contained unchanged; a blurred copy of the same photo only fills the letterbox margin behind it.
+
 ## Rules
 
 - Use `brand/logo.svg` unchanged in full colour on paper/white, with at least 24 px of clear space. Never distort, recolour, rebuild, crop or overlay the wordmark on a busy photograph. Dark layouts put it on a paper panel.
