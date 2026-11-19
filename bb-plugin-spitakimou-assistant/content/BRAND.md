@@ -10,7 +10,7 @@ A warm, editorial property-discovery system: existing multicolour wordmark, dark
 
 Feature graphics (19 Nov 2026): decorative icons only, chosen per draft via `graphic`; never imitate website screens.
 
-Visual system (CSS-only refresh, 18 Nov 2026): logo-palette stripe, soft gold/purple glows, pill label and CTA button, shadowed cards, numbered badges. Photographs are still contained unchanged; a blurred copy of the same photo only fills the letterbox margin behind it.
+Visual system (CSS-only refresh, 18 Nov 2026): logo-palette stripe, soft gold/purple glows, pill label and CTA button, shadowed cards, numbered badges. Listing heroes now fill edge to edge (cropped to fit, centred; the registered photo is never edited, and watermarks stay visible in the centre); other families still contain photographs unchanged; a blurred copy of the same photo only fills the letterbox margin behind it.
 
 ## Rules
 

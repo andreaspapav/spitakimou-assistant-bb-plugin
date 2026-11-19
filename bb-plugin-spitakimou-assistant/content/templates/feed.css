@@ -502,3 +502,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:800}p{overflow-wrap:anywhere}.cond{font-stret
 .listing .price-row .price{flex:0 1 auto;max-width:100%}
 .listing .price-row .price-period{font-size:28px;line-height:1.4;font-weight:700;color:var(--muted);max-height:none;flex:none}
 .cta-logo{height:1.25em;width:auto;vertical-align:-.28em;margin:0 .05em}
+/* Listing hero fills edge to edge (cropped to fit, centred); the saved asset itself stays unchanged. */
+.listing .hero .media::before{display:none}
+.listing .hero .media img{object-fit:cover;object-position:center}
+.listing:has(.numbers.wide) .hero{height:auto}.listing:has(.numbers.wide) .hero .media img,.listing .hero .media img{height:100%;top:0}
