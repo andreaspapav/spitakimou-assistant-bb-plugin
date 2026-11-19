@@ -488,3 +488,17 @@ h1,h2,p{margin:0}h1,h2{font-weight:800}p{overflow-wrap:anywhere}.cond{font-stret
 .tutorial-content.cover .t-h1{font-size:100px;line-height:1.1;max-height:260px}
 .tutorial-content.cover .browser{margin-bottom:0}
 .tutorial-content.cover .t-h1{padding:6px 0 18px;max-height:290px}
+
+/* Listing v2: the photo fills all height above the details; logo lives in the CTA; pills sit beside the area. */
+.listing .hero{height:auto;flex:1 1 0;min-height:340px}
+.listing .hero .media img{top:0;height:100%}
+.listing .hero .media::after{display:none}
+.listing .listing-panel{flex:none}
+.loc-row{display:flex;align-items:center;gap:18px;flex:none;min-width:0}
+.loc-row .location{flex:0 1 auto;min-width:0;max-width:56%}
+.loc-pills{display:flex;gap:10px;flex:none;align-items:center}
+.loc-pills .pill{font-size:19px}.loc-pills .pill.white{background:#fff;color:var(--ink);border:1.5px solid var(--accent-rule)}
+.price-row{display:flex;align-items:baseline;gap:20px;min-width:0}
+.listing .price-row .price{flex:0 1 auto;max-width:100%}
+.listing .price-row .price-period{font-size:28px;line-height:1.4;font-weight:700;color:var(--muted);max-height:none;flex:none}
+.cta-logo{height:1.25em;width:auto;vertical-align:-.28em;margin:0 .05em}

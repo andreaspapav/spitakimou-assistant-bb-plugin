@@ -50,11 +50,12 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
  const deal=listing?.deal==='rent'?(el?'Ενοικιάζεται':'For rent'):listing?.deal==='sale'?(el?'Πωλείται':'For sale'):'';
  const type=listing?.typeLabel||({plot:el?'Οικόπεδο':'Plot',flat:el?'Διαμέρισμα':'Apartment',house:el?'Κατοικία':'House',other:''}[listing?.propertyType||'other']);
  const pill=(s:string,cls='accent')=>s?fit(s,'pill '+cls,19,'span'):'';
- const header=`<div class="logo-tab"><img alt="Spitakimou" src="data:image/svg+xml;base64,${logo}"></div><div class="tr">${f==='listing'?pill(deal)+pill(type||labels[f],'white'):pill(labels[f])+pill(date||'','white')}</div>`;
+ const header0=`<div class="logo-tab"><img alt="Spitakimou" src="data:image/svg+xml;base64,${logo}"></div><div class="tr">${f==='listing'?pill(deal)+pill(type||labels[f],'white'):pill(labels[f])+pill(date||'','white')}</div>`;
+ const header=f==='listing'?'':header0;
  let inner='';
  if(f==='listing'){
   const facts=listing?.facts?.length?`<div class="facts">${listing.facts.map(p=>`<div class="fact">${fit(p.label,'k',23,'span')}${fit(p.value,'v',26,'span')}</div>`).join('')}</div>`:'';
-  inner=`<section class="hero">${image}</section><div class="bar"></div><div class="content listing-panel"><div class="listing-heading">${eyebrow}${fit(slide.location,'location',26)}${heading('title')}</div><div class="numbers${(listing?.facts?.length||0)>2?' wide':''}"><div>${fit(listing?.priceLabel||(listing?.deal==='rent'?(el?'Μηνιαίο ενοίκιο':'Monthly rent'):(el?'Ζητούμενη τιμή':'Asking price')),'price-label',22)}${fit(slide.price,'price cond',42)}${fit(listing?.pricePeriod||'','price-period',23)}</div>${facts}</div>${body()}${points}${note}${fit(listing?.agency||'','agency',23)}</div>`;
+  inner=`<section class="hero">${image}</section><div class="bar"></div><div class="content listing-panel"><div class="listing-heading">${eyebrow}<div class="loc-row">${fit(slide.location,'location',26)}<div class="loc-pills">${pill(deal)}${pill(type||labels[f],'white')}</div></div>${heading('title')}</div><div class="numbers${(listing?.facts?.length||0)>2?' wide':''}"><div>${fit(listing?.priceLabel||(listing?.deal==='rent'?(el?'Μηνιαίο ενοίκιο':'Monthly rent'):(el?'Ζητούμενη τιμή':'Asking price')),'price-label',22)}<div class="price-row">${fit(slide.price,'price cond',42)}${fit(listing?.pricePeriod||'','price-period',23,'span')}</div></div>${facts}</div>${body()}${points}${note}${fit(listing?.agency||'','agency',23)}</div>`;
  }else if(f==='tutorial'){
   const role=slide.tutorialRole||'step';
   const steps=input.slides.filter(s=>!s.tutorialRole||s.tutorialRole==='step');
@@ -77,6 +78,9 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
   inner=`<div class="qmark cond" aria-hidden="true">?</div><div class="content faq-content">${eyebrow}${heading('question')}<div class="answer"><h2 class="underline">${el?'Η απάντησή μας':'Our answer'}</h2>${body()}${points}${image}</div>${note}</div>`;
  }
  const swipe=input.slides.length>1&&index===0?`<div class="swipe" aria-hidden="true"><span>${el?'Σύρετε':'Swipe'}</span>${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</div>`:'';
- const footer=`${swipe}<div class="cta${swipe?' has-swipe':''}" data-fit data-min="26">${escapeHtml(input.cta)}</div><footer class="foot"><span data-fit data-min="18">${escapeHtml(source)}</span><span class="page-number">${String(index+1).padStart(2,'0')} / ${String(input.slides.length).padStart(2,'0')}</span></footer>`;
+ const logoImg=`<img class="cta-logo" alt="Spitakimou" src="data:image/svg+xml;base64,${logo}">`;
+ const ctaParts=input.cta.split(/spitakimou/i);
+ const ctaHtml=f!=='listing'?escapeHtml(input.cta):ctaParts.length>1?ctaParts.map(escapeHtml).join(logoImg):escapeHtml(input.cta)+' '+logoImg;
+ const footer=`${swipe}<div class="cta${swipe?' has-swipe':''}" data-fit data-min="26">${ctaHtml}</div><footer class="foot"><span data-fit data-min="18">${escapeHtml(source)}</span><span class="page-number">${String(index+1).padStart(2,'0')} / ${String(input.slides.length).padStart(2,'0')}</span></footer>`;
  return {html:header+inner+footer,variant:listing?.propertyType||'other',theme:f==='feature'?'promo':f};
 }
