@@ -10,7 +10,7 @@ export const generationConfigSchema=z.object({
   // Explicit public sources only. Never discover credentials or assume a database exists.
   newsSources:z.array(z.string().url().refine(v=>{const u=new URL(v);return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&['www.cbn.com.cy','www.centralbank.cy'].includes(u.hostname);})).max(4).default([]),
   extraSources:z.array(z.string().url().refine(v=>new URL(v).hostname==='www.spitakimou.com.cy'&&new URL(v).protocol==='https:')).max(8).default([]),
-}).strict().refine(c=>c.listingsPerWeek<=c.batchSize,{message:'listingsPerWeek cannot exceed items per week',path:['listingsPerWeek']});
+}).strict();
 export type GenerationConfig=z.infer<typeof generationConfigSchema>;
 export const documentSchema=z.object({id:z.string(),url:z.string().url(),title:z.string(),text:z.string(),checkedAt:z.iso.datetime(),sha256:z.string(),publishedAt:z.string().optional(),links:z.array(z.string()),images:z.array(z.string())});
 export type SourceDocument=z.infer<typeof documentSchema>;

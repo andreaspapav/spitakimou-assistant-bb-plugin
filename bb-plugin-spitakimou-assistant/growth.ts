@@ -17,8 +17,9 @@ export class Growth {
   db:PublishingDB;store:ContentStore;root:string;
   constructor(root:string){this.root=root;this.db=new PublishingDB(root);this.store=new ContentStore(root);}
   close(){this.db.close();}
-  config(){return generationConfigSchema.parse(this.db.get('growth-config')??{});}
-  configure(raw:unknown){const config=generationConfigSchema.parse(raw);this.db.set('growth-config','singleton',config);return config;}
+  // A config saved before listingsPerWeek existed is clamped rather than rejected, so status and the dashboard keep working.
+  config(){const c=generationConfigSchema.parse(this.db.get('growth-config')??{});return {...c,listingsPerWeek:Math.min(c.listingsPerWeek,c.batchSize)};}
+  configure(raw:unknown){const config=generationConfigSchema.parse(raw);if(config.listingsPerWeek>config.batchSize)throw new Error('listingsPerWeek cannot exceed items per week');this.db.set('growth-config','singleton',config);return config;}
   batches():Batch[]{return this.records<Batch>('growth-batch').sort((a,b)=>b.id.localeCompare(a.id));}
   records<T=any>(kind:string):T[]{return this.db.db.prepare('SELECT value FROM records WHERE kind=? ORDER BY rowid DESC LIMIT 5000').all(kind).map((r:any)=>JSON.parse(r.value));}
   batch(id=weekId()){const value=this.db.get<Batch>('growth-batch',id);if(!value)throw new Error('Prepare this weekly batch first.');return value;}

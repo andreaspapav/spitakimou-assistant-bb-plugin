@@ -39,3 +39,8 @@ test('collection reads rotating results pages, shortlists, and records gaps with
   assert.ok(seen.filter(u=>!u.includes('/listings/')).length>=10);assert.ok(r.metas.length>0&&r.metas.length<=14);assert.ok(r.gaps.some(g=>/famagusta/.test(g)));assert.ok(r.metas.every(m=>m.agency&&m.score>0));
   const none=await collectListings({week:'2026-11-16',quota:7,history:[],fetcher:(async()=>new Response('',{status:500})) as typeof fetch});assert.equal(none.metas.length,0);assert.ok(none.gaps.some(g=>/No listing post/.test(g)));
 });
+test('a config saved before listingsPerWeek existed is clamped, not rejected',async t=>{
+  const {mkdtemp,rm}=await import('node:fs/promises');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const {Growth}=await import('./growth.ts');
+  const root=await mkdtemp(join(tmpdir(),'growth-config-'));const g=new Growth(root);t.after(async()=>{g.close();await rm(root,{recursive:true,force:true});});
+  g.db.set('growth-config','singleton',{paused:false,batchSize:4});assert.equal(g.config().listingsPerWeek,4);assert.throws(()=>g.configure({batchSize:4,listingsPerWeek:6}),/cannot exceed/);assert.equal(g.configure({batchSize:8,listingsPerWeek:7}).listingsPerWeek,7);
+});
