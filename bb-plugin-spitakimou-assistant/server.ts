@@ -112,7 +112,7 @@ export default async function plugin(bb:BbPluginApi){
     mark_read:async({id})=>{await readReport((await settings.get()).businessOpsRoot,id);const read=await bb.storage.kv.get<string[]>('readReports')??[];
       await bb.storage.kv.set('readReports',[id,...read.filter(x=>x!==id)].slice(0,90));bb.realtime.publish('changed',{});return {ok:true};}});
   bb.cli.register({name:'spitakimou-assistant',summary:'Read the Spitakimou dashboard and saved SEO reports',commands:[
-    {name:'growth',summary:'Weekly plans, draft generation and read-only performance',usage:'bb spitakimou-assistant growth status|runtime|prepare|context|accept --input-json JSON|finish|sync|review|configure|automation|verify-initial'},
+    {name:'growth',summary:'Weekly plans, draft generation and read-only performance',usage:'bb spitakimou-assistant growth status|runtime|prepare|context|source ITEM_KEY|accept --input-json JSON|finish|sync|review|configure|automation|verify-initial'},
     {name:'content',summary:'List, inspect, save or render content drafts',usage:'bb spitakimou-assistant content list|get ID|save --input-json JSON|render ID --revision N'},
     {name:'publishing',summary:'Review status or submit an owner-approved exact version; agents cannot approve',usage:'bb spitakimou-assistant publishing review ID|plan --input-json JSON|submit ID VERSION|reconcile'},
     {name:'status',summary:'Dashboard data',usage:'bb spitakimou-assistant status [--json]'},
@@ -126,6 +126,7 @@ export default async function plugin(bb:BbPluginApi){
         else if(args[1]==='runtime')value=await growth.runtime();
         else if(args[1]==='prepare'){const ownerAt=args.indexOf('--owner');value=await growth.with(g=>g.prepare(ownerAt>=0?z.string().regex(/^thr_[a-z0-9]+$/).parse(args[ownerAt+1]):null));}
         else if(args[1]==='context')value=await growth.with(g=>g.context(args[2]));
+        else if(args[1]==='source'){if(!args[2])throw new Error('Use growth source ITEM_KEY [BATCH_ID]');value=await growth.with(async g=>g.source(args[2],args[3]?.startsWith('--')?undefined:args[3]));}
         else if(args[1]==='accept')value=await growth.with(g=>g.accept(payload()));
         else if(args[1]==='finish'){const p=at>=0?payload():{};value=await growth.finish(p.batchId,p.gap??'');}
         else if(args[1]==='sync')value=await growth.sync();
@@ -133,7 +134,7 @@ export default async function plugin(bb:BbPluginApi){
         else if(args[1]==='configure')value=await growth.configure(payload());
         else if(args[1]==='automation')value=await growth.installAutomation(payload());
         else if(args[1]==='verify-initial')value=await growth.verifyInitial();
-        else throw new Error('Use growth status|runtime|prepare|context|accept|finish|sync|review|configure|automation|verify-initial');
+        else throw new Error('Use growth status|runtime|prepare|context|source ITEM_KEY|accept|finish|sync|review|configure|automation|verify-initial');
         bb.realtime.publish('content-changed',{});return {exitCode:0,stdout:JSON.stringify(value)};
       }
       if(args[0]==='publishing'){let value;
