@@ -470,3 +470,21 @@ h1,h2,p{margin:0}h1,h2{font-weight:800}p{overflow-wrap:anywhere}.cond{font-stret
 .tutorial-content.recap .t-h1{height:130px;font-size:92px}.tutorial-content.recap .icon-art{max-height:300px}.tutorial-content.recap .point-text{font-size:32px}
 .tutorial-content.cover .t-h1{height:260px}
 .tutorial .blob{width:520px;height:520px;right:-190px;bottom:50px}.tutorial-content .icon-art{max-height:280px;margin-right:10px}
+
+/* First slide of a carousel: a visible swipe cue. */
+.swipe{position:absolute;right:64px;bottom:112px;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:26px;font-weight:800;line-height:1;box-shadow:0 14px 28px -14px rgba(20,24,26,.55)}
+.swipe svg{width:30px;height:30px;stroke-width:3}.cta.has-swipe{max-width:640px}
+/* Tutorial cover: hook headline, step preview chips, and a cropped real screenshot as a teaser. */
+.tutorial-content.cover .t-h1{height:auto;font-size:104px;line-height:1.02;max-height:230px}
+.tutorial-content.cover .t-sub{font-size:34px;max-height:110px;margin:0}
+.teaser{display:flex;flex-direction:column;gap:12px;flex:none}
+.chip{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--accent-rule);border-radius:999px;padding:10px 26px 10px 12px;width:fit-content;max-width:100%;box-shadow:0 10px 22px -16px rgba(20,24,26,.45)}
+.chip b{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:26px;flex:none}
+.chip-text{font-size:30px;line-height:1.35;font-weight:700;display:block}
+.tutorial-content.cover .browser{flex:1;min-height:200px;max-height:none;box-shadow:0 36px 60px -34px rgba(20,24,26,.55);margin-bottom:-30px}
+.tutorial-content.cover .screen .media,.tutorial-content.cover .screen .photo{height:100%}
+.tutorial-content.cover .photo{object-fit:cover;object-position:top center}
+.swipe{padding:12px 20px 12px 24px;font-size:24px;bottom:116px}.swipe svg{width:26px;height:26px}.cta.has-swipe{max-width:720px}
+.tutorial-content.cover .t-h1{font-size:100px;line-height:1.1;max-height:260px}
+.tutorial-content.cover .browser{margin-bottom:0}
+.tutorial-content.cover .t-h1{padding:6px 0 18px;max-height:290px}

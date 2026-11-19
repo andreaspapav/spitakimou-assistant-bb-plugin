@@ -61,7 +61,8 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
   const number=input.slides.slice(0,index+1).filter(s=>!s.tutorialRole||s.tutorialRole==='step').length;
   const progress=`<div class="progress" aria-hidden="true">${steps.map((_,i)=>`<i class="${i<number?'on':''}"></i>`).join('')}</div>`;
   const browser=image?`<div class="browser"><div class="chrome"><i></i><i></i><i></i><div class="url">spitakimou.com.cy</div></div><div class="screen">${image}</div></div>`:'';
-  inner=`${role==='step'?progress:'<div class="blob" aria-hidden="true"></div>'}<div class="content tutorial-content ${role}">${role==='step'?`<div class="step-head"><div class="step-num cond">${number}</div><div>${eyebrow}${heading('step-title')}${body('step-desc')}</div></div>`:`${eyebrow}${heading('t-h1')}${body('t-sub')}`}${points}${role!=='step'&&!image?iconArt({...slide,graphic:slide.graphic||{icons:role==='cover'?['search','home','pin']:['check','key','heart']}},input.language):''}${browser}${note}</div>`;
+  const teaser=role==='cover'&&slide.points.length?`<div class="teaser">${slide.points.map((p,i)=>`<div class="chip"><b aria-hidden="true">${i+1}</b>${fit(p,'chip-text',24,'span')}</div>`).join('')}</div>`:'';
+  inner=`${role==='step'?progress:image?'':'<div class="blob" aria-hidden="true"></div>'}<div class="content tutorial-content ${role}">${role==='step'?`<div class="step-head"><div class="step-num cond">${number}</div><div>${eyebrow}${heading('step-title')}${body('step-desc')}</div></div>`:`${eyebrow}${heading('t-h1')}${body('t-sub')}`}${role==='cover'?teaser:points}${role!=='step'&&!image?iconArt({...slide,graphic:slide.graphic||{icons:role==='cover'?['search','home','pin']:['check','key','heart']}},input.language):''}${browser}${note}</div>`;
  }else if(f==='feature'){
   // Decorative icons only (no UI recreation, no facts). A draft may choose `graphic`; otherwise the icons follow its wording and the arrangement varies by headline so posts differ.
   const art=image?'':iconArt(slide,input.language);
@@ -75,6 +76,7 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
  }else{
   inner=`<div class="qmark cond" aria-hidden="true">?</div><div class="content faq-content">${eyebrow}${heading('question')}<div class="answer"><h2 class="underline">${el?'Η απάντησή μας':'Our answer'}</h2>${body()}${points}${image}</div>${note}</div>`;
  }
- const footer=`<div class="cta" data-fit data-min="26">${escapeHtml(input.cta)}</div><footer class="foot"><span data-fit data-min="18">${escapeHtml(source)}</span><span class="page-number">${String(index+1).padStart(2,'0')} / ${String(input.slides.length).padStart(2,'0')}</span></footer>`;
+ const swipe=input.slides.length>1&&index===0?`<div class="swipe" aria-hidden="true"><span>${el?'Σύρετε':'Swipe'}</span>${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</div>`:'';
+ const footer=`${swipe}<div class="cta${swipe?' has-swipe':''}" data-fit data-min="26">${escapeHtml(input.cta)}</div><footer class="foot"><span data-fit data-min="18">${escapeHtml(source)}</span><span class="page-number">${String(index+1).padStart(2,'0')} / ${String(input.slides.length).padStart(2,'0')}</span></footer>`;
  return {html:header+inner+footer,variant:listing?.propertyType||'other',theme:f==='feature'?'promo':f};
 }
