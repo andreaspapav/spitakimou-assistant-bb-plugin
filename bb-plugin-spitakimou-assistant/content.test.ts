@@ -50,3 +50,6 @@ test('captions keep five hashtags at most and listing captions stay short',async
  assert.equal(captionBody('Line one\nhttps://www.spitakimou.com.cy/en?utm_source=social\n\n#A #B'),'Line one');
  const store=await temporary(t);const input=await carousel(store);input.caption='Short caption #a #b #c #d #e #f';assert.match(contentWarnings(input).join(' '),/at most 5 hashtags/);
  input.caption='x'.repeat(401)+' https://example.com/'+'y'.repeat(300);assert.match(contentWarnings(input).join(' '),/under 400 characters/);input.caption='x'.repeat(390)+' https://example.com/'+'y'.repeat(300)+'\n#a';assert.deepEqual(contentWarnings(input),[]);});
+test('website listings neither expire nor need re-review after edits while listing checks are switched off',async t=>{const store=await temporary(t);const input=await carousel(store);input.sources[0].checkedAt='2020-01-01T00:00:00.000Z';assert.deepEqual(sourceWarnings(input),[]);
+ const d=await store.save(input);const edited=await store.save({...d.input,caption:'Edited caption'},d.id,d.revision);assert.equal(edited.input.sourceState,'verified');
+ const faq=verified();faq.sources[0].checkedAt='2020-01-01T00:00:00.000Z';assert.match(sourceWarnings(faq).join(' '),/stale/);});

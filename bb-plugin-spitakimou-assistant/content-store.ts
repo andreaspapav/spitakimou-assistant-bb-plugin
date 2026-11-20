@@ -2,7 +2,7 @@ import {mkdir,readFile,writeFile,rename,readdir,lstat,open,rm} from 'node:fs/pro
 import {constants} from 'node:fs';
 import {join,resolve,relative,sep} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
-import {assetSchema,draftSchema,draftInputSchema,uuid,type Draft,type DraftInput,type Asset} from './content-schema.ts';
+import {sourceReviewed,assetSchema,draftSchema,draftInputSchema,uuid,type Draft,type DraftInput,type Asset} from './content-schema.ts';
 
 /** All access stays under ignored content storage. Never resolve a client-supplied path. */
 export class ContentStore{
@@ -17,7 +17,7 @@ export class ContentStore{
   async save(raw:unknown,id?:string,expectedRevision?:number,reservedId?:string){const input=draftInputSchema.parse(raw);await this.init();const draftId=id?uuid.parse(id):reservedId?uuid.parse(reservedId):randomUUID();const dir=await this.safe(`drafts/${draftId}`);await mkdir(dir,{recursive:true,mode:0o700});const lock=await this.safe(`drafts/${draftId}/write.lock`);let handle;try{handle=await open(lock,'wx',0o600);}catch{throw new Error('Draft is being saved. Retry in a moment.');}try{
     if(reservedId&&!id){try{await this.get(draftId);throw new Error("Reserved draft already exists; recover its saved progress.");}catch(e:any){if(e.code!=="ENOENT")throw e;}}
     const previous=id?await this.get(id):null;if(previous&&previous.revision!==expectedRevision)throw new Error('This draft changed in another window. Reload before saving.');
-    if(previous&&JSON.stringify(previous.input)!==JSON.stringify(input)&&input.sourceState==='verified'&&input.sources.every(s=>previous.input.sources.some(p=>p.url===s.url&&p.checkedAt===s.checkedAt)))input.sourceState='needs-review';
+    if(previous&&JSON.stringify(previous.input)!==JSON.stringify(input)&&input.sourceState==='verified'&&sourceReviewed(input.family)&&input.sources.every(s=>previous.input.sources.some(p=>p.url===s.url&&p.checkedAt===s.checkedAt)))input.sourceState='needs-review';
     const now=new Date().toISOString();const draft:Draft={id:draftId,templateId:`${input.family}-feed`,status:'draft',revision:(previous?.revision??0)+1,createdAt:previous?.createdAt??now,updatedAt:now,input,renderState:'pending',renderedRevision:previous?.renderedRevision??null,renderId:previous?.renderId??null,error:null,previewCount:previous?.previewCount??0};await this.atomic(`drafts/${draftId}/draft.json`,draft);return draft;
   }finally{await handle.close();await rm(lock,{force:true});}}
   async finish(id:string,revision:number,result:Pick<Draft,'renderState'|'renderId'|'renderedRevision'|'previewCount'|'error'>){const lock=await this.safe(`drafts/${uuid.parse(id)}/write.lock`);let handle;try{handle=await open(lock,'wx',0o600);}catch{throw new Error('Draft is being saved. Retry rendering.');}try{const current=await this.get(id);if(current.revision!==revision)throw new Error('Draft changed during rendering. Regenerate the latest version.');const draft={...current,...result};await this.atomic(`drafts/${id}/draft.json`,draft);return draft;}finally{await handle.close();await rm(lock,{force:true});}}
