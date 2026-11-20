@@ -3,15 +3,18 @@ export const familySchema=z.enum(['listing','tutorial','feature','article','news
 export const uuid=z.string().uuid();
 const text=(n:number)=>z.string().trim().max(n);
 export const sourceSchema=z.object({url:z.string().url().refine(v=>new URL(v).protocol==='https:','Use an HTTPS source'),label:text(160).min(1),sourceId:text(100).optional(),publishedAt:z.iso.date().optional(),checkedAt:z.iso.datetime(),note:text(600).default('')}).strict();
+export const factIcons=['bed','bath','area','veranda','energy','built','floor','parking','plot','garden','pool'] as const;
+
 export const listingDetailsSchema=z.object({
  propertyType:z.enum(['plot','flat','house','other']).optional(),typeLabel:text(50).optional(),
  deal:z.enum(['sale','rent']).optional(),agency:text(160).optional(),reference:text(100).optional(),
- priceLabel:text(60).optional(),pricePeriod:text(30).optional(),
- facts:z.array(z.object({label:text(60).min(1),value:text(80).min(1)}).strict()).max(4).optional()
+ priceLabel:text(60).optional(),pricePeriod:text(30).optional(),pricePerArea:text(40).optional(),
+ // Up to four facts on the legacy single card, six on a carousel details slide. `icon` is inferred from the label when omitted.
+ facts:z.array(z.object({label:text(60).min(1),value:text(80).min(1),icon:z.enum(factIcons).optional()}).strict()).max(6).optional()
 }).strict();
 export const graphicIcons=['heart','search','bell','check','home','key','pin','euro','calendar','shield','document','chart','users','compass'] as const;
 export const graphicSchema=z.object({icons:z.array(z.enum(graphicIcons)).min(1).max(3),layout:z.enum(['orbit','diagonal','trio']).optional()}).strict();
-export const slideSchema=z.object({graphic:graphicSchema.optional(),listing:listingDetailsSchema.optional(),tutorialRole:z.enum(['cover','step','recap']).optional(),stats:z.array(z.object({value:text(30).min(1),label:text(100).min(1)}).strict()).max(3).optional(),headline:text(180).min(1),body:text(650).default(''),points:z.array(text(160).min(1)).max(4).default([]),imageId:uuid.optional(),eyebrow:text(70).default(''),price:text(50).default(''),location:text(100).default(''),footnote:text(170).default('')}).strict();
+export const slideSchema=z.object({graphic:graphicSchema.optional(),listing:listingDetailsSchema.optional(),tutorialRole:z.enum(['cover','step','recap']).optional(),listingRole:z.enum(['cover','photo','details']).optional(),stats:z.array(z.object({value:text(30).min(1),label:text(100).min(1)}).strict()).max(3).optional(),headline:text(180).min(1),body:text(650).default(''),points:z.array(text(160).min(1)).max(4).default([]),imageId:uuid.optional(),eyebrow:text(70).default(''),price:text(50).default(''),location:text(100).default(''),footnote:text(170).default('')}).strict();
 // Closed vocabularies for performance analysis. Changing a value later splits historical groups: add values, never rename.
 export const hookTypes=['question','number','promise','statement','problem','story'] as const;
 export const ctaTypes=['visit-site','save','comment','share','none'] as const;
@@ -33,8 +36,12 @@ export function contentWarnings(input:DraftInput):string[]{const out:string[]=[]
  if(input.family==='feature'&&!s.imageId&&filled<2)out.push(`${n}Feature posts need a real screenshot or at least two benefit points`);
  if(input.family==='news'&&!s.stats?.length&&!s.imageId&&filled<2)out.push(`${n}News needs sourced figures, an image or at least two takeaways`);
  if(input.family==='article'&&!s.imageId&&filled<2&&!(input.slides.length>1))out.push(`${n}Articles need at least two takeaways or an image`);
- if(input.family==='listing'&&!s.listing?.facts?.length&&!filled)out.push(`${n}Listings need property facts (bedrooms, area, floor…)`);
- if(input.family==='faq'&&s.body.trim().length<40)out.push(`${n}FAQ answers should be a complete sentence or two`);});return out;}
+ if(input.family==='listing'&&(!s.listingRole||s.listingRole==='details')&&!s.listing?.facts?.length&&!filled)out.push(`${n}Listings need property facts (bedrooms, area, floor…)`);
+ if(input.family==='listing'&&!s.listingRole&&(s.listing?.facts?.length??0)>4)out.push(`${n}A single listing card shows four facts; use a carousel details slide for more`);
+ if(input.family==='faq'&&s.body.trim().length<40)out.push(`${n}FAQ answers should be a complete sentence or two`);});
+ // Listing carousel: cover (photo, location, price), photo-only slides, then one details slide.
+ if(input.family==='listing'&&input.slides.some(s=>s.listingRole)){const roles=input.slides.map(s=>s.listingRole);if(roles[0]!=='cover')out.push('Listing carousels start with a cover slide');if(roles.at(-1)!=='details')out.push('Listing carousels end with a details slide');if(roles.includes(undefined))out.push('Every listing carousel slide needs a role (cover, photo or details)');}
+ return out;}
 
 // Features used to join a post with its performance. Everything but `tags` is computed from the saved draft; `tags` are agent/owner judgement. Untagged posts return tags:null and are excluded from judgement-based comparisons.
 export function postFeatures(input:DraftInput){const visual=input.slides.some(s=>s.imageId)?(input.family==='listing'?'photo':'screenshot-or-photo'):input.slides.some(s=>s.graphic)?'graphic':'text';return {family:input.family,language:input.language,slideCount:input.slides.length,carousel:input.slides.length>1,captionLength:input.caption.length,hasLink:/https?:\/\//.test(input.caption),visual,platforms:[...input.platforms].sort(),sourceState:input.sourceState,tags:input.tags??null};}

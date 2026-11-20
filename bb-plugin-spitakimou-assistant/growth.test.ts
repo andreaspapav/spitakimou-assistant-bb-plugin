@@ -70,3 +70,9 @@ test('context is compact and source returns the full checked page for one planne
   const ctx=await g.context(batch.id);assert.ok(!('text' in ctx.batch.documents[0]));assert.equal(ctx.batch.candidates.length,1);assert.ok(ctx.batch.candidates[0].excerpt.length<=1500);
   const s=g.source('fixture-topic',batch.id);assert.equal(s.document.text.length,batch.documents[0].text.length);assert.throws(()=>g.source('unplanned',batch.id),/not in this weekly plan/);
 });
+test('generated listings must be cover, photo and details carousels',async t=>{const g=await fixture(t),{batch,input}=plan(g,'listing');
+  const photo=await g.store.addAsset(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64'),{kind:'photo',sourceUrl:'https://example.com/p.png',credit:'Synthetic',rights:'Synthetic test photo'});
+  const single={...input,slides:[{...input.slides[0],imageId:photo.id,listing:{facts:[{label:'Bedrooms',value:'2'}]}}]};
+  await assert.rejects(g.accept({batchId:batch.id,key:'fixture-topic',input:single},fakeRender),/carousels/);
+  const roles=['cover','photo','details'] as const;const ok={...single,slides:roles.map(listingRole=>({...single.slides[0],listingRole}))};
+  const draft=await g.accept({batchId:batch.id,key:'fixture-topic',input:ok},fakeRender);assert.equal(draft.input.slides.length,3);});

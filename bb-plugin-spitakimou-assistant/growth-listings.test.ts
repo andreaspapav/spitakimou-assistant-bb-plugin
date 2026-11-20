@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseResults,parseDetail,listingType,priceBand,shortlist,selectListings,collectListings,lastPage} from './growth-listings.ts';
+import {parseResults,parseDetail,listingType,priceBand,shortlist,selectListings,collectListings,lastPage,galleryPhotos} from './growth-listings.ts';
 import type {ListingMeta} from './growth-contract.ts';
 // Synthetic fixtures only: no live listing data.
 const o='https://www.spitakimou.com.cy/en/listings/';
 const item=(id:string,name:string,price:number,image='https://img.example/'+id+'.jpg')=>({'@type':'ListItem',item:{'@type':'Product',name,url:o+id,offers:{price},image}});
 const results=(items:any[],extra='')=>`<html>${extra}<script type="application/ld+json">${JSON.stringify({'@graph':[{'@type':'SearchResultsPage',mainEntity:{itemListElement:items}}]})}</script></html>`;
 const detail=(id:string,agency:string,posted='2026-11-18T02:00:00.000Z',desc='x'.repeat(300))=>`<html><h1>Listing ${id}</h1><p>${'Synthetic page text. '.repeat(10)}</p><script type="application/ld+json">${JSON.stringify({'@type':'RealEstateListing',description:desc,datePosted:posted,image:'https://img.example/'+id+'.jpg',additionalProperty:[{name:'Bedrooms',value:3}],offers:{price:200000}})}</script><h4>Listed by</h4><picture><img alt="${agency}&#x27;s logo"/></picture></html>`;
-const meta=(k:string,district:string,agency:string,score=60,deal:'sale'|'rent'='sale',type:ListingMeta['type']='house'):ListingMeta=>({key:k,url:o+k,title:k,type,area:'',district,deal,price:200000,priceBand:priceBand(deal,200000),agency,bedrooms:3,datePosted:null,imageUrl:'https://img.example/'+k+'.jpg',score,reasons:[]});
+const meta=(k:string,district:string,agency:string,score=60,deal:'sale'|'rent'='sale',type:ListingMeta['type']='house'):ListingMeta=>({key:k,url:o+k,title:k,type,area:'',district,deal,price:200000,priceBand:priceBand(deal,200000),agency,bedrooms:3,datePosted:null,imageUrl:'https://img.example/'+k+'.jpg',photos:[],score,reasons:[]});
 
 test('results parsing keeps priced, photographed residential listings and the page district',()=>{
   const html=results([item('a','3 Bedroom House , Latsia, Nicosia',250000),item('b','Land, Nicosia, Kaimakli',100000),item('c','No price',0),item('d','Goodwill , Nicosia Center',5000),item('e','Flat, X, Nicosia',90000,'http://insecure/x.jpg')],'<a href="?page=7">7</a><a href="?page=330">');
@@ -43,4 +43,10 @@ test('a config saved before listingsPerWeek existed is clamped, not rejected',as
   const {mkdtemp,rm}=await import('node:fs/promises');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const {Growth}=await import('./growth.ts');
   const root=await mkdtemp(join(tmpdir(),'growth-config-'));const g=new Growth(root);t.after(async()=>{g.close();await rm(root,{recursive:true,force:true});});
   g.db.set('growth-config','singleton',{paused:false,batchSize:4});assert.equal(g.config().listingsPerWeek,4);assert.throws(()=>g.configure({batchSize:4,listingsPerWeek:6}),/cannot exceed/);assert.equal(g.configure({batchSize:8,listingsPerWeek:7}).listingsPerWeek,7);
+});
+test('gallery photos are the consecutive run that starts with the structured-data image',()=>{
+  const page=`<script>{"image":"https://img.example/a1.jpg","additionalProperty":[]}</script><script>stream.enqueue("[\\"telephone\\",\\"123\\",\\"https://img.example/a1.jpg\\",\\"https://img.example/a2.jpg\\",\\"https://img.example/a3.webp?w=1\\",\\"sold\\",\\"https://img.example/other.jpg\\"]")</script>`;
+  assert.deepEqual(galleryPhotos(page,'https://img.example/a1.jpg'),['https://img.example/a1.jpg','https://img.example/a2.jpg','https://img.example/a3.webp?w=1']);
+  assert.deepEqual(galleryPhotos('<html></html>','https://img.example/a1.jpg'),['https://img.example/a1.jpg']);
+  assert.deepEqual(parseDetail(detail('a','Synthetic Agency')).photos,['https://img.example/a.jpg']);
 });

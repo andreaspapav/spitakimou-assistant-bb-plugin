@@ -8,6 +8,9 @@ import {generationConfigSchema,proposalSchema,type Batch,type GenerationConfig,t
 import {collectSources,sourceCandidates,rankCandidates} from './growth-sources.ts';
 import {collectListings,selectListings} from './growth-listings.ts';
 
+// Listing posts are carousels: cover, photo-only slides and one details slide (see CONTENT.md, Listing carousel).
+const LISTING_SLIDES=6;
+
 export function weekId(date=new Date()){
   const local=new Date(date.toLocaleString('en-US',{timeZone:'Europe/Nicosia'}));
   local.setDate(local.getDate()-(local.getDay()+6)%7);
@@ -67,10 +70,11 @@ export class Growth {
     if(['completed','partial'].includes(b.state))throw new Error('Batch has finished; do not create additional drafts.');
     if(Date.now()>Date.parse(b.deadline))throw new Error('Batch workload deadline expired. Finish with a gap; no extra drafts.');
     const doc=b.documents.find(d=>d.id===candidate.sourceId)!;const input=p.input;
-    if(input.family!==item.family||input.slides.length>b.config.maxSlides||input.platforms.length!==2||!input.platforms.includes('instagram')||!input.platforms.includes('facebook'))throw new Error('Keep the planned family, both platforms and configured slide limit.');
+    if(input.family!==item.family||input.slides.length>(input.family==='listing'?LISTING_SLIDES:b.config.maxSlides)||input.platforms.length!==2||!input.platforms.includes('instagram')||!input.platforms.includes('facebook'))throw new Error('Keep the planned family, both platforms and configured slide limit.');
     if(sourceWarnings(input).length||!input.caption.trim()||!input.sources.some(s=>s.url===doc.url&&s.checkedAt===doc.checkedAt))throw new Error('Complete caption and checked source from the saved research are required.');
     if(b.config.language!=='mixed'&&input.language!==b.config.language)throw new Error('Use the configured language.');
     for(const slide of input.slides){if(input.family==='listing'&&!slide.imageId)throw new Error('Every listing slide needs an unchanged property photograph.');if(input.family==='tutorial'&&!slide.imageId)throw new Error('Every tutorial step needs an actual website screenshot.');if(slide.imageId){const {asset}=await this.store.asset(slide.imageId);if(input.family==='listing'&&asset.kind!=='photo'||input.family==='tutorial'&&asset.kind!=='screenshot'||asset.kind==='illustration')throw new Error('Use genuine original assets with provenance.');}}
+    if(input.family==='listing'&&(input.slides.length<3||input.slides[0].listingRole!=='cover'||input.slides.at(-1)!.listingRole!=='details'||input.slides.some((x,i)=>i>0&&i<input.slides.length-1&&x.listingRole!=='photo')))throw new Error('Listing posts are carousels: a cover, 1–4 photo slides, then a details slide.');
     const claim=randomUUID();this.db.transaction(()=>{const lease=this.db.get('growth-item-lease',item.contentId);if(lease&&lease.until>Date.now())throw new Error('This item is already being generated.');this.db.set('growth-item-lease',item.contentId,{claim,until:Date.now()+3*60000});});
     try{
       let draft:Draft;try{draft=await this.store.get(item.contentId);}catch(e:any){if(e.code!=='ENOENT')throw e;const tagged=structuredClone(input);if(new URL(doc.url).hostname==='www.spitakimou.com.cy'){tagged.attribution=taggedDestination(doc.url,item.contentId);tagged.caption=tagged.caption.trim()+'\n\n'+tagged.attribution.taggedUrl;}else{delete tagged.attribution;tagged.caption=tagged.caption.trim()+'\n\n'+doc.url;}draft=await this.store.save(tagged,undefined,undefined,item.contentId);}

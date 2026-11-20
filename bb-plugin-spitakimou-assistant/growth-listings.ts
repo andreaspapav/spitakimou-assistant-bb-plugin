@@ -32,7 +32,19 @@ export function parseDetail(html:string){
   let ld:any=null;for(const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)){try{const j=JSON.parse(m[1]);if(j['@type']==='RealEstateListing'){ld=j;break;}}catch{}}
   const agency=(html.match(/Listed by<\/h4>[\s\S]{0,1500}?alt="([^"]+?)(?:&#x27;|')s logo"/)?.[1]??null)?.replace(/&amp;/g,'&')??null;
   const prop=(n:string)=>{const v=(ld?.additionalProperty??[]).find((p:any)=>p.name===n)?.value;return typeof v==='number'?v:null;};
-  return {datePosted:typeof ld?.datePosted==='string'?ld.datePosted:null,description:typeof ld?.description==='string'?ld.description:'',bedrooms:prop('Bedrooms'),image:typeof ld?.image==='string'?ld.image:null,price:Number(ld?.offers?.price)||null,agency};
+  const image=typeof ld?.image==='string'?ld.image:null;
+  return {datePosted:typeof ld?.datePosted==='string'?ld.datePosted:null,description:typeof ld?.description==='string'?ld.description:'',bedrooms:prop('Bedrooms'),image,photos:image?galleryPhotos(html,image):[],price:Number(ld?.offers?.price)||null,agency};
+}
+
+// The page's route data lists the listing's gallery as consecutive image URLs that start with the structured-data image.
+// Read only that run, in gallery order, so photos of similar listings elsewhere on the page are never picked up.
+export function galleryPhotos(html:string,primary:string,max=12):string[]{
+  // The structured-data copy of the image is followed by other fields; keep the longest run of image URLs that starts with it.
+  const data=html.replace(/\\"/g,'"');let best:string[]=[];
+  for(let at=data.indexOf(`"${primary}"`);at>=0;at=data.indexOf(`"${primary}"`,at+1)){
+    const run=data.slice(at).match(/^(?:"https:\/\/[^"\s]+\.(?:jpe?g|png|webp)(?:\?[^"\s]*)?",?)+/i)?.[0]??'';
+    const urls=[...new Set([...run.matchAll(/"(https:[^"]+)"/g)].map(m=>m[1]))];if(urls.length>best.length)best=urls;}
+  return best.length?best.slice(0,max):[primary];
 }
 
 const slotPenalty=(h:{district:string;deal:string;type:string;agency:string|null;priceBand:string}[],c:{district:string;deal:string;type:string;agency:string|null;priceBand:string},w:{district:number;type:number;agency:number;band:number})=>
@@ -58,7 +70,7 @@ export function scoreDetail(p:PoolListing,d:ReturnType<typeof parseDetail>,now:n
   if(age<=7){score+=10;reasons.push('posted within 7 days');}else if(age<=30){score+=5;reasons.push('posted within 30 days');}else if(!d.datePosted)reasons.push('posting date unknown');
   const len=d.description.trim().length;if(len>=250){score+=8;reasons.push('detailed description');}else if(len<80){score-=15;reasons.push('thin description');}
   if((p.type==='house'||p.type==='flat')&&d.bedrooms)score+=4;
-  if(!d.image)score-=30;if(!d.agency)score-=3;if(p.type==='other'){score-=15;reasons.push('non-residential type');}
+  if(!d.image)score-=30;else if(d.photos.length<4){score-=10;reasons.push('fewer than four gallery photos for a carousel');}if(!d.agency)score-=3;if(p.type==='other'){score-=15;reasons.push('non-residential type');}
   return {score,reasons,datePosted:d.datePosted};
 }
 
@@ -95,7 +107,7 @@ export async function collectListings(opts:{week:string;quota:number;history:His
   const documents:SourceDocument[]=[],metas:ListingMeta[]=[];
   await Promise.all(Array.from({length:POOL_FETCHERS},async()=>{for(let p=short.shift();p;p=short.shift()){
     try{const html=await fetchHtml(p.url,fetcher);const doc=extractDocument(html,p.url,new Date(now).toISOString());if(doc.text.length<100)throw new Error('thin');const d=parseDetail(html);const sc=scoreDetail(p,d,now);
-      documents.push(doc);metas.push({key:doc.id,url:p.url,title:p.title,type:p.type,area:p.area,district:p.district,deal:p.deal,price:d.price??p.price,priceBand:priceBand(p.deal,d.price??p.price),agency:d.agency,bedrooms:d.bedrooms,datePosted:d.datePosted,imageUrl:d.image??p.image,score:sc.score,reasons:sc.reasons});
+      documents.push(doc);metas.push({key:doc.id,url:p.url,title:p.title,type:p.type,area:p.area,district:p.district,deal:p.deal,price:d.price??p.price,priceBand:priceBand(p.deal,d.price??p.price),agency:d.agency,bedrooms:d.bedrooms,datePosted:d.datePosted,imageUrl:d.image??p.image,photos:d.photos.length?d.photos:[d.image??p.image],score:sc.score,reasons:sc.reasons});
     }catch{gaps.push(`Listing unavailable: ${p.url}. Skipped.`);}}}));
   return {documents,metas,gaps,considered:pool.length,reads};
 }

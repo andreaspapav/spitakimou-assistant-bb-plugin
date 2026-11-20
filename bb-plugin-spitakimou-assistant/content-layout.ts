@@ -19,6 +19,24 @@ export const ICONS:Record<string,string>={
  users:svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
  compass:svg('<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>')
 };
+// Listing fact icons (carousel details slide).
+const sv=(d:string)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const FACT_ICONS:Record<string,string>={
+ bed:sv('<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6M2 17h20"/>'),
+ bath:sv('<path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20M7 19v2M17 19v2"/>'),
+ area:sv('<path d="M21 3 3 21M21 3h-6M21 3v6M3 21h6M3 21v-6"/>'),
+ veranda:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+ energy:sv('<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>'),
+ built:sv('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>'),
+ floor:sv('<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'),
+ parking:sv('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>'),
+ plot:sv('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>'),
+ garden:sv('<path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 12c0-5 4-8 8-8 0 5-3 8-8 8z"/>'),
+ pool:sv('<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>')
+};
+// Infer an icon only from the saved label wording.
+const FACT_TOPICS:[RegExp,string][]=[[/bed|υπνοδωμ/,'bed'],[/bath|μπάνι|wc|τουαλ/,'bath'],[/veranda|balcon|terrace|βεράντ|μπαλκ|ταράτσ/,'veranda'],[/energy|ενεργ/,'energy'],[/built|year|έτος|κατασκευ/,'built'],[/floor|όροφ/,'floor'],[/parking|garage|στάθμευ|γκαράζ/,'parking'],[/pool|πισίν/,'pool'],[/garden|κήπ/,'garden'],[/plot|land|οικόπεδ|γη\b/,'plot'],[/area|size|m²|εμβαδ|χώρο|τ\.μ/,'area']];
+export const factIcon=(f:{label:string;icon?:string})=>f.icon||FACT_TOPICS.find(([re])=>re.test(f.label.toLocaleLowerCase()))?.[1]||'area';
 const TINT:Record<string,string>={heart:'#e2423a',bell:'#8b3fa6',search:'#2ea7df',check:'#2e9a4c',home:'#2e9a4c',key:'#f5821f',pin:'#e2423a',euro:'#2e9a4c',calendar:'#2ea7df',shield:'#8b3fa6',document:'#f5821f',chart:'#2ea7df',users:'#8b3fa6',compass:'#e2423a'};
 const TOPICS:[RegExp,string][]=[[/αγαπημέν|αποθήκευ|favou?rite|saved?\b|wishlist/,'heart'],[/ειδοποι|alert|notif/,'bell'],[/αναζήτ|search|filter|φίλτρ/,'search'],[/οδηγ|guide|έγγραφ|paperwork|checklist/,'document'],[/μεσίτ|agent|expert|ειδικ/,'users'],[/τιμ|price|budget|κόστ|cost|€/,'euro'],[/περιοχ|χάρτ|area|map|neighbour|γειτον/,'pin'],[/ενοικ|rent|key|κλειδ/,'key'],[/σπίτι|home|property|ακίνητ/,'home'],[/ασφάλ|safe|secure|protect/,'shield'],[/ημερομην|schedule|viewing|επίσκεψ/,'calendar'],[/αγορ|market|τάση|trend|ανάλυσ/,'chart']];
 const hash=(t:string)=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
@@ -43,6 +61,7 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
  const inferredType:NonNullable<typeof slide.listing>['propertyType']=/\b(plot|land)\b|οικόπεδ|οικοπεδ|γη στο/.test(hints)?'plot':/\b(apartment|flat)\b|διαμέρισ|διαμερισ/.test(hints)?'flat':/\b(house|villa|home)\b|μονοκατοικ|κατοικία/.test(hints)?'house':'other';
  const inferredDeal:NonNullable<typeof slide.listing>['deal']=/for rent|ενοικιά|ενοικια/.test(hints)?'rent':/for sale|πωλείται|πωλειται/.test(hints)?'sale':undefined;
  const listing={propertyType:inferredType,deal:inferredDeal,...slide.listing};
+ if(f==='listing'&&slide.listingRole)return listingCarousel(input,index,image,logo,listing);
  const reference=listing?.reference||input.sources[0]?.sourceId;
  const checked=input.sources[0]?.checkedAt.slice(0,10);
  const source=f==='listing'?`${el?'Ελέγχθηκε':'Checked'} ${checked||'—'}${reference?' · '+reference:''}`:f==='news'?input.sources.map(s=>`${s.label}${s.publishedAt?' · '+s.publishedAt:''}`).join(' / '):'spitakimou.com.cy';
@@ -83,4 +102,30 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
  const ctaHtml=f!=='listing'?escapeHtml(input.cta):ctaParts.length>1?ctaParts.map(escapeHtml).join(logoImg):escapeHtml(input.cta)+' '+logoImg;
  const footer=`${swipe}<div class="cta${swipe?' has-swipe':''}" data-fit data-min="26">${ctaHtml}</div><footer class="foot"><span data-fit data-min="18">${escapeHtml(source)}</span><span class="page-number">${String(index+1).padStart(2,'0')} / ${String(input.slides.length).padStart(2,'0')}</span></footer>`;
  return {html:header+inner+footer,variant:listing?.propertyType||'other',theme:f==='feature'?'promo':f};
+}
+
+// Listing carousel (owner-approved 20 Nov 2026): a quiet full-bleed cover with a location/price label, photo-only slides and a dark details slide.
+// Facts come only from the saved draft; the photo is cropped to fill, never edited, and its watermark stays visible.
+type Listing=NonNullable<DraftInput['slides'][number]['listing']>;
+function listingCarousel(input:DraftInput,index:number,image:string,logo:string,listing:Listing){
+ const slide=input.slides[index],el=input.language==='el',role=slide.listingRole!;
+ const logoImg=(cls:string)=>`<img class="${cls}" alt="Spitakimou" src="data:image/svg+xml;base64,${logo}">`;
+ const photo=`<div class="lx-photo">${image}</div>`;
+ const deal=listing.deal==='rent'?(el?'Ενοικιάζεται':'For rent'):listing.deal==='sale'?(el?'Πωλείται':'For sale'):'';
+ let html='';
+ if(role==='cover'){
+  html=`${photo}<div class="lx-label"><div class="lx-label-top">${fit(slide.location,'lx-loc',20,'span')}${logoImg('lx-label-logo')}</div><div class="lx-label-price">${fit(slide.price,'lx-price cond',40,'span')}${fit(listing.pricePeriod||'','lx-period',18,'span')}</div></div>`;
+ }else if(role==='photo'){
+  html=photo;
+ }else{
+  const facts=(listing.facts||[]).map(x=>`<div class="lx-fact"><span class="lx-ic">${FACT_ICONS[factIcon(x)]}</span>${fit(x.value,'lx-v cond',30,'b')}${fit(x.label,'lx-k',17,'small')}</div>`).join('');
+  const chips=slide.points.length?`<div class="lx-chips">${slide.points.map(p=>fit(p,'lx-chip',19,'span')).join('')}</div>`:'';
+  const by=listing.agency?`<p class="lx-by" data-fit data-min="17">${el?'Καταχώριση από':'Listed by'} <b>${escapeHtml(listing.agency)}</b></p>`:'';
+  const ref=[listing.reference?`${el?'Κωδ.':'Ref.'} ${listing.reference}`:'',slide.footnote].filter(Boolean).join(' · ');
+  html=`${photo}<div class="lx-details"><div class="lx-head">${fit(slide.eyebrow||deal,'lx-eyebrow',18)}${fit(slide.headline,'lx-title cond',44,'h1')}${fit(slide.location,'lx-dloc',22)}</div>`
+   +`<div class="lx-price-row">${fit(slide.price,'lx-dprice cond',56,'span')}${fit(listing.pricePeriod||'','lx-dperiod',20,'span')}${fit(listing.pricePerArea||'','lx-ppa',18,'span')}</div>`
+   +`${facts?`<div class="lx-facts n${listing.facts!.length}">${facts}</div>`:''}${chips}</div>`
+   +`<footer class="lx-foot"><div class="lx-who">${by}${ref?fit(ref,'lx-ref',16):''}</div><div class="lx-go">${logoImg('lx-foot-logo')}<span class="lx-cta" data-fit data-min="18">${escapeHtml(input.cta)} ${sv('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></div></footer>`;
+ }
+ return {html,variant:listing.propertyType||'other',theme:'listing',cls:`lx lx-role-${role}`};
 }

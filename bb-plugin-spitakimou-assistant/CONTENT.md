@@ -100,6 +100,16 @@ Every post should carry real content, not just a headline. `contentWarnings(inpu
 
 Feature slides without a screenshot render a decorative icon graphic chosen by `slide.graphic`: `{icons: [1-3 of heart, search, bell, check, home, key, pin, euro, calendar, shield, document, chart, users, compass], layout?: orbit | diagonal | trio}`. Pick icons that match the benefit (a draft about agents uses `users`, `pin`, `shield`). If omitted, icons are inferred from the slide wording and the arrangement varies by headline, so posts differ, but an explicit choice is better. Icons are decorative: never draw fake website screens or imply facts. **The first slide of any carousel is the hook**: it must promise something specific, tease what the next slides contain and make people swipe. Every multi-slide post automatically shows a "Swipe →" pill on slide 1. A tutorial cover (`tutorialRole: cover`) should have a benefit-led headline, a short line, 2–3 `points` that preview the steps (shown as numbered chips) and, ideally, a real screenshot `imageId` (cropped from the top as a teaser); without a screenshot it falls back to the icon graphic. Never leave slide 1 as a title plus one line. Tutorial covers and recaps use the same graphic (`tutorialRole: cover | recap`). Feature `points` render as check marks.
 
+## Listing carousel (20 November 2026)
+
+Listings are carousels, modelled on the owner's reference (a quiet photo cover; details at the end). Each slide sets `listingRole`:
+
+- `cover`: the photo fills the frame; a small paper label at bottom left shows `location`, the wordmark, `price` and `listing.pricePeriod` (keep "+ VAT"/"+ ΦΠΑ" when the site excludes VAT; "/ month" for rent). Nothing else.
+- `photo`: the photo only. `headline` is still required and used as alternative text.
+- `details` (last): photo fading into dark ink, eyebrow (`eyebrow` or the deal), `headline`, `location`, `price`, `pricePeriod`, `listing.pricePerArea`, up to six `listing.facts` (icons inferred from the label or set with `icon`: bed, bath, area, veranda, energy, built, floor, parking, plot, garden, pool), up to four `points` as extras, then "Listed by" agency, `reference` with `footnote`, the wordmark and `cta`.
+
+Every slide needs a registered photo. Photos are cropped to fill (`object-fit: cover`) and never edited; a render fails when a photo would be enlarged more than twice. `contentWarnings` checks cover-first/details-last order. Weekly generation requires 3–6 slides in that order. Slides without `listingRole` render the older single card (four facts maximum) so existing drafts stay unchanged until regenerated.
+
 ## Approval, scheduling and publishing · 18 November 2026
 
 The owner opens a saved draft, saves a publishing plan in **Europe/Nicosia**, then opens **Review final version**. The review shows every final PNG in slide order, byte SHA-256 hashes, exact caption, verified account IDs, source checks and rights evidence. The owner records the rights basis for all original images, the logo and fonts and confirms the exact version. Approval alone makes no provider request. Resume new submissions if paused, then submit the approved version. Status is separate for each destination.
