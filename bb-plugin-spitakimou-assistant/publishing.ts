@@ -74,7 +74,7 @@ export class Publisher {
   }
   return this.review(id);
  }
- async reconcileOne(job:StoredJob){const before=JSON.stringify(job);const result=await this.provider.reconcile(job);this.db.transaction(()=>{if(JSON.stringify(this.db.jobs<StoredJob>(job.contentId).find(j=>j.id===job.id))!==before)return;Object.assign(job,{state:result.state,...(result.state==='scheduled'?{scheduledVerifiedAt:now()}:{}),providerId:result.id??job.providerId,providerUrl:result.url??job.providerUrl,publicationUrl:result.publicationUrl??job.publicationUrl,error:result.error??null,checkedAt:now(),updatedAt:now(),receipt:result.receipt??job.receipt});this.db.put(job);});}
+ async reconcileOne(job:StoredJob){const before=JSON.stringify(job);const result=await this.provider.reconcile(job);this.db.transaction(()=>{if(JSON.stringify(this.db.jobs<StoredJob>(job.contentId).find(j=>j.id===job.id))!==before)return;Object.assign(job,{state:result.state,...('at' in result&&result.at?{at:result.at}:{}),...(result.state==='scheduled'?{scheduledVerifiedAt:now()}:{}),providerId:result.id??job.providerId,providerUrl:result.url??job.providerUrl,publicationUrl:result.publicationUrl??job.publicationUrl,error:result.error??null,checkedAt:now(),updatedAt:now(),receipt:result.receipt??job.receipt});this.db.put(job);});}
  async reconcile(){let error:string|null=null;for(const candidate of this.db.jobs<StoredJob>()){
    if(['approved','cancelled','published'].includes(candidate.state)||candidate.state==='failed'&&!candidate.submittedAt)continue;
    // A second worker must never reconcile/overwrite a live request. Requests time out at 20 s;

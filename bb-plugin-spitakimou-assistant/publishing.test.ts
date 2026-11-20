@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {Publisher,type StoredJob,type Provider} from './publishing.ts';
 import {starter,type Draft} from './content-schema.ts';
 import {accounts,nicosiaTime} from './publishing-schema.ts';
-import {createPayload,matchesScheduled,MetricoolPublisher} from './publishing-provider.ts';
+import {createPayload,matchesScheduled,MetricoolPublisher,providerInstant} from './publishing-provider.ts';
 import {platformCaption} from './growth-attribution.ts';
 import {TigrisDelivery} from './publishing-media.ts';
 class MockProvider implements Provider {
@@ -48,3 +48,12 @@ test('Instagram receives the approved caption without the tracking link; Faceboo
   assert.equal(platformCaption(input,'instagram'),'Line one\n\n#A #B');assert.equal(platformCaption(input,'facebook'),input.caption);assert.equal(platformCaption({caption:'Cited https://news.test/a'},'instagram'),'Cited https://news.test/a');
   const ig={...j,snapshot:{...j.snapshot,input}},info=JSON.parse(createPayload(ig).info);assert.equal(info.text,'Line one\n\n#A #B');assert.ok(matchesScheduled({...info,id:'abc'},ig));
   const fb={...ig,platform:'facebook' as const};assert.equal(JSON.parse(createPayload(fb).info).text,input.caption);});
+test('Metricool time zone normalisation and re-hosted media still match the approved post',async t=>{const {p,draft,review}=await setup(t);await p.submit(draft.id,review.version);const j=p.db.jobs<StoredJob>()[0],info=JSON.parse(createPayload(j).info);
+  assert.equal(providerInstant({dateTime:'2026-11-21T16:00:00',timezone:'Europe/London'}),providerInstant({dateTime:'2026-11-21T18:00:00',timezone:'Europe/Nicosia'}));
+  const local=new Date(Date.parse(j.at)).toLocaleString('sv-SE',{timeZone:'Europe/London'}).replace(' ','T');
+  const saved={...info,id:'42',publicationDate:{dateTime:local,timezone:'Europe/London'},media:info.media.map((_:string,i:number)=>`https://static.metricool.com/planner/${i}.png`)};
+  assert.ok(matchesScheduled(saved,j));assert.ok(!matchesScheduled({...saved,publicationDate:{dateTime:'2020-01-01T09:00:00',timezone:'Europe/London'}},j));
+  const wrap=(x:any)=>({structuredContent:x});const reads={readTool:async(name:string)=>wrap(name==='getBrandSettings'?{data:[{id:8183987,label:'spitakimou.cy',networksData:{instagramData:accounts.instagram.id,facebookData:accounts.facebook.id}}]}:{data:[{...saved,uuid:'u-1',publicationDate:{dateTime:'2026-11-21T07:00:00',timezone:'Europe/London'}}]})};
+  const provider=new MetricoolPublisher({ready:async()=>false} as any,reads);const moved=await provider.reconcile({...j,providerId:'41',receipt:{data:{id:41,uuid:'u-1'}}} as any);
+  assert.equal(moved.state,'scheduled');assert.equal((moved as any).id,'42');assert.equal((moved as any).at,'2026-11-21T07:00:00.000Z');
+  const edited=await new MetricoolPublisher({ready:async()=>false} as any,{readTool:async(n:string)=>n==='getBrandSettings'?await reads.readTool(n):wrap({data:[{...saved,text:'changed'}]})}).reconcile({...j,providerId:'42'});assert.equal(edited.state,'uncertain');assert.match(edited.error!,/edited/);});
