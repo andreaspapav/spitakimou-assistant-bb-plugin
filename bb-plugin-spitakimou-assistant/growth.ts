@@ -3,13 +3,16 @@ import {randomUUID} from 'node:crypto';
 import {PublishingDB} from './publishing-db.ts';
 import {ContentStore} from './content-store.ts';
 import {renderDraft} from './content-render.ts';
-import {sourceWarnings,type Draft} from './content-schema.ts';
+import {sourceWarnings,hashtags,captionBody,MAX_HASHTAGS,LISTING_CAPTION_CHARS,type Draft} from './content-schema.ts';
 import {generationConfigSchema,proposalSchema,type Batch,type GenerationConfig,type WeeklyReview} from './growth-contract.ts';
 import {collectSources,sourceCandidates,rankCandidates} from './growth-sources.ts';
 import {collectListings,selectListings} from './growth-listings.ts';
 
 // Listing posts are carousels: cover, photo-only slides and one details slide (see CONTENT.md, Listing carousel).
 const LISTING_SLIDES=6;
+// The link goes above a closing hashtag line so tags stay last and the readable text stays together.
+export function withLink(caption:string,url:string){const lines=caption.trim().split('\n');const last=lines.at(-1)!.trim();
+  if(lines.length>1&&/^(#[\p{L}\p{N}_]+\s*)+$/u.test(last))return [...lines.slice(0,-1),url,'',last].join('\n').replace(/\n{3,}/g,'\n\n');return caption.trim()+'\n\n'+url;}
 
 export function weekId(date=new Date()){
   const local=new Date(date.toLocaleString('en-US',{timeZone:'Europe/Nicosia'}));
@@ -74,10 +77,12 @@ export class Growth {
     if(sourceWarnings(input).length||!input.caption.trim()||!input.sources.some(s=>s.url===doc.url&&s.checkedAt===doc.checkedAt))throw new Error('Complete caption and checked source from the saved research are required.');
     if(b.config.language!=='mixed'&&input.language!==b.config.language)throw new Error('Use the configured language.');
     for(const slide of input.slides){if(input.family==='listing'&&!slide.imageId)throw new Error('Every listing slide needs an unchanged property photograph.');if(input.family==='tutorial'&&!slide.imageId)throw new Error('Every tutorial step needs an actual website screenshot.');if(slide.imageId){const {asset}=await this.store.asset(slide.imageId);if(input.family==='listing'&&asset.kind!=='photo'||input.family==='tutorial'&&asset.kind!=='screenshot'||asset.kind==='illustration')throw new Error('Use genuine original assets with provenance.');}}
+    if(hashtags(input.caption).length>MAX_HASHTAGS)throw new Error(`Use at most ${MAX_HASHTAGS} specific hashtags.`);
+    if(input.family==='listing'&&captionBody(input.caption).length>LISTING_CAPTION_CHARS)throw new Error(`Keep listing captions under ${LISTING_CAPTION_CHARS} characters of text; the details slide carries the facts.`);
     if(input.family==='listing'&&(input.slides.length<3||input.slides[0].listingRole!=='cover'||input.slides.at(-1)!.listingRole!=='details'||input.slides.some((x,i)=>i>0&&i<input.slides.length-1&&x.listingRole!=='photo')))throw new Error('Listing posts are carousels: a cover, 1–4 photo slides, then a details slide.');
     const claim=randomUUID();this.db.transaction(()=>{const lease=this.db.get('growth-item-lease',item.contentId);if(lease&&lease.until>Date.now())throw new Error('This item is already being generated.');this.db.set('growth-item-lease',item.contentId,{claim,until:Date.now()+3*60000});});
     try{
-      let draft:Draft;try{draft=await this.store.get(item.contentId);}catch(e:any){if(e.code!=='ENOENT')throw e;const tagged=structuredClone(input);if(new URL(doc.url).hostname==='www.spitakimou.com.cy'){tagged.attribution=taggedDestination(doc.url,item.contentId);tagged.caption=tagged.caption.trim()+'\n\n'+tagged.attribution.taggedUrl;}else{delete tagged.attribution;tagged.caption=tagged.caption.trim()+'\n\n'+doc.url;}draft=await this.store.save(tagged,undefined,undefined,item.contentId);}
+      let draft:Draft;try{draft=await this.store.get(item.contentId);}catch(e:any){if(e.code!=='ENOENT')throw e;const tagged=structuredClone(input);if(new URL(doc.url).hostname==='www.spitakimou.com.cy'){tagged.attribution=taggedDestination(doc.url,item.contentId);tagged.caption=withLink(tagged.caption,tagged.attribution.taggedUrl);}else{delete tagged.attribution;tagged.caption=withLink(tagged.caption,doc.url);}draft=await this.store.save(tagged,undefined,undefined,item.contentId);}
       // A restart adopts only this batch's reserved UUID and never rewrites it.
       this.db.transaction(()=>{const latest=this.batch(b.id);const current=latest.items.find(i=>i.key===p.key)!;Object.assign(current,{state:'saved',objective:draft.input.objective,experiment:p.experiment??current.experiment,error:null});latest.state='generating';this.put(latest);});
       if(draft.renderState!=='rendered'||draft.renderedRevision!==draft.revision)draft=await renderer(this.store,draft.id,draft.revision);

@@ -76,3 +76,6 @@ test('generated listings must be cover, photo and details carousels',async t=>{c
   await assert.rejects(g.accept({batchId:batch.id,key:'fixture-topic',input:single},fakeRender),/carousels/);
   const roles=['cover','photo','details'] as const;const ok={...single,slides:roles.map(listingRole=>({...single.slides[0],listingRole}))};
   const draft=await g.accept({batchId:batch.id,key:'fixture-topic',input:ok},fakeRender);assert.equal(draft.input.slides.length,3);});
+test('the tracking link goes above a closing hashtag line',async()=>{const {withLink}=await import('./growth.ts');
+  assert.equal(withLink('Line one\nLine two\n\n#A #Β','https://l.test'),'Line one\nLine two\n\nhttps://l.test\n\n#A #Β');
+  assert.equal(withLink('No tags here','https://l.test'),'No tags here\n\nhttps://l.test');});

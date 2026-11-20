@@ -31,6 +31,11 @@ export const families=[{id:'listing',name:'New listing',description:'A photo-led
 export function starter(family:DraftInput['family'],language:DraftInput['language']='en'):DraftInput{return draftInputSchema.parse({family,language,objective:'Help people discover property in Cyprus',platforms:['instagram','facebook'],headline:language==='el'?'Νέο προσχέδιο':'New draft',caption:'',cta:language==='el'?'Δείτε περισσότερα στο Spitakimou':'Explore on Spitakimou',sources:[],sourceState:'needs-source',slides:[{headline:language==='el'?'Προσθέστε τον τίτλο σας':'Add your headline',body:language==='el'?'Προσθέστε τεκμηριωμένο περιεχόμενο.':'Add content backed by a checked source.'}]});}
 export function sourceWarnings(input:DraftInput,now=Date.now()):string[]{const warnings:string[]=[];if(input.sourceState!=='verified')warnings.push(({ 'needs-source':'Needs a checked source',illustrative:'Illustrative sample', 'needs-review':'Edits need a source review'} as const)[input.sourceState]);if(!input.sources.length&&!warnings.length)warnings.push('Needs a checked source');const age=input.family==='listing'?24:input.family==='news'?72:24*30;if(input.sources.some(s=>now-Date.parse(s.checkedAt)>age*3600000))warnings.push('Source check is stale; recheck before use');return warnings;}
 
+// Instagram accepts at most five hashtags; discovery comes from caption keywords, so tags stay few and specific.
+export const MAX_HASHTAGS=5,LISTING_CAPTION_CHARS=400;
+export const hashtags=(caption:string)=>caption.match(/(?<![\p{L}\p{N}_&\/])#[\p{L}\p{N}_]+/gu)??[];
+// Caption text a reader actually reads: links and hashtags excluded.
+export const captionBody=(caption:string)=>caption.replace(/https?:\/\/\S+/g,'').replace(/(?<![\p{L}\p{N}_&\/])#[\p{L}\p{N}_]+/gu,'').replace(/\s+/g,' ').trim();
 // Quality hints, not blockers: a render of a thin draft succeeds, but the owner/agent sees what it lacks.
 export function contentWarnings(input:DraftInput):string[]{const out:string[]=[];input.slides.forEach((s,i)=>{const n=input.slides.length>1?`Slide ${i+1}: `:'';const filled=s.points.length;
  if(input.family==='feature'&&!s.imageId&&filled<2)out.push(`${n}Feature posts need a real screenshot or at least two benefit points`);
@@ -39,6 +44,8 @@ export function contentWarnings(input:DraftInput):string[]{const out:string[]=[]
  if(input.family==='listing'&&(!s.listingRole||s.listingRole==='details')&&!s.listing?.facts?.length&&!filled)out.push(`${n}Listings need property facts (bedrooms, area, floor…)`);
  if(input.family==='listing'&&!s.listingRole&&(s.listing?.facts?.length??0)>4)out.push(`${n}A single listing card shows four facts; use a carousel details slide for more`);
  if(input.family==='faq'&&s.body.trim().length<40)out.push(`${n}FAQ answers should be a complete sentence or two`);});
+ if(hashtags(input.caption).length>MAX_HASHTAGS)out.push(`Use at most ${MAX_HASHTAGS} hashtags (Instagram limit)`);
+ if(input.family==='listing'&&captionBody(input.caption).length>LISTING_CAPTION_CHARS)out.push(`Listing captions should stay under ${LISTING_CAPTION_CHARS} characters of text; the slides carry the details`);
  // Listing carousel: cover (photo, location, price), photo-only slides, then one details slide.
  if(input.family==='listing'&&input.slides.some(s=>s.listingRole)){const roles=input.slides.map(s=>s.listingRole);if(roles[0]!=='cover')out.push('Listing carousels start with a cover slide');if(roles.at(-1)!=='details')out.push('Listing carousels end with a details slide');if(roles.includes(undefined))out.push('Every listing carousel slide needs a role (cover, photo or details)');}
  return out;}

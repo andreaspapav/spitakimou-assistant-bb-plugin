@@ -24,7 +24,20 @@ Visual system (CSS-only refresh, 18 Nov 2026): logo-palette stripe, soft gold/pu
 
 ## Caption voice
 
-Friendly, practical, specific. Help someone make their next property-discovery step. Use short sentences, concrete details and one action: “Explore this home”, “Read the guide”, “Start your search”. Greek examples: “Δείτε την αγγελία”, “Δοκιμάστε τα φίλτρα”, “Διαβάστε τον οδηγό”. Avoid manufactured urgency, unsupported superlatives, guaranteed returns and claims that a listing is independently confirmed available. Price is an asking price; preserve VAT terms and source caveats. Use a few relevant hashtags, not a block of unrelated tags. Platform-specific links and publication behaviour will be handled in a later deliverable.
+Friendly, practical, specific. Help someone make their next property-discovery step. Use short sentences, concrete details and one action: “Explore this home”, “Read the guide”, “Start your search”. Greek examples: “Δείτε την αγγελία”, “Δοκιμάστε τα φίλτρα”, “Διαβάστε τον οδηγό”. Avoid manufactured urgency, unsupported superlatives, guaranteed returns and claims that a listing is independently confirmed available. Price is an asking price; preserve VAT terms and source caveats. Hashtags: 3–5, never more (Instagram's limit), on one closing line, in the caption's language: place (area, district) and what it is (e.g. `#ApartmentForSale`, `#ΑκίνηταΚύπρος`). No brand-only, generic or trending tags; reach comes from the caption keywords, which Instagram search reads, and from the first line.
+
+Listing captions (owner request, 20 Nov 2026) stay under 400 characters of text, because the slides carry the facts:
+
+```
+2-bed apartment for sale in Egkomi, Nicosia · €250,000 + VAT
+Bright and fully furnished, with a 13 m² covered veranda, near UNIC and the Mall of Egkomi.
+Swipe for photos and details. Listed by FOX Smart Estate Agency (ref. SP-54793).
+[tracking link is added here automatically]
+
+#Egkomi #Nicosia #ApartmentForSale #CyprusProperty
+```
+
+Line 1 is the search line: type, deal, area, district, price with its VAT/rent term, as people would type it. Line 2 is one or two genuine reasons to look, taken from the listing. Then the swipe prompt and agency/reference. Greek: «Διαμέρισμα 2 υπνοδωματίων προς πώληση στην Έγκωμη, Λευκωσία · €250.000 + ΦΠΑ», tags such as `#Έγκωμη #Λευκωσία #ΑκίνηταΚύπρος #ΔιαμέρισμαΠροςΠώληση`.
 
 A real FAQ may be translated and labelled as the website FAQ. Suggested topics must be labelled illustrative; never invent customer questions, testimonials, quotations or statistics. News always carries publication date and source. Fresh rendering is not a fresh fact check.
 

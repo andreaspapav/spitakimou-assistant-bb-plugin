@@ -45,3 +45,8 @@ test('fact icons follow saved labels in Greek and English or an explicit choice'
 test('listing carousel order is checked and single cards keep four facts',async t=>{const store=await temporary(t);const input=await carousel(store);input.slides.reverse();assert.match(contentWarnings(input).join(' '),/start with a cover/);assert.match(contentWarnings(input).join(' '),/end with a details/);
  const single=await carousel(store);single.slides=[{...single.slides[2],listingRole:undefined}];assert.match(contentWarnings(single).join(' '),/four facts/);});
 test('full-frame listing photos that would be enlarged more than twice are refused',async t=>{const store=await temporary(t);const d=await store.save(await carousel(store));const r=await renderDraft(store,d.id,d.revision);assert.equal(r.renderState,'error');assert.match(r.error!,/too small for a full-frame slide \(1×1\)/);});
+test('captions keep five hashtags at most and listing captions stay short',async t=>{const {hashtags,captionBody}=await import('./content-schema.ts');
+ assert.deepEqual(hashtags('Egkomi #Nicosia #ΑκίνηταΚύπρος https://x.test/a#frag €1#2'),['#Nicosia','#ΑκίνηταΚύπρος']);
+ assert.equal(captionBody('Line one\nhttps://www.spitakimou.com.cy/en?utm_source=social\n\n#A #B'),'Line one');
+ const store=await temporary(t);const input=await carousel(store);input.caption='Short caption #a #b #c #d #e #f';assert.match(contentWarnings(input).join(' '),/at most 5 hashtags/);
+ input.caption='x'.repeat(401)+' https://example.com/'+'y'.repeat(300);assert.match(contentWarnings(input).join(' '),/under 400 characters/);input.caption='x'.repeat(390)+' https://example.com/'+'y'.repeat(300)+'\n#a';assert.deepEqual(contentWarnings(input),[]);});
