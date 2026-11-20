@@ -32,7 +32,7 @@ Listing captions (owner request, 20 Nov 2026) stay under 400 characters of text,
 2-bed apartment for sale in Egkomi, Nicosia · €250,000 + VAT
 Bright and fully furnished, with a 13 m² covered veranda, near UNIC and the Mall of Egkomi.
 Swipe for photos and details. Listed by FOX Smart Estate Agency (ref. SP-54793).
-[tracking link is added here automatically]
+[tracking link, added automatically; Facebook only]
 
 #Egkomi #Nicosia #ApartmentForSale #CyprusProperty
 ```

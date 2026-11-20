@@ -7,3 +7,9 @@ export function taggedDestination(destination:string,contentId:string){
   for(const [key,value] of Object.entries({utm_source:'social',utm_medium:'organic_social',utm_campaign:'spitakimou_weekly',utm_content:contentId}))u.searchParams.set(key,value);
   return attributionSchema.parse({contentId,destinationUrl:destination,taggedUrl:u.href,source:'social',medium:'organic_social',campaign:'spitakimou_weekly',limitation:'Tagged-link sessions only. Shared Instagram/Facebook caption: network cannot be distinguished. Instagram feed links are not clickable; shared profile links cannot establish per-post attribution.'});
 }
+// Instagram captions cannot hold clickable links, so the tracking link only goes to Facebook.
+// Derived deterministically from the approved caption; other links (e.g. a cited news source) stay on both.
+export function platformCaption(input:{caption:string;attribution?:{taggedUrl:string}},platform:'instagram'|'facebook'){
+  if(platform!=='instagram'||!input.attribution)return input.caption;
+  return input.caption.split('\n').filter(l=>l.trim()!==input.attribution!.taggedUrl).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
