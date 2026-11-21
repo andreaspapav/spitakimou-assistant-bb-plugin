@@ -4,7 +4,7 @@ import {ContentStore} from './content-store.ts';
 import {sourceWarnings,type Draft} from './content-schema.ts';
 import {TigrisDelivery,type MediaDelivery} from './publishing-media.ts';
 import {PublishingDB} from './publishing-db.ts';
-import {accounts,intentSchema,nicosiaTime,type Intent,type Job,type Platform,type Review} from './publishing-schema.ts';
+import {accounts,intentSchema,nicosiaTime,SCHEDULE_HORIZON_DAYS,type Intent,type Job,type Platform,type Review} from './publishing-schema.ts';
 export interface Provider {
  ready():Promise<boolean>;
  verify():Promise<void>;
@@ -26,7 +26,7 @@ export class Publisher {
   if(d.input.attribution){try{const expected=taggedDestination(d.input.attribution.destinationUrl,id);if(JSON.stringify(expected)!==JSON.stringify(d.input.attribution)||!d.input.caption.includes(expected.taggedUrl))issues.push('Campaign destination/tags changed or are missing from the approved caption. Regenerate attribution before review.');}catch{issues.push('Campaign destination or content ID is invalid.');}}
   if(!intent)issues.push('Choose and save the publishing date and destination accounts.');
   else {try{at=nicosiaTime(intent.localTime);}catch(e){issues.push(errorText(e));}if(intent.revision!==d.revision)issues.push('Draft revision changed. Save a new publishing plan.');}
-  if(at){if(Date.parse(at)<Date.now()+5*60000)issues.push('Choose a time at least five minutes in the future.');if(Date.parse(at)>Date.now()+6*86400000)issues.push('Choose a time within six days for expiring Tigris delivery.');if(sourceWarnings(d.input,Date.parse(at)).length)issues.push('Source checks will be stale at publication. Recheck or choose an earlier time.');}
+  if(at){if(Date.parse(at)<Date.now()+5*60000)issues.push('Choose a time at least five minutes in the future.');if(Date.parse(at)>Date.now()+SCHEDULE_HORIZON_DAYS*86400000)issues.push(`Choose a time within ${SCHEDULE_HORIZON_DAYS} days.`);if(sourceWarnings(d.input,Date.parse(at)).length)issues.push('Source checks will be stale at publication. Recheck or choose an earlier time.');}
   if(d.renderState!=='rendered'||d.renderedRevision!==d.revision||!d.renderId||d.previewCount!==d.input.slides.length)issues.push('The final render failed or is outdated. Save and regenerate.');
   const hashes:string[]=[],assets:unknown[]=[];
   try{if(!d.renderId)throw new Error();const saved=JSON.parse((await this.store.read(`drafts/${id}/${d.renderId}/input.json`)).toString());if(JSON.stringify(saved)!==JSON.stringify(d.input))throw new Error();

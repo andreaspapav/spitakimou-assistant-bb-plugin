@@ -1,6 +1,9 @@
 import {z} from 'zod';
 import {uuid} from './content-schema.ts';
 export const platformSchema=z.enum(['instagram','facebook']);
+// Metricool copies approved media when a post is created (receipts for the 20 Nov reference post list its static.metricool.com URLs),
+// so the signed links only need to be valid at submission. Raised from six days by owner authorisation, 21 Nov 2026.
+export const SCHEDULE_HORIZON_DAYS=21;
 export type Platform=z.infer<typeof platformSchema>;
 export const accounts={instagram:{id:'spitakimou.cy',label:'Instagram @spitakimou.cy'},facebook:{id:'100968922499497',label:'Facebook Spitakimou'}} as const;
 export const intentSchema=z.object({id:uuid,revision:z.number().int().positive(),localTime:z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/),destinations:z.array(z.object({platform:platformSchema,accountId:z.string()}).strict()).min(1).max(2)}).strict();

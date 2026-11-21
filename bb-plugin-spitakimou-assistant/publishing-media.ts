@@ -4,6 +4,7 @@ import {getSignedUrl} from '@aws-sdk/s3-request-presigner';
 import {mediaBucketSchema,tigrisEndpoints} from './media-contract.ts';
 import {ContentStore} from './content-store.ts';
 import type {StoredJob} from './publishing.ts';
+import {SCHEDULE_HORIZON_DAYS} from './publishing-schema.ts';
 export type MediaConfig={endpoint:string;bucket:string;region:string;accessKeyId:string;secretAccessKey:string};
 export interface MediaDelivery {ready():Promise<boolean>;prepare(job:StoredJob,store:ContentStore):Promise<string[]>;}
 export class TigrisDelivery implements MediaDelivery {
@@ -15,7 +16,7 @@ export class TigrisDelivery implements MediaDelivery {
  async check(){const {client,bucket}=await this.client();try{await client.send(new HeadBucketCommand({Bucket:bucket}),{abortSignal:AbortSignal.timeout(15000)});return {ok:true};}catch{throw new Error('Tigris bucket access could not be verified. Check private publishing media configuration.');}finally{client.destroy();}}
  key(job:StoredJob,index:number){return `spitakimou-content-approved/${job.contentId}/${job.version}/${index+1}-${job.snapshot.hashes[index]}.png`;}
  async prepare(job:StoredJob,store:ContentStore){
-  if(Date.parse(job.at)>Date.now()+6*86400000)throw new Error('Tigris expiring delivery supports scheduling within six days. Choose an earlier time and obtain fresh approval.');
+  if(Date.parse(job.at)>Date.now()+SCHEDULE_HORIZON_DAYS*86400000)throw new Error(`Scheduling is limited to ${SCHEDULE_HORIZON_DAYS} days ahead. Choose an earlier time and obtain fresh approval.`);
   const {client,bucket}=await this.client();const urls:string[]=[];try{for(let index=0;index<job.snapshot.hashes.length;index++){
    const bytes=await store.read(`drafts/${job.contentId}/${job.snapshot.renderId}/slide-${index+1}.png`);if(createHash('sha256').update(bytes).digest('hex')!==job.snapshot.hashes[index])throw new Error('Approved artwork hash changed. Regenerate and review.');
    const Key=this.key(job,index);await client.send(new PutObjectCommand({Bucket:bucket,Key,Body:bytes,ContentType:'image/png',ACL:'private',CacheControl:'private, max-age=0',Metadata:{sha256:job.snapshot.hashes[index],approval:job.version}}),{abortSignal:AbortSignal.timeout(20000)});

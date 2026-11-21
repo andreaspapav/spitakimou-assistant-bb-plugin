@@ -112,6 +112,24 @@ Listings are carousels, modelled on the owner's reference (a quiet photo cover; 
 
 Every slide needs a registered photo. Photos are cropped to fill (`object-fit: cover`) and never edited; a render fails when a photo would be enlarged more than twice. `contentWarnings` checks cover-first/details-last order. Weekly generation requires 3–6 slides in that order. Slides without `listingRole` render the older single card (four facts maximum) so existing drafts stay unchanged until regenerated.
 
+### Batch listing carousels (21 November 2026)
+
+`listing-batch.ts` turns a website listings export into listing carousels, one draft per listing, each rendered and given a publishing plan. It never approves, never submits and never pauses or changes automations. Run it from this plugin directory:
+
+```sh
+export SPITAKIMOU_ROOT=/home/andreas/workspace/spitakimou-assistant/business-ops
+node --experimental-strip-types listing-batch.ts --dry-run \
+  --listings EXPORT.json --copy COPY.json --out "$SPITAKIMOU_ROOT/content/listing-batch/BATCH"
+node --experimental-strip-types listing-batch.ts \
+  --listings EXPORT.json --copy COPY.json --out "$SPITAKIMOU_ROOT/content/listing-batch/BATCH"
+```
+
+- `EXPORT.json` is the database export, one object per listing. `COPY.json` is the reviewed Greek copy keyed by listing ref (`areaEl`, `locative`, `highlight` ≤ 110 characters, 1–4 `extras`, 3–5 `hashtags`). Write it from the description and flags only; the script rejects anything that breaks the rules above and never invents features.
+- The schedule is deterministic: one post per day at 18:00 Europe/Nicosia from 22 Nov to 9 Dec; Saturday 10:00 extras only when needed; any remainder goes to the next day at 18:00 and is reported. The strongest listing (most `photo_count`, then longest description) starts. Consecutive posts differ in city, agency and deal type where possible. The schedule is written to `BATCH/schedule.json`.
+- Photos are imported unchanged in agency order (the cover is the first usable photo; a photo that is too small for a full frame, or fails to download, is dropped and reported). Assets are reused by URL. Listings with fewer than four usable photos are skipped and reported.
+- `BATCH/results.json` records each listing's status. The run resumes: planned listings are skipped, and a render failure keeps its draft so that a corrected copy file re-saves and re-renders it. Shorten the copy for any slide that does not fit; do not clip or reduce fonts.
+- Review every cover and details slide before anyone approves. Approval stays in the owner's dashboard.
+
 ## Approval, scheduling and publishing · 18 November 2026
 
 The owner opens a saved draft, saves a publishing plan in **Europe/Nicosia**, then opens **Review final version**. The review shows every final PNG in slide order, byte SHA-256 hashes, exact caption, verified account IDs, source checks and rights evidence. The owner records the rights basis for all original images, the logo and fonts and confirms the exact version. Approval alone makes no provider request. Resume new submissions if paused, then submit the approved version. Status is separate for each destination.
@@ -150,7 +168,7 @@ The access check is a read-only `HeadBucket`: grant bucket metadata access for i
 
 Only owner-approved rendered PNGs are copied to `spitakimou-content-approved/<content UUID>/<approval digest>/<slide>-<sha256>.png`. Uploads explicitly use private ACLs, never change the bucket policy and never expose drafts, originals or arbitrary paths. Before sending anything to Metricool, the server checks that unsigned access is denied and fetches each seven-day, object-scoped, read-only presigned URL without credentials, comparing every byte hash with the approval. A public bucket policy that overrides privacy blocks submission; configure a private prefix/bucket policy before retrying. No live upload has been used to test the implementation.
 
-Scheduling is deliberately limited to **six days ahead** so a seven-day S3 link lasts beyond the proposed publishing time. This avoids assuming that Metricool imports every asset immediately. URL regeneration is safe only before a provider request; after any request may have been accepted, never replace the payload or resubmit to repair a URL. Uploaded artwork is retained; there is no automatic bucket cleanup. Expiry stops the signed link, not object storage. Retain assets and journal through reconciliation/recovery; any later cleanup must target only this prefix and confirmed terminal jobs.
+Scheduling is limited to **21 days ahead** (`SCHEDULE_HORIZON_DAYS` in `publishing-schema.ts`; raised from six days on 21 Nov 2026 by owner authorisation). The basis is evidence that Metricool copies the media when it creates the post: the provider receipts for the 20 Nov reference post (draft cb8bcaeb) list `static.metricool.com/planner/…` URLs for all five images, returned at creation about nine hours before publication. Signed links therefore only need to be valid at submission; the seven-day link is still the submission-time check. If a future receipt does not show copied media, return to six days. URL regeneration is safe only before a provider request; after any request may have been accepted, never replace the payload or resubmit to repair a URL. Uploaded artwork is retained; there is no automatic bucket cleanup. Expiry stops the signed link, not object storage. Retain assets and journal through reconciliation/recovery; any later cleanup must target only this prefix and confirmed terminal jobs.
 
 Supported formats are the existing one-to-eight image feed slides: Instagram POST (carousel for several images) and Facebook POST (ordered multi-photo post). PNGs must be at most 8 MB; Instagram uses the conservative 4:5 to 1.91:1 range, width at most 1440, caption at most 2,200 characters and five hashtags. Facebook requires a caption. Stories, Reels/video, boosts, tags/collaborators, first comments and paid services are not added.
 
