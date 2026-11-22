@@ -7,13 +7,13 @@ import { DEFAULT_ROOT, loadDashboard, readReport } from './data';
 import {ZohoConnection,ZohoCallbackError,authorizationUrls} from './zoho';
 import {MetricoolConnection,metricoolUrls} from './metricool';
 import {syncSocial} from './social';
-import {Publisher} from './publishing';
+import {Publisher,type StoredJob} from './publishing';
 import {TigrisDelivery} from './publishing-media';
 import {MediaSetup,mediaSettingDescriptors} from './media-settings';
 import {mediaStatusSchema} from './media-contract';
 import {PublishingConnection,publishingConnectionUrls} from './publishing-connection';
 import {MetricoolPublisher} from './publishing-provider';
-import {intentSchema,reviewSchema} from './publishing-schema';
+import {intentSchema,reviewSchema,platformSchema,jobStates} from './publishing-schema';
 import {assertOwnerBrowser,issueReviewToken,consumeReviewToken} from './owner-review';
 import {ContentStore} from './content-store';
 import {renderDraft} from './content-render';
@@ -48,6 +48,7 @@ export const rpcContract=defineRpcContract({
   publishing_cancel:{input:z.object({id:uuid,version:z.string()}).strict(),output:reviewSchema},
   publishing_pause:{input:z.object({paused:z.boolean()}).strict(),output:z.object({paused:z.boolean()})},
   publishing_reconcile:{input:z.null(),output:z.object({ok:z.boolean()})},
+  publishing_overview:{input:z.null(),output:z.record(z.string(),z.array(z.object({platform:platformSchema,state:z.enum(jobStates)})))},
   content_list:{input:z.null(),output:z.object({drafts:z.array(draftSchema),errors:z.array(z.string())})},
   content_get:{input:z.object({id:uuid}).strict(),output:draftSchema},
   content_save:{input:z.object({id:uuid.optional(),revision:z.number().int().positive().optional(),input:draftInputSchema}).strict(),output:draftSchema},
@@ -103,6 +104,7 @@ export default async function plugin(bb:BbPluginApi){
     publishing_cancel:({id,version})=>changed(async p=>{p.cancel(id,version);return p.review(id);}),
     publishing_pause:({paused})=>changed(p=>p.pause(paused)),
     publishing_reconcile:()=>changed(p=>p.reconcile()),
+    publishing_overview:()=>withPublisher(p=>{const out:Record<string,{platform:any;state:any}[]>={};for(const j of p.db.jobs<StoredJob>())(out[j.contentId]??=[]).push({platform:j.platform,state:j.state});return out;}),
     content_list:async()=> (await content()).list(),
     content_get:async({id})=> (await content()).get(id),
     content_assets:async()=> (await content()).assets(),
