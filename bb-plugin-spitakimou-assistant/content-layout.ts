@@ -62,6 +62,7 @@ export function layout(input:DraftInput,index:number,image:string,logo:string){
  const inferredDeal:NonNullable<typeof slide.listing>['deal']=/for rent|ενοικιά|ενοικια/.test(hints)?'rent':/for sale|πωλείται|πωλειται/.test(hints)?'sale':undefined;
  const listing={propertyType:inferredType,deal:inferredDeal,...slide.listing};
  if(f==='listing'&&slide.listingRole)return listingCarousel(input,index,image,logo,listing);
+ if(f==='article'&&slide.articleRole==='guide'&&image)return guideCover(input,index,image,logo);
  const reference=listing?.reference||input.sources[0]?.sourceId;
  const checked=input.sources[0]?.checkedAt.slice(0,10);
  const source=f==='listing'?`${el?'Ελέγχθηκε':'Checked'} ${checked||'—'}${reference?' · '+reference:''}`:f==='news'?input.sources.map(s=>`${s.label}${s.publishedAt?' · '+s.publishedAt:''}`).join(' / '):'spitakimou.com.cy';
@@ -128,4 +129,13 @@ function listingCarousel(input:DraftInput,index:number,image:string,logo:string,
    +`<footer class="lx-foot"><div class="lx-who">${by}${ref?fit(ref,'lx-ref',16):''}</div><div class="lx-go">${logoImg('lx-foot-logo')}<span class="lx-cta" data-fit data-min="18">${escapeHtml(input.cta)} ${sv('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></div></footer>`;
  }
  return {html,variant:listing.propertyType||'other',theme:'listing',cls:`lx lx-role-${role}`};
+}
+
+// Area guide cover (22 Nov 2026): the article photo fills the frame; a paper swoosh rises from the bottom carrying the area name and wordmark.
+function guideCover(input:DraftInput,index:number,image:string,logo:string){
+ const slide=input.slides[index],el=input.language==='el';
+ const stripe='M0 74 C 230 74 420 8 700 4 C 880 2 1000 26 1080 54';
+ const art=`<svg class="gc-curve" viewBox="0 0 1080 340" aria-hidden="true"><defs><linearGradient id="gcs" x1="0" x2="1"><stop offset="0" stop-color="#c92d35"/><stop offset=".55" stop-color="#71306e"/><stop offset="1" stop-color="#f9b728"/></linearGradient></defs><path d="${stripe}" fill="none" stroke="url(#gcs)" stroke-width="14" stroke-linecap="round"/></svg>`;
+ const html=`<div class="gc-photo">${image}</div><div class="gc-shade"></div><div class="gc-panel">${art}<div class="gc-text">${fit(slide.eyebrow||(el?'Οδηγός περιοχής':'Area guide'),'gc-eyebrow',18,'span')}${fit(slide.headline,'gc-title cond',50,'h1')}${slide.body?fit(slide.body,'gc-sub',22):''}</div><img class="gc-logo" alt="Spitakimou" src="data:image/svg+xml;base64,${logo}"></div>`;
+ return {html,variant:'other',theme:'article',cls:'gc'};
 }

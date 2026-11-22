@@ -130,6 +130,28 @@ node --experimental-strip-types listing-batch.ts \
 - `BATCH/results.json` records each listing's status. The run resumes: planned listings are skipped, and a render failure keeps its draft so that a corrected copy file re-saves and re-renders it. Shorten the copy for any slide that does not fit; do not clip or reduce fonts.
 - Review every cover and details slide before anyone approves. Approval stays in the owner's dashboard.
 
+## Area guide post (22 November 2026)
+
+A single-image cover for a website area guide (`/el/guides/areas/<slug>`), owner-approved 22 Nov 2026. It is the `article` family with one slide whose `articleRole` is `guide`; without that field, or without an image, the slide uses the normal article layout. Renderer: `guideCover` in `content-layout.ts`; styles: the `.gc` block at the end of `content/templates/feed.css`.
+
+Design: the guide photo fills the 1080×1350 frame (cropped to fill, never edited); a thick logo-gradient curve (red, purple, gold) crosses the lower part over a deep ink fade; gold label, large white area name, light district line; the full-colour wordmark sits directly on the fade at bottom right, with no box behind it (owner decision: a boxed logo looked like UI). This is a small, owner-chosen exception to "never overlay the wordmark on a photograph": the fade is nearly solid ink. No CTA, footer or page number on the artwork.
+
+Input recipe (Greek example; use the area name only in `headline`, the district in `body`):
+
+```
+family: article, language: el, platforms: [instagram, facebook]
+objective: "Introduce the <area> area guide and drive visits to it"
+headline: "<Area>, <District>"            (studio/caption title; not drawn)
+cta: "Διαβάστε τον οδηγό περιοχής"        (not drawn)
+slides: [{ articleRole: "guide", eyebrow: "Οδηγός περιοχής" | "Area guide", headline: "<Area>", body: "<District>", imageId }]
+tags: { hook: statement, cta: visit-site, theme: location, slide1PreviewsContent: false, priceInHook: false }
+sources: [{ url: <guide page>, label, checkedAt, note }]  sourceState: verified
+```
+
+Steps: (1) import the guide's original full-size image (the Cloudinary URL without the `w`/`h`/`fit` crop parameters; the site image proxy only returns a 1920×822 crop) as `kind: photo`, HTTPS origin, credit "Spitakimou website area-guide image", rights note recording that the owner supplied it for this post. (2) Save the draft once without `attribution` to get its UUID, then save revision 1 again with `taggedDestination(url, id)` from `growth-attribution.ts` as `attribution` and its `taggedUrl` on its own line of the caption (Instagram drops that line automatically). The UUID cannot be chosen in advance. (3) Render. Saving the second time marks the draft `needs-review`; the owner clears that in the studio. Do not refresh `checkedAt` to bypass the review.
+
+Caption (about 300 characters, owner-supplied Greek text): line 1 area, district and what makes it distinctive; line 2 one or two reasons from the guide; "Διαβάστε τον οδηγό περιοχής."; the tracking link on Facebook; closing line of 3–5 tags such as `#Ακρόπολη #Λευκωσία #ΑκίνηταΚύπρος #ΟδηγόςΠεριοχής`. Facts come only from the guide text; the pages sit behind Cloudflare, so ask the owner for the text instead of automating a browser.
+
 ## Approval, scheduling and publishing · 18 November 2026
 
 The owner opens a saved draft, saves a publishing plan in **Europe/Nicosia**, then opens **Review final version**. The review shows every final PNG in slide order, byte SHA-256 hashes, exact caption, verified account IDs, source checks and rights evidence. The owner records the rights basis for all original images, the logo and fonts and confirms the exact version. Approval alone makes no provider request. Resume new submissions if paused, then submit the approved version. Status is separate for each destination.
