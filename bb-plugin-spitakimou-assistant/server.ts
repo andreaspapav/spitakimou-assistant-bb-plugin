@@ -18,12 +18,10 @@ import {assertOwnerBrowser,issueReviewToken,consumeReviewToken} from './owner-re
 import {ContentStore} from './content-store';
 import {renderDraft} from './content-render';
 import {draftSchema,draftInputSchema,assetSchema,uuid} from './content-schema';
-import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {GrowthService,growthStatusSchema} from './growth-service';
 import {generationConfigSchema} from './growth-contract';
 import {performanceReview} from './growth-performance';
-import {setTimeout as sleep} from 'node:timers/promises';
 const str=z.string().nullable();
 const monitor=z.object({checkedAt:str,state:z.string(),issues:z.array(z.string()),pages:z.array(z.object({url:z.string(),status:z.number().nullable(),seconds:z.number().nullable()}))});
 const post=z.object({at:z.string(),text:z.string(),url:str});
@@ -39,6 +37,7 @@ export const rpcContract=defineRpcContract({
   growth_configure:{input:generationConfigSchema,output:generationConfigSchema},
   growth_sync:{input:z.null(),output:z.object({ok:z.boolean(),google:z.boolean()}).passthrough()},
   growth_review:{input:z.null(),output:z.object({ok:z.boolean()})},
+  growth_recover:{input:z.null(),output:z.object({ok:z.boolean()})},
   media_status:{input:z.null(),output:mediaStatusSchema},
   media_check:{input:z.null(),output:mediaStatusSchema},
   media_disconnect:{input:z.null(),output:mediaStatusSchema},
@@ -73,8 +72,6 @@ export default async function plugin(bb:BbPluginApi){
   const publishingReads=new PublishingConnection(async()=>(await settings.get()).businessOpsRoot,async()=>(await settings.get()).publicOrigin,()=>{},undefined,'read');
   bb.onDispose(()=>publishingReads.dispose());
   const growth=new GrowthService(bb,async()=>(await settings.get()).businessOpsRoot,{call:(name,args)=>publishingReads.call(name,args)});
-  bb.background.schedule('content-performance-sync','0 * * * *',async()=>{await growth.sync();});
-  bb.background.schedule('content-generation-watch','*/5 * * * *',()=>growth.recover());
   async function withPublisher<T>(fn:(publisher:Publisher)=>Promise<T>|T):Promise<T>{const config=await settings.get();const publisher=new Publisher(config.businessOpsRoot,new MetricoolPublisher(publishingConnection,{readTool:async(name,args)=>await publishingConnection.ready()?publishingConnection.call(name,args):publishingReads.call(name,args)}),new TigrisDelivery(()=>mediaSetup.config()),publishingConnectionUrls(config.publicOrigin).start);try{return await fn(publisher);}finally{publisher.close();}}
   async function changed<T>(fn:(publisher:Publisher)=>Promise<T>|T){const result=await withPublisher(fn);bb.realtime.publish('content-changed',{});return result;}
   bb.onDispose(()=>zoho.dispose());
@@ -94,7 +91,7 @@ export default async function plugin(bb:BbPluginApi){
   }
   const content=async()=>new ContentStore((await settings.get()).businessOpsRoot);
   bb.rpc.register(rpcContract,{
-    growth_status:()=>growth.status(),growth_configure:input=>growth.configure(input),growth_sync:()=>growth.sync(),growth_review:async()=>{await growth.with(g=>performanceReview(g));return {ok:true};},
+    growth_status:()=>growth.status(),growth_configure:input=>growth.configure(input),growth_sync:()=>growth.sync(),growth_recover:async()=>{await growth.recover();return {ok:true};},growth_review:async()=>{await growth.with(g=>performanceReview(g));return {ok:true};},
     media_status:()=>mediaSetup.status(),
     media_check:async()=>{const result=await mediaSetup.check();bb.realtime.publish('media-changed',{});bb.realtime.publish('content-changed',{});return result;},
     media_disconnect:async()=>{const result=await mediaSetup.disconnect();bb.realtime.publish('media-changed',{});bb.realtime.publish('content-changed',{});return result;},
@@ -176,7 +173,8 @@ export default async function plugin(bb:BbPluginApi){
   bb.http.route('POST','/content/approve',async c=>{try{assertOwnerBrowser(c.req.header('origin'),c.req.header('sec-fetch-site'),c.req.url,(await settings.get()).publicOrigin);const input=z.object({id:uuid,version:z.string().regex(/^[a-f0-9]{64}$/),token:z.string().regex(/^[a-f0-9]{64}$/),rightsNote:z.string().min(20).max(1000),confirmed:z.literal(true)}).strict().parse(await c.req.json());const cookie=(c.req.header('cookie')??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('spitakimou_review='))?.slice(18);const result=await changed(async p=>{consumeReviewToken(p,input.id,input.version,input.token,cookie??'');return p.approve(input.id,input.version,input.rightsNote);});return c.json(result);}catch(e){return c.json({error:e instanceof Error?e.message:'Approval failed.'},400);}});
   bb.http.route('GET','/metricool-publishing/start',async c=>{try{const result=await publishingConnection.begin();c.header('Cache-Control','no-store');c.header('Set-Cookie',`spitakimou_publishing_browser=${result.browser}; Path=/api/v1/plugins/spitakimou-assistant/http/metricool-publishing; HttpOnly; Secure; SameSite=Lax; Max-Age=900`);return c.redirect(result.url,303);}catch{return c.text('Publishing sign-in could not start. Existing read connection is unchanged.',502);}});
   bb.http.route('GET','/metricool-publishing/callback',async c=>{c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');const cookie=(c.req.header('cookie')??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('spitakimou_publishing_browser='))?.split('=')[1]??'';c.header('Set-Cookie','spitakimou_publishing_browser=; Path=/api/v1/plugins/spitakimou-assistant/http/metricool-publishing; HttpOnly; Secure; SameSite=Lax; Max-Age=0');try{await publishingConnection.callback(c.req.query('state')??'',cookie,c.req.query('code')??'',!!c.req.query('error'));return c.redirect('/plugins/spitakimou-assistant/dashboard/content',303);}catch{return c.text('Publishing authorization failed. Retry from Content studio; your existing read connection is retained.',400);}});
-  bb.background.schedule('content-publication-reconcile','*/5 * * * *',async()=>{await changed(p=>p.reconcile());});
+  // Performance sync, generation status and reconciliation run on demand from the dashboard;
+  // they are not scheduled, so an idle BB does no periodic work for this plugin.
   // Startup recovery also runs without an open chat; it never creates new provider posts.
   bb.background.service('content-publication-recovery',{async start(signal){if(!signal.aborted)await changed(p=>p.reconcile());}});
   bb.http.route('GET','/content/preview',async c=>{
@@ -211,11 +209,4 @@ export default async function plugin(bb:BbPluginApi){
     catch(error){const message=error instanceof ZohoCallbackError?error.message:'The connection could not be completed. Return to the dashboard to check its status.';
       return c.html(`<meta name="viewport" content="width=device-width,initial-scale=1"><h1>Zoho authorization was not completed</h1><p>${message}</p><a href="/plugins/spitakimou-assistant/dashboard/connections">Return to Spitakimou dashboard</a>`,400);}
   });
-  bb.background.service('zoho-credential-watch',{async start(signal){let stamp=-1;
-    while(!signal.aborted){try{const root=(await settings.get()).businessOpsRoot;const current=(await stat(join(root,'.env.integrations'))).mtimeMs;
-      if(current!==stamp){stamp=current;await zoho.check();}
-    }catch{/* No URL yet; dashboard retains its pending state. */}
-      try{await sleep(15000,undefined,{signal});}catch{return;}
-    }
-  }});
 }
