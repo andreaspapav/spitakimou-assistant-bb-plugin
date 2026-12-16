@@ -9,8 +9,8 @@ const logo='data:image/svg+xml;base64,'+b64('logo.svg');
 const grain=`url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
 
 const T={
- en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on Spitakimou',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked'},
- el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο Spitakimou',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας'}};
+ en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on',now:'Now on',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked',idc:'Every seller ID-checked'},
+ el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο',now:'Τώρα στο',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας',idc:'Έλεγχος ταυτότητας για κάθε πωλητή'}};
 const sizes={feed:[1080,1350],story:[1080,1920]};
 
 const icon={agents:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 41V17.5L20 9l13 8.5V41M33 41V25h8v16M3 41h42M16 41v-8h8v8M15 20h10M15 26h10"/></svg>`,
@@ -29,7 +29,7 @@ h1{position:absolute;left:66px;right:60px;font:800 var(--h)/.86 C;letter-spacing
 .panel{position:relative;transform:rotateX(9deg) rotateY(-11deg) rotateZ(2.4deg);transform-origin:50% 60%;border-radius:46px;padding:16px 0 14px;
  background:linear-gradient(180deg,#fffffff2,#fbf8f3eb);
  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1.5px #ffffffb3,0 2px 4px #5a320014,0 14px 28px #5a32001f,0 44px 88px #5a320033,0 90px 150px #5a280038}
-.ph{padding:22px 44px 12px;font:700 22px/1 M;letter-spacing:.16em;text-transform:uppercase;color:#8d806c}
+.ph{display:flex;align-items:center;gap:16px;padding:20px 44px 8px;font:700 22px/1 M;letter-spacing:.16em;text-transform:uppercase;color:#8d806c}.ph img{height:50px;margin-top:-4px}
 .row{position:relative;display:flex;align-items:center;gap:28px;padding:28px 40px}
 .row+.row:before{content:'';position:absolute;top:0;left:168px;right:40px;height:1.5px;background:#161b2b14}
 .row.hot{margin:6px 14px 0;padding:28px 26px;border-radius:34px;background:linear-gradient(180deg,#fff4d6,#ffeec2);box-shadow:inset 0 0 0 1.5px #f9b7284d}
@@ -44,29 +44,50 @@ h1{position:absolute;left:66px;right:60px;font:800 var(--h)/.86 C;letter-spacing
 .tg i{position:absolute;top:5px;right:5px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#f1f1f1 70%,#e6e6e6);box-shadow:0 4px 10px #00000040,0 1px 2px #00000033}
 .hot .tg:before,.hot .tg:after{content:'';position:absolute;border-radius:50%;border:3px solid #2db255;top:50%;right:35px;transform:translate(50%,-50%)}
 .hot .tg:before{width:118px;height:118px;opacity:.35}.hot .tg:after{width:150px;height:150px;opacity:.16}
-.foot{position:absolute;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{flex:none;height:var(--lg);padding:14px 22px;border-radius:20px;background:#faf7f2;box-shadow:inset 0 1px 0 #fff,0 10px 26px #5a32002e}.logo img{display:block;height:100%}
-.trust{display:flex;align-items:center;gap:12px;font:700 26px/1.2 M;color:#161b2bd9;text-align:right}.trust svg{flex:none;width:34px;height:34px}
-.feed{--k:42px;--h:212px;--r:46px;--rs:27px;--lg:84px}.feed .kicker{top:96px}.feed h1{top:160px}.feed .stage{top:670px}.feed .foot{bottom:56px}
-.story{--k:46px;--h:226px;--r:48px;--rs:28px;--lg:90px}.story .kicker{top:330px}.story h1{top:400px}.story .stage{top:940px}.story .foot{top:1440px}
+.foot{position:absolute;left:64px;right:64px;display:flex;justify-content:center}
+.trust{display:flex;align-items:center;gap:12px;font:700 28px/1.2 M;color:#161b2bd9}.trust svg{flex:none;width:36px;height:36px}
+.feed{--k:42px;--h:212px;--r:46px;--rs:27px}.feed .kicker{top:96px}.feed h1{top:160px}.feed .stage{top:660px}.feed .foot{bottom:64px}
 html[lang=el] .feed{--h:124px;--k:40px}html[lang=el] .feed .stage{top:520px}
-html[lang=el] .story{--h:134px}html[lang=el] .story .stage{top:850px}html[lang=el] .story .foot{top:1360px}
+.st{--k:48px;--h:238px}html[lang=el] .st{--h:132px;--k:44px}html[lang=el] .st .stack{top:720px}.st .kicker{top:300px}.st h1{top:370px}
+.st .stack{position:absolute;left:64px;right:64px;top:850px}
+.st .ghost{position:absolute;left:56px;right:56px;top:0;display:flex;align-items:center;gap:24px;padding:26px 34px 70px;border-radius:40px;background:#fbf8f3c7;box-shadow:0 20px 50px #5a320026;transform:rotate(1.6deg)}
+.st .ghost .tile{width:72px;height:72px;border-radius:20px}.st .ghost .tile svg{width:40px}
+.st .ghost b{flex:1;font:700 38px/1.1 C;color:#545864}.st .ghost .tg{transform:scale(.8);transform-origin:right center}
+.st .card{position:absolute;left:0;right:0;top:118px;padding:44px 52px 50px;border-radius:52px;transform:rotate(-1.8deg);
+ background:linear-gradient(180deg,#fffffff7,#fbf8f3f0);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1.5px #ffffffb3,0 2px 4px #5a320014,0 18px 36px #5a320024,0 60px 110px #5a320038,0 110px 180px #5a280033}
+.st .chead{display:flex;align-items:center;justify-content:space-between}
+.st .on{display:flex;align-items:center;gap:16px;font:700 24px/1 M;letter-spacing:.16em;text-transform:uppercase;color:#8d806c}.st .on img{height:58px;margin-top:-5px}
+.st .new{font-size:22px;padding:11px 15px 10px}
+.st .title{margin-top:34px;font:800 108px/.95 C;letter-spacing:-.035em;color:#161b2b}html[lang=el] .st .title{font-size:96px}
+.st .csub{margin-top:14px;font:500 36px/1.25 M;color:#6b6f7a}
+.st .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:30px;padding-top:28px;border-top:1.5px solid #161b2b14}
+.st .trust{font-size:27px;max-width:580px}
+.st .big{width:216px;height:128px;border-radius:64px}.st .big i{top:9px;right:9px;width:110px;height:110px}
+.st .big:before,.st .big:after{content:'';position:absolute;border-radius:50%;border:4px solid #2db255;top:50%;right:64px;transform:translate(50%,-50%)}
+.st .big:before{width:180px;height:180px;opacity:.3}.st .big:after{width:236px;height:236px;opacity:.13}
 `;
-const html=(l,k)=>{const t=T[l];return `<!doctype html><html lang="${l}"><meta charset="utf-8"><style>${css}</style><body><div class="ad ${k}">
-<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
-<div class="stage"><div class="floor"></div><div class="panel"><p class="ph">${t.panel}</p>
+const feedHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
+<div class="stage"><div class="floor"></div><div class="panel"><p class="ph">${t.panel}<img src="${logo}" alt="Spitakimou"></p>
 <div class="row"><span class="tile">${icon.agents}</span><div class="txt"><b>${t.agents}</b><span>${t.agentsSub}</span></div><span class="tg"><i></i></span></div>
 <div class="row hot"><span class="tile">${icon.owners}</span><div class="txt"><b>${t.owners}<em class="new">${t.neu}</em></b><span>${t.ownersSub}</span></div><span class="tg"><i></i></span></div>
 </div></div>
-<div class="foot"><span class="logo"><img src="${logo}"></span><span class="trust">${icon.shield}${t.foot}</span></div></div></body></html>`;};
+<div class="foot"><span class="trust">${icon.shield}${t.foot}</span></div>`;
+const storyHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
+<div class="stack"><div class="ghost"><span class="tile">${icon.agents}</span><b>${t.agents}</b><span class="tg"><i></i></span></div>
+<div class="card"><div class="chead"><span class="on">${t.now}<img src="${logo}" alt="Spitakimou"></span><em class="new">${t.neu}</em></div>
+<p class="title">${t.owners}</p><p class="csub">${t.ownersSub}</p>
+<div class="cfoot"><span class="trust">${icon.shield}${t.idc}</span><span class="tg big"><i></i></span></div></div></div>`;
+const html=(l,k)=>`<!doctype html><html lang="${l}"><meta charset="utf-8"><style>${css}</style><body><div class="ad ${k==='story'?'st':'feed'}">${(k==='story'?storyHtml:feedHtml)(T[l])}</div></body></html>`;
 
 const br=await puppeteer.launch({executablePath:process.env.SPITAKIMOU_CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
 for(const l of Object.keys(T))for(const [k,[w,h]] of Object.entries(sizes)){
  const p=await br.newPage();await p.setViewport({width:w,height:h});await p.setContent(html(l,k));await p.evaluate(()=>document.fonts.ready);
  // Report copy that is clipped, leaves the canvas or collides with the next block, instead of shipping it.
  const issues=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),out=[];
-  for(const e of document.querySelectorAll('h1,.kicker,.txt b,.txt span,.trust'))if(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth-40)out.push('overflow '+(e.className||e.tagName));
-  if(r('h1').bottom>r('.panel').top-20)out.push('headline meets panel');if(r('.panel').bottom>r('.foot').top-30)out.push('panel meets footer');return out;});
+  for(const e of document.querySelectorAll('h1,.kicker,.txt b,.txt span,.trust,.title,.csub'))if(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth-40)out.push('overflow '+(e.className||e.tagName));
+  const below=(a,b,gap,msg)=>{if(document.querySelector(a)&&document.querySelector(b)&&r(a).bottom>r(b).top-gap)out.push(msg);};
+  below('h1','.panel',20,'headline meets panel');below('.panel','.foot',30,'panel meets footer');below('h1','.ghost',24,'headline meets cards');
+  if(document.querySelector('.card')&&r('.card').bottom>innerHeight*.8)out.push('card enters bottom safe zone');return out;});
  if(issues.length)console.warn(`${l}-${k}: ${issues.join(', ')}`);
  await p.screenshot({path:join(out,`seller-ad-v3-switch-${l}-${k}.png`)});await p.close();}
 await br.close();
