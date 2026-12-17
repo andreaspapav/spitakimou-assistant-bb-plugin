@@ -1,5 +1,5 @@
 // Paid-social creative v3, "switch" concept: Spitakimou's "who can list" setting, private sellers just switched on.
-// Usage: node seller-ad-switch.mjs OUT_DIR. EN/EL; 4:5 feed (1080x1350) and 9:16 Stories/Reels (1080x1920, top 14% / bottom 20% kept free).
+// Usage: node seller-ad-switch.mjs OUT_DIR [--video]. --video also writes 8 s MP4s (30 fps, H.264) of the same layouts. EN/EL; 4:5 feed (1080x1350) and 9:16 Stories/Reels (1080x1920, top 14% / bottom 20% kept free).
 // Brand fonts and logo only: no photos, generated imagery or imitation of real website screens (the panel is an illustrative control, not a capture).
 import {readFileSync,mkdirSync} from 'node:fs';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';import puppeteer from 'puppeteer-core';
 const here=dirname(fileURLToPath(import.meta.url)),brand=join(here,'../brand'),out=process.argv[2];if(!out)throw new Error('OUT_DIR required');mkdirSync(out,{recursive:true});
@@ -74,6 +74,37 @@ html[lang=el] .feed{--h:124px;--k:40px}html[lang=el] .feed .stage{top:520px}
 .st .fee b{font:800 112px/.85 C;letter-spacing:-.045em;background:linear-gradient(180deg,#2f375a,#161b2b);-webkit-background-clip:text;color:transparent}
 .st .fee>span{font:700 26px/1.3 M;color:#161b2b}.st .fee i{font-style:normal;font-weight:500;color:#6b6f7a}
 `;
+const VIDEO_SECONDS=8,FPS=30;
+// Storyboard: headline rises, panel slides up, the Private sellers switch flips on (2.6 s), NEW pops, €50 seal drops (3.5 s), fee line, hold.
+const animCss=`
+@keyframes fadeUp{from{opacity:0;translate:0 44px}to{opacity:1;translate:0 0}}
+@keyframes rise{from{opacity:0;translate:0 280px}to{opacity:1;translate:0 0}}
+@keyframes float{from{translate:0 0}to{translate:0 -12px}}
+@keyframes tgOn{from{background-color:#cfc8bb}to{background-color:#2db255}}
+@keyframes knob{from{translate:var(--kx) 0}to{translate:0 0}}
+@keyframes ring{0%{scale:.45;opacity:0}18%{opacity:.5}100%{scale:1.2;opacity:0}}
+@keyframes pop{0%{scale:0;opacity:0}100%{scale:1;opacity:1}}
+@keyframes seal{0%{scale:2.4;rotate:40deg;opacity:0}100%{scale:1;rotate:0deg;opacity:1}}
+@keyframes hl{0%,49%{background:transparent;box-shadow:none}}
+.v .kicker{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) .15s both}
+.v h1{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .4s both}
+.v .stage{animation:rise 1s cubic-bezier(.2,.9,.25,1) 1.1s both}
+.v .panel{animation:float 2.2s ease-in-out 4.6s infinite alternate}
+.v .hot .tg{background:#2db255;animation:tgOn .4s ease-out 2.6s both}
+.v .hot .tg i{--kx:-48px;animation:knob .45s cubic-bezier(.3,.7,.3,1.25) 2.6s both}
+.v .hot .tg:before{animation:ring 1.8s ease-out 2.8s infinite backwards}.v .hot .tg:after{animation:ring 1.8s ease-out 3.05s infinite backwards}
+.v .row.hot{animation:hl .5s 2.55s both}
+.v .new{animation:pop .5s cubic-bezier(.3,1.6,.5,1) 3s both}
+.v .seal{animation:seal .75s cubic-bezier(.3,1.45,.5,1) 3.5s both}
+.v .foot{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 4.3s both}
+.v.st .ghost{animation:rise .9s cubic-bezier(.2,.9,.25,1) 1.05s both}
+.v.st .card{animation:rise 1s cubic-bezier(.2,.9,.25,1) 1.35s both}
+.v.st .big{background:#2db255;animation:tgOn .4s ease-out 2.6s both}
+.v.st .big i{--kx:-88px;animation:knob .5s cubic-bezier(.3,.7,.3,1.25) 2.6s both}
+.v.st .big:before{animation:ring 1.8s ease-out 2.8s infinite backwards}.v.st .big:after{animation:ring 1.8s ease-out 3.05s infinite backwards}
+.v.st .fee b{display:inline-block;animation:pop .6s cubic-bezier(.3,1.5,.5,1) 3.5s both}
+.v.st .fee>span{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) 3.85s both}
+`;
 const seal=t=>`<div class="seal"><b>${t.fee}</b><span>${t.feeTag}</span></div>`;
 const feedHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
 <div class="stage"><div class="floor"></div>${seal(t)}<div class="panel"><p class="ph">${t.panel}<img src="${logo}" alt="Spitakimou"></p>
@@ -86,7 +117,7 @@ const storyHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
 <div class="card"><div class="chead"><span class="on">${t.now}<img src="${logo}" alt="Spitakimou"></span><em class="new">${t.neu}</em></div>
 <p class="title">${t.owners}</p><p class="csub">${t.ownersSub}</p>
 <div class="cfoot"><span class="fee"><b>${t.fee}</b><span>${t.feeA}<br>${t.feeB}<br><i>${t.feeC}</i></span></span><span class="tg big"><i></i></span></div></div></div>`;
-const html=(l,k)=>`<!doctype html><html lang="${l}"><meta charset="utf-8"><style>${css}</style><body><div class="ad ${k==='story'?'st':'feed'}">${(k==='story'?storyHtml:feedHtml)(T[l])}</div></body></html>`;
+const html=(l,k,video=false)=>`<!doctype html><html lang="${l}"><meta charset="utf-8"><style>${css}${video?animCss:''}</style><body><div class="ad ${k==='story'?'st':'feed'}${video?' v':''}">${(k==='story'?storyHtml:feedHtml)(T[l])}</div></body></html>`;
 
 const br=await puppeteer.launch({executablePath:process.env.SPITAKIMOU_CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
 for(const l of Object.keys(T))for(const [k,[w,h]] of Object.entries(sizes)){
@@ -99,4 +130,15 @@ for(const l of Object.keys(T))for(const [k,[w,h]] of Object.entries(sizes)){
   if(document.querySelector('.card')&&r('.card').bottom>innerHeight*.8)out.push('card enters bottom safe zone');return out;});
  if(issues.length)console.warn(`${l}-${k}: ${issues.join(', ')}`);
  await p.screenshot({path:join(out,`seller-ad-v3-switch-${l}-${k}.png`)});await p.close();}
+// Video: pause every CSS animation, seek it frame by frame and pipe JPEG frames to ffmpeg.
+if(process.argv.includes('--video')){const {spawn}=await import('node:child_process');
+ for(const l of Object.keys(T))for(const [k,[w,h]] of Object.entries(sizes)){
+  const p=await br.newPage();await p.setViewport({width:w,height:h});await p.setContent(html(l,k,true));await p.evaluate(()=>document.fonts.ready);
+  const file=join(out,`seller-ad-v3-switch-${l}-${k}.mp4`);
+  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',file],{stdio:['pipe','inherit','inherit']});
+  const done=new Promise((ok,bad)=>ff.on('close',c=>c?bad(new Error(`ffmpeg exited ${c} for ${file}`)):ok()));
+  for(let f=0;f<VIDEO_SECONDS*FPS;f++){
+   await p.evaluate(ms=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=ms;}),f*1000/FPS);
+   const buf=await p.screenshot({type:'jpeg',quality:94});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));}
+  ff.stdin.end();await done;await p.close();console.log('wrote',file);}}
 await br.close();
