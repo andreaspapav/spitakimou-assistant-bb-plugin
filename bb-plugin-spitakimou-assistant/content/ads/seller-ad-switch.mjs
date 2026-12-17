@@ -9,8 +9,8 @@ const logo='data:image/svg+xml;base64,'+b64('logo.svg');
 const grain=`url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
 
 const T={
- en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on',now:'Now on',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked',idc:'Every seller ID-checked',fee:'€50',feeTag:'one-time',feeLine:'No commission · Listed until sold or rented',feeA:'one-time fee',feeB:'no commission',feeC:'listed until sold or rented'},
- el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο',now:'Τώρα στο',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας',idc:'Έλεγχος ταυτότητας για κάθε πωλητή',fee:'€50',feeTag:'εφάπαξ',feeLine:'Χωρίς προμήθεια · Μέχρι να πουληθεί ή να νοικιαστεί',feeA:'εφάπαξ χρέωση',feeB:'χωρίς προμήθεια',feeC:'μέχρι την πώληση ή ενοικίαση'}};
+ en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on',now:'Now on',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked',idc:'Every seller ID-checked',fee:'€50',feeTag:'+ VAT',feeLine:'One-time fee · No commission · Until sold or rented',feeA:'+ VAT, paid once',feeB:'no commission',feeC:'listed until sold or rented'},
+ el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο',now:'Τώρα στο',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας',idc:'Έλεγχος ταυτότητας για κάθε πωλητή',fee:'€50',feeTag:'+ ΦΠΑ',feeLine:'Μία πληρωμή · Χωρίς προμήθεια · Μέχρι να πουληθεί',feeA:'+ ΦΠΑ, μία πληρωμή',feeB:'χωρίς προμήθεια',feeC:'μέχρι την πώληση ή ενοικίαση'}};
 const sizes={feed:[1080,1350],story:[1080,1920]};
 
 const icon={agents:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 41V17.5L20 9l13 8.5V41M33 41V25h8v16M3 41h42M16 41v-8h8v8M15 20h10M15 26h10"/></svg>`,
@@ -69,7 +69,7 @@ html[lang=el] .feed{--h:124px;--k:40px}html[lang=el] .feed .stage{top:520px}
  background:radial-gradient(circle at 34% 28%,#2f375a,#161b2b 62%);box-shadow:inset 0 2px 0 #ffffff26,0 18px 36px #3d270059,0 50px 80px #3d270040}
 .seal:before{content:'';position:absolute;inset:12px;border-radius:50%;border:2px dashed #f9b72873}
 .seal b{font:800 92px/.9 C;letter-spacing:-.04em;background:linear-gradient(180deg,#ffd978,#f9b728 60%,#e9951c);-webkit-background-clip:text;color:transparent}
-.seal span{font:800 20px/1 M;letter-spacing:.2em;text-transform:uppercase;color:#faf7f2}
+.seal span{font:800 26px/1 M;letter-spacing:.08em;text-transform:uppercase;color:#faf7f2}
 .st .fee{display:flex;align-items:center;gap:22px}
 .st .fee b{font:800 112px/.85 C;letter-spacing:-.045em;background:linear-gradient(180deg,#2f375a,#161b2b);-webkit-background-clip:text;color:transparent}
 .st .fee>span{font:700 26px/1.3 M;color:#161b2b}.st .fee i{font-style:normal;font-weight:500;color:#6b6f7a}
