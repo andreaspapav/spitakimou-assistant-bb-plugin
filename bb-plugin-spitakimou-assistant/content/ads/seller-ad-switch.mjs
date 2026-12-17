@@ -9,8 +9,8 @@ const logo='data:image/svg+xml;base64,'+b64('logo.svg');
 const grain=`url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
 
 const T={
- en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on',now:'Now on',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked',idc:'Every seller ID-checked'},
- el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο',now:'Τώρα στο',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας',idc:'Έλεγχος ταυτότητας για κάθε πωλητή'}};
+ en:{kicker:'Selling your home in Cyprus?',h:'List it<br>yourself.',panel:'Who can list on',now:'Now on',agents:'Estate agents',agentsSub:'Agencies and their portfolios',owners:'Private sellers',ownersSub:'Owners listing their own home',neu:'New',foot:'Owners only · Every seller ID-checked',idc:'Every seller ID-checked',fee:'€50',feeTag:'one-time',feeLine:'No commission · Listed until sold or rented',feeA:'one-time fee',feeB:'no commission',feeC:'listed until sold or rented'},
+ el:{kicker:'Πουλάτε το σπίτι σας στην Κύπρο;',h:'Καταχωρίστε το<br>μόνοι σας.',panel:'Ποιος καταχωρίζει στο',now:'Τώρα στο',agents:'Μεσιτικά γραφεία',agentsSub:'Γραφεία και το χαρτοφυλάκιό τους',owners:'Ιδιώτες πωλητές',ownersSub:'Ιδιοκτήτες με το δικό τους σπίτι',neu:'Νέο',foot:'Μόνο ιδιοκτήτες · Έλεγχος ταυτότητας',idc:'Έλεγχος ταυτότητας για κάθε πωλητή',fee:'€50',feeTag:'εφάπαξ',feeLine:'Χωρίς προμήθεια · Μέχρι να πουληθεί ή να νοικιαστεί',feeA:'εφάπαξ χρέωση',feeB:'χωρίς προμήθεια',feeC:'μέχρι την πώληση ή ενοικίαση'}};
 const sizes={feed:[1080,1350],story:[1080,1920]};
 
 const icon={agents:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 41V17.5L20 9l13 8.5V41M33 41V25h8v16M3 41h42M16 41v-8h8v8M15 20h10M15 26h10"/></svg>`,
@@ -65,18 +65,27 @@ html[lang=el] .feed{--h:124px;--k:40px}html[lang=el] .feed .stage{top:520px}
 .st .big{width:216px;height:128px;border-radius:64px}.st .big i{top:9px;right:9px;width:110px;height:110px}
 .st .big:before,.st .big:after{content:'';position:absolute;border-radius:50%;border:4px solid #2db255;top:50%;right:64px;transform:translate(50%,-50%)}
 .st .big:before{width:180px;height:180px;opacity:.3}.st .big:after{width:236px;height:236px;opacity:.13}
+.seal{position:absolute;z-index:3;right:-34px;top:-118px;width:220px;height:220px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:rotate(-12deg);
+ background:radial-gradient(circle at 34% 28%,#2f375a,#161b2b 62%);box-shadow:inset 0 2px 0 #ffffff26,0 18px 36px #3d270059,0 50px 80px #3d270040}
+.seal:before{content:'';position:absolute;inset:12px;border-radius:50%;border:2px dashed #f9b72873}
+.seal b{font:800 92px/.9 C;letter-spacing:-.04em;background:linear-gradient(180deg,#ffd978,#f9b728 60%,#e9951c);-webkit-background-clip:text;color:transparent}
+.seal span{font:800 20px/1 M;letter-spacing:.2em;text-transform:uppercase;color:#faf7f2}
+.st .fee{display:flex;align-items:center;gap:22px}
+.st .fee b{font:800 112px/.85 C;letter-spacing:-.045em;background:linear-gradient(180deg,#2f375a,#161b2b);-webkit-background-clip:text;color:transparent}
+.st .fee>span{font:700 26px/1.3 M;color:#161b2b}.st .fee i{font-style:normal;font-weight:500;color:#6b6f7a}
 `;
+const seal=t=>`<div class="seal"><b>${t.fee}</b><span>${t.feeTag}</span></div>`;
 const feedHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
-<div class="stage"><div class="floor"></div><div class="panel"><p class="ph">${t.panel}<img src="${logo}" alt="Spitakimou"></p>
+<div class="stage"><div class="floor"></div>${seal(t)}<div class="panel"><p class="ph">${t.panel}<img src="${logo}" alt="Spitakimou"></p>
 <div class="row"><span class="tile">${icon.agents}</span><div class="txt"><b>${t.agents}</b><span>${t.agentsSub}</span></div><span class="tg"><i></i></span></div>
 <div class="row hot"><span class="tile">${icon.owners}</span><div class="txt"><b>${t.owners}<em class="new">${t.neu}</em></b><span>${t.ownersSub}</span></div><span class="tg"><i></i></span></div>
 </div></div>
-<div class="foot"><span class="trust">${icon.shield}${t.foot}</span></div>`;
+<div class="foot"><span class="trust">${t.feeLine}</span></div>`;
 const storyHtml=t=>`<p class="kicker">${t.kicker}</p><h1>${t.h}</h1>
 <div class="stack"><div class="ghost"><span class="tile">${icon.agents}</span><b>${t.agents}</b><span class="tg"><i></i></span></div>
 <div class="card"><div class="chead"><span class="on">${t.now}<img src="${logo}" alt="Spitakimou"></span><em class="new">${t.neu}</em></div>
 <p class="title">${t.owners}</p><p class="csub">${t.ownersSub}</p>
-<div class="cfoot"><span class="trust">${icon.shield}${t.idc}</span><span class="tg big"><i></i></span></div></div></div>`;
+<div class="cfoot"><span class="fee"><b>${t.fee}</b><span>${t.feeA}<br>${t.feeB}<br><i>${t.feeC}</i></span></span><span class="tg big"><i></i></span></div></div></div>`;
 const html=(l,k)=>`<!doctype html><html lang="${l}"><meta charset="utf-8"><style>${css}</style><body><div class="ad ${k==='story'?'st':'feed'}">${(k==='story'?storyHtml:feedHtml)(T[l])}</div></body></html>`;
 
 const br=await puppeteer.launch({executablePath:process.env.SPITAKIMOU_CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -84,7 +93,7 @@ for(const l of Object.keys(T))for(const [k,[w,h]] of Object.entries(sizes)){
  const p=await br.newPage();await p.setViewport({width:w,height:h});await p.setContent(html(l,k));await p.evaluate(()=>document.fonts.ready);
  // Report copy that is clipped, leaves the canvas or collides with the next block, instead of shipping it.
  const issues=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),out=[];
-  for(const e of document.querySelectorAll('h1,.kicker,.txt b,.txt span,.trust,.title,.csub'))if(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth-40)out.push('overflow '+(e.className||e.tagName));
+  for(const e of document.querySelectorAll('h1,.kicker,.txt b,.txt span,.trust,.title,.csub,.fee span'))if(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth-40)out.push('overflow '+(e.className||e.tagName));
   const below=(a,b,gap,msg)=>{if(document.querySelector(a)&&document.querySelector(b)&&r(a).bottom>r(b).top-gap)out.push(msg);};
   below('h1','.panel',20,'headline meets panel');below('.panel','.foot',30,'panel meets footer');below('h1','.ghost',24,'headline meets cards');
   if(document.querySelector('.card')&&r('.card').bottom>innerHeight*.8)out.push('card enters bottom safe zone');return out;});
