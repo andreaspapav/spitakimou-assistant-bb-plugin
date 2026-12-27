@@ -4,6 +4,7 @@ import type {rpcContract,Dashboard} from './server';
 import './dashboard.css';
 import {ContentArea} from './content-app';
 import {MediaSetupCard} from './media-setup-app';
+import {RankingsArea} from './rankings-app';
 function useDashboard(){
   const rpc=useRpc<typeof rpcContract>(),[data,setData]=useState<Dashboard|null>(null),[error,setError]=useState('');
   const refresh=useCallback(()=>{rpc.call('dashboard').then(x=>{setData(x);setError('');},()=>setError('The dashboard could not load. Try refreshing.'));},[rpc]);
@@ -23,17 +24,18 @@ function Page({subPath}:PluginNavPanelProps){
   const [metricoolBusy,setMetricoolBusy]=useState(false),[metricoolMessage,setMetricoolMessage]=useState('');
   const checkMetricool=async()=>{setMetricoolBusy(true);try{const result=await rpc.call('metricool_check');setMetricoolMessage(result.message);refresh();}catch{setMetricoolMessage('The connection check failed. Please retry.');}finally{setMetricoolBusy(false);}};
   const checkZoho=async()=>{setZohoBusy(true);setConnectionMessage('Checking mailbox access…');try{const result=await rpc.call('zoho_check');setConnectionMessage(result.message);refresh();}catch{setConnectionMessage('The connection check could not finish. Please retry.');}finally{setZohoBusy(false);}};
-  const parts=subPath.split('/').filter(Boolean),tab=['reports','connections','checks','content'].includes(parts[0])?parts[0]:'overview';
+  const parts=subPath.split('/').filter(Boolean),tab=['reports','connections','checks','content','rankings'].includes(parts[0])?parts[0]:'overview';
   const reportId=tab==='reports'?parts[1]:undefined;
   useEffect(()=>{let active=true;setMarkdown(null);setReportError('');if(reportId)rpc.call('report',{id:reportId}).then(r=>{if(active){setMarkdown(r.markdown);rpc.call('mark_read',{id:reportId}).catch(()=>{});}},()=>{if(active)setReportError('This report is unavailable. Choose one from the report list.');});return()=>{active=false;};},[rpc,reportId]);
   const go=(path:string)=>navigate.toPluginPanel('dashboard',{subPath:path});
   return <main className="sk-dashboard"><div className="sk-shell">
     <header className="sk-header"><div><p className="sk-eyebrow">SPITAKIMOU · BUSINESS ASSISTANT</p><h1>Your business, in view.</h1><p>Reports, website checks and the connections that keep things moving.</p></div><button className="sk-button" onClick={refresh}>Refresh view</button></header>
-    <nav className="sk-tabs" aria-label="Dashboard sections">{[['overview','Overview'],['reports','Reports'],['content','Content'],['checks','Website checks'],['connections','Setup & connections']].map(([id,label])=><button key={id} aria-current={tab===id?'page':undefined} className={tab===id?'active':''} onClick={()=>go(id==='overview'?'':id)}>{label}{id==='reports'&&data?` (${data.reports.filter(r=>!r.read).length} new)`:''}</button>)}</nav>
+    <nav className="sk-tabs" aria-label="Dashboard sections">{[['overview','Overview'],['reports','Reports'],['content','Content'],['rankings','Rankings'],['checks','Website checks'],['connections','Setup & connections']].map(([id,label])=><button key={id} aria-current={tab===id?'page':undefined} className={tab===id?'active':''} onClick={()=>go(id==='overview'?'':id)}>{label}{id==='reports'&&data?` (${data.reports.filter(r=>!r.read).length} new)`:''}</button>)}</nav>
     {error&&<p role="alert" className="sk-warning">{error} {data?'Showing the last loaded view.':''}</p>}
     {!data?<p role="status">{error||'Loading your assistant…'}</p>:<>
       {data.warnings.map(w=><p key={w} role="alert" className="sk-warning">{w}</p>)}
       {tab==='content'&&<ContentArea draftId={parts[1]} go={path=>go('content'+(path?'/'+path:''))}/>}
+      {tab==='rankings'&&<RankingsArea/>}
       {tab==='overview'&&<>
         <div className="sk-heading"><div><h2>Search performance</h2><p>{data.startDate??'No report'} → {data.endDate??'yet'} · compared with {data.previousStartDate??'—'} → {data.previousEndDate??'—'}</p></div><Tag tone={data.reportStale?'amber':'green'}>{data.reportStale?'Needs refresh':'Latest saved report'}</Tag></div>
         <div className="sk-metrics">{data.metrics.map(m=><section className="sk-metric" key={m.id}><span>{m.label}</span><strong>{m.current===null?'—':m.current.toLocaleString(undefined,{maximumFractionDigits:m.unit==='position'?2:0})}</strong><small>{m.unit==='position'?`Previous average: ${m.previous?.toFixed(2)??'—'}`:m.current!==null&&m.previous!==null&&m.previous!==0?`${((m.current/m.previous-1)*100).toFixed(1)}% vs previous 28 days`:'Comparison unavailable'}</small></section>)}</div>

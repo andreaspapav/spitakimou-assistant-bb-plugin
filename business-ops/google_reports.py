@@ -50,7 +50,7 @@ def get_json(session, url, label, params=None):
 
 
 def post_json(session, url, label, payload):
-    # POST is used only for the two read-only report-query endpoints.
+    # POST is used only for read-only endpoints: the report queries and URL Inspection.
     return request_json(session, "post", url, label, json=payload)
 
 

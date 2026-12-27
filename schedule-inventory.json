@@ -146,6 +146,41 @@
       "createdAt": 1794940015817,
       "updatedAt": 1794956462169,
       "nextRunIso": "2026-11-18T07:00:00+00:00"
+    },
+    {
+      "id": "auto_ltjs_8w-ney",
+      "projectId": "proj_personal",
+      "name": "Spitakimou weekly ranking tracker",
+      "enabled": true,
+      "trigger": {
+        "triggerType": "schedule",
+        "cron": "45 10 * * 1",
+        "timezone": "Europe/Nicosia"
+      },
+      "execution": {
+        "mode": "script",
+        "scriptFile": "seo_weekly.sh",
+        "interpreter": "sh",
+        "timeoutMs": 600000,
+        "env": {
+          "SPITAKIMOU_ROOT": "/home/andreas/workspace/spitakimou-assistant/business-ops"
+        },
+        "workingDirectory": {
+          "type": "path",
+          "path": "/home/andreas/workspace/spitakimou-assistant"
+        },
+        "storedScriptPath": "/home/andreas/.bb/plugins/automations/scripts/auto_ltjs_8w-ney/seo_weekly.sh"
+      },
+      "origin": "agent",
+      "nextRunAt": 1797842700000,
+      "lastRunAt": null,
+      "runCount": 0,
+      "lastRunStatus": null,
+      "lastRunThreadId": null,
+      "lastError": null,
+      "createdAt": 1797649067577,
+      "updatedAt": 1797649067577,
+      "nextRunIso": "2026-12-21T08:45:00+00:00"
     }
   ]
 }

@@ -85,13 +85,13 @@ def main():
             stage.mkdir(mode=0o700)
             shutil.copytree(ROOT / 'business-ops', stage / 'business-ops',
                             ignore=shutil.ignore_patterns('.venv', '__pycache__', '*.pyc'))
-            # Online snapshot of the publishing WAL, without copying live sidecars.
-            jobs = Path('business-ops/content/publishing/jobs.sqlite')
-            if (ROOT / jobs).exists():
-                (stage / jobs).unlink(missing_ok=True)
-                for suffix in ('-wal', '-shm'):
-                    Path(str(stage / jobs) + suffix).unlink(missing_ok=True)
-                snapshot_db(ROOT / jobs, stage / jobs)
+            # Online snapshots of the publishing WAL and the ranking tracker, without copying live sidecars.
+            for jobs in (Path('business-ops/content/publishing/jobs.sqlite'), Path('business-ops/seo_tracker.sqlite')):
+                if (ROOT / jobs).exists():
+                    (stage / jobs).unlink(missing_ok=True)
+                    for suffix in ('-wal', '-shm', '-journal'):
+                        Path(str(stage / jobs) + suffix).unlink(missing_ok=True)
+                    snapshot_db(ROOT / jobs, stage / jobs)
             bb = stage / 'bb-state'
             bb.mkdir(mode=0o700)
             # SQLite online backup captures WAL consistently, without stopping BB.
@@ -122,7 +122,8 @@ def main():
         for name, expected in manifest.items():
             if digest(restored / name) != expected:
                 raise ValueError('Restored file did not match manifest')
-        for db in [*(restored / 'bb-state').glob('*.db'), *(restored / 'business-ops/content/publishing').glob('*.sqlite')]:
+        for db in [*(restored / 'bb-state').glob('*.db'), *(restored / 'business-ops/content/publishing').glob('*.sqlite'),
+                   *(restored / 'business-ops').glob('seo_tracker.sqlite')]:
             with sqlite3.connect(db) as connection:
                 if connection.execute('pragma integrity_check').fetchone()[0] != 'ok':
                     raise ValueError('Database integrity check failed')

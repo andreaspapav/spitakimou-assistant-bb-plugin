@@ -56,6 +56,7 @@ The existing SEO summaries are generated from fixed rules. Scheduled model-led b
 
 ### 5. Turn SEO reporting into an action workflow
 
+- The ranking tracker that serves this goal is in `bb-plugin-spitakimou-assistant/SEO-RANKING-PLAN.md`. All four build phases were implemented on 19 December 2026; the owner's first ten captured searches (phase 2's acceptance test) and the first monthly agent run of actions are pending.
 - After setup, investigate the saved search/analytics discrepancy and validate what completed enquiry events measure.
 - Add a useful Cyprus query/page watchlist, trend history and a small prioritized list of changes with evidence, expected effect and review date.
 - Expand checks for titles, descriptions, canonical URLs, hreflang, broken links, structured data and rendering as needed.

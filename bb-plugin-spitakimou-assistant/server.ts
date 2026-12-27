@@ -3,7 +3,7 @@ import { z } from 'zod';
 import {projectAgentConfiguration} from './agent-scope';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { DEFAULT_ROOT, loadDashboard, readReport } from './data';
+import { DEFAULT_ROOT, loadDashboard, loadRankings, readReport } from './data';
 import {ZohoConnection,ZohoCallbackError,authorizationUrls} from './zoho';
 import {MetricoolConnection,metricoolUrls} from './metricool';
 import {syncSocial} from './social';
@@ -22,6 +22,7 @@ import {join} from 'node:path';
 import {GrowthService,growthStatusSchema} from './growth-service';
 import {generationConfigSchema} from './growth-contract';
 import {performanceReview} from './growth-performance';
+import {rankingsSchema,runTracker,captureUrls,newSecret,secretMatches,bookmarklet,capturePage,bookmarkletPage,TrackerError} from './rankings';
 const str=z.string().nullable();
 const monitor=z.object({checkedAt:str,state:z.string(),issues:z.array(z.string()),pages:z.array(z.object({url:z.string(),status:z.number().nullable(),seconds:z.number().nullable()}))});
 const post=z.object({at:z.string(),text:z.string(),url:str});
@@ -33,6 +34,11 @@ const dashboardSchema=z.object({social,zohoStartUrl:z.string().url(),metricoolSt
   connections:z.array(z.object({id:z.string(),name:z.string(),ready:z.boolean(),detail:z.string(),next:z.string(),statusLabel:z.string().optional()})),warnings:z.array(z.string()),
   schedules:z.array(z.object({id:z.string(),name:z.string(),enabled:z.boolean(),cron:z.string(),timezone:z.string(),nextRunAt:z.number().nullable(),lastRunStatus:str}))});
 export const rpcContract=defineRpcContract({
+  rankings:{input:z.null(),output:z.object({data:rankingsSchema.nullable(),bookmarkletPage:z.string().url()})},
+  rankings_bookmarklet:{input:z.object({reset:z.boolean()}).strict(),output:z.object({code:z.string()})},
+  rankings_capture:{input:z.object({text:z.string().max(100000)}).strict(),output:z.object({id:z.number(),query:z.string(),winner:z.string(),ourPosition:z.number().nullable(),searchId:z.number().nullable()})},
+  rankings_run:{input:z.object({step:z.enum(['report','checklist','diagnose'])}).strict(),output:z.object({ok:z.boolean(),message:z.string()})},
+  rankings_action:{input:z.object({id:z.number().int().positive(),status:z.enum(['approved','rejected','done'])}).strict(),output:z.object({id:z.number(),status:z.string()})},
   growth_status:{input:z.null(),output:growthStatusSchema},
   growth_configure:{input:generationConfigSchema,output:generationConfigSchema},
   growth_sync:{input:z.null(),output:z.object({ok:z.boolean(),google:z.boolean()}).passthrough()},
@@ -90,6 +96,15 @@ export default async function plugin(bb:BbPluginApi){
     return {...data,social:parsedSocial.success?parsedSocial.data:null,zohoStartUrl:authorizationUrls(publicOrigin).start,metricoolStartUrl:metricoolUrls(publicOrigin).start,reports:data.reports.map(r=>({...r,read:(read??[]).includes(r.id)})),schedules:scheduleRows??[],warnings:[...data.warnings,...(scheduleRows===null?['Schedules could not be checked.']:[])]};
   }
   const content=async()=>new ContentStore((await settings.get()).businessOpsRoot);
+  // Ranking tracker. Python owns the database; every write is followed by a dashboard refresh.
+  let trackerQueue:Promise<unknown>=Promise.resolve();
+  async function tracker(script:'seo_tracker.py'|'seo_check.py',args:string[],input?:string,timeout?:number){
+    const root=(await settings.get()).businessOpsRoot;
+    const job=trackerQueue.then(()=>runTracker(root,script,args,input,timeout));
+    trackerQueue=job.catch(()=>{});
+    try{return await job;}finally{bb.realtime.publish('rankings-changed',{});}
+  }
+  async function captureSecret(reset=false){let secret=await bb.storage.kv.get<string>('rankings-capture-secret');if(!secret||reset){secret=newSecret();await bb.storage.kv.set('rankings-capture-secret',secret);}return secret;}
   bb.rpc.register(rpcContract,{
     growth_status:()=>growth.status(),growth_configure:input=>growth.configure(input),growth_sync:()=>growth.sync(),growth_recover:async()=>{await growth.recover();return {ok:true};},growth_review:async()=>{await growth.with(g=>performanceReview(g));return {ok:true};},
     media_status:()=>mediaSetup.status(),
@@ -107,6 +122,14 @@ export default async function plugin(bb:BbPluginApi){
     content_assets:async()=> (await content()).assets(),
     content_save:async({id,revision,input})=>{const result=await (await content()).save(input,id,revision);bb.realtime.publish('content-changed',{});return result;},
     content_render:async({id,revision})=>{const result=await renderDraft(await content(),id,revision);bb.realtime.publish('content-changed',{});return result;},
+    rankings:async()=>{const {businessOpsRoot,publicOrigin}=await settings.get();const data=await loadRankings(businessOpsRoot);const parsed=rankingsSchema.safeParse(data);if(data&&!parsed.success)throw new Error('Saved ranking data needs attention.');return {data:parsed.success?parsed.data:null,bookmarkletPage:captureUrls(publicOrigin).bookmarklet};},
+    rankings_bookmarklet:async({reset})=>{const secret=await captureSecret(reset);return {code:bookmarklet(captureUrls((await settings.get()).publicOrigin).capture,secret)};},
+    rankings_capture:async({text})=>{let payload:any;try{payload=JSON.parse(text.trim());}catch{throw new Error('Paste the text the bookmarklet copied.');}
+      if(!payload||typeof payload!=='object'||Array.isArray(payload))throw new Error('Paste the text the bookmarklet copied.');
+      delete payload.k;payload.route='paste';return await tracker('seo_check.py',['capture'],JSON.stringify(payload));},
+    rankings_run:async({step})=>{const result=step==='report'?await tracker('seo_tracker.py',['report']):step==='checklist'?await tracker('seo_check.py',['checklist']):await tracker('seo_check.py',['diagnose'],undefined,600000);
+      return {ok:true,message:step==='checklist'?`This month’s list has ${result.searches} searches.`:step==='diagnose'?`Diagnosed ${result.diagnosed} of ${result.captures} captured searches.`:'Rankings rebuilt from stored data.'};},
+    rankings_action:async({id,status})=>await tracker('seo_check.py',['decide','--input-json',JSON.stringify({id,status})]),
     dashboard,zoho_check:()=>zoho.check(),metricool_check:()=>metricool.check(),social_sync:async()=>({ok:(await sync()).state==='success'}),report:async({id})=>({id,markdown:await readReport((await settings.get()).businessOpsRoot,id)}),
     mark_read:async({id})=>{await readReport((await settings.get()).businessOpsRoot,id);const read=await bb.storage.kv.get<string[]>('readReports')??[];
       await bb.storage.kv.set('readReports',[id,...read.filter(x=>x!==id)].slice(0,90));bb.realtime.publish('changed',{});return {ok:true};}});
@@ -114,6 +137,7 @@ export default async function plugin(bb:BbPluginApi){
     {name:'growth',summary:'Weekly plans, draft generation and read-only performance',usage:'bb spitakimou-assistant growth status|runtime|prepare|context|source ITEM_KEY|accept --input-json JSON|finish|sync|review|configure|automation|verify-initial'},
     {name:'content',summary:'List, inspect, save or render content drafts',usage:'bb spitakimou-assistant content list|get ID|save --input-json JSON|render ID --revision N'},
     {name:'publishing',summary:'Review status or submit an owner-approved exact version; agents cannot approve',usage:'bb spitakimou-assistant publishing review ID|plan --input-json JSON|submit ID VERSION|reconcile'},
+    {name:'rankings',summary:'Ranking tracker: status, agent context, diagnosis and action proposals; only the owner decides actions',usage:'bb spitakimou-assistant rankings status|context|report|checklist|diagnose|propose --input-json JSON'},
     {name:'status',summary:'Dashboard data',usage:'bb spitakimou-assistant status [--json]'},
     {name:'report',summary:'Read a saved report',usage:'bb spitakimou-assistant report YYYY-MM-DD [--json]'},
     {name:'zoho',summary:'Verify mailbox access or list selected tools',usage:'bb spitakimou-assistant zoho check|tools --json'},
@@ -135,6 +159,17 @@ export default async function plugin(bb:BbPluginApi){
         else if(args[1]==='verify-initial')value=await growth.verifyInitial();
         else throw new Error('Use growth status|runtime|prepare|context|source ITEM_KEY|accept|finish|sync|review|configure|automation|verify-initial');
         bb.realtime.publish('content-changed',{});return {exitCode:0,stdout:JSON.stringify(value)};
+      }
+      if(args[0]==='rankings'){let value;
+        if(args[1]==='status'){const data=rankingsSchema.safeParse(await loadRankings((await settings.get()).businessOpsRoot));if(!data.success)throw new Error('No ranking data yet. Run the weekly tracker.');
+          const r=data.data.reports.all;value={period:r.period,overall:r.overall,won:r.won_count,lost:r.lost_count,notRanking:r.not_ranking_count,alerts:data.data.alerts,check:data.data.check&&{month:data.data.check.month,searches:data.data.check.items.length,captured:data.data.check.items.filter(i=>i.capture).length},actions:data.data.actions.map(a=>({id:a.id,title:a.title,status:a.status,review_date:a.review_date}))};}
+        else if(args[1]==='context')value=await tracker('seo_check.py',['context']);
+        else if(args[1]==='report')value=await tracker('seo_tracker.py',['report']);
+        else if(args[1]==='checklist')value=await tracker('seo_check.py',['checklist']);
+        else if(args[1]==='diagnose')value=await tracker('seo_check.py',['diagnose'],undefined,600000);
+        else if(args[1]==='propose'){const at=args.indexOf('--input-json');if(at<0||!args[at+1]||args[at+1].length>6000)throw new Error('Supply bounded --input-json with title, detail, kind and searches.');value=await tracker('seo_check.py',['propose','--input-json',args[at+1]]);}
+        else throw new Error('Use rankings status|context|report|checklist|diagnose|propose. Only the owner approves, rejects or completes actions, in the dashboard.');
+        return {exitCode:0,stdout:JSON.stringify(value).slice(0,60000)};
       }
       if(args[0]==='publishing'){let value;
         if(args[1]==='review')value=await withPublisher(p=>p.review(args[2]));
@@ -177,6 +212,18 @@ export default async function plugin(bb:BbPluginApi){
   // they are not scheduled, so an idle BB does no periodic work for this plugin.
   // Startup recovery also runs without an open chat; it never creates new provider posts.
   bb.background.service('content-publication-recovery',{async start(signal){if(!signal.aborted)await changed(p=>p.reconcile());}});
+  // The capture page is opened from a private window where the owner may not be signed in to BB, so these two
+  // routes skip BB's own sign-in; saving requires the bookmarklet's secret. Remote access through BB Connect
+  // still needs a Connect sign-in in that window, so the page sends its same-origin cookies when saving.
+  bb.http.route('GET','/rankings/capture',c=>{c.header('Cache-Control','no-store');c.header('Referrer-Policy','no-referrer');c.header('X-Frame-Options','DENY');
+    c.header('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'");return c.html(capturePage());},{auth:'none'});
+  bb.http.route('POST','/rankings/capture',async c=>{c.header('Cache-Control','no-store');
+    try{const text=await c.req.text();if(text.length>100000)throw new Error('The capture is too large.');
+      let payload:any;try{payload=JSON.parse(text);}catch{throw new Error('The capture could not be read.');}
+      if(!payload||typeof payload!=='object'||!secretMatches(await bb.storage.kv.get<string>('rankings-capture-secret')??null,payload.k))return c.json({error:'This bookmarklet is out of date. Copy it again from the dashboard.'},403);
+      delete payload.k;payload.route='fragment';return c.json(await tracker('seo_check.py',['capture'],JSON.stringify(payload)));}
+    catch(e){return c.json({error:e instanceof TrackerError||e instanceof Error?e.message:'Saving failed.'},400);}},{auth:'none'});
+  bb.http.route('GET','/rankings/bookmarklet',async c=>{c.header('Cache-Control','no-store');c.header('X-Frame-Options','DENY');return c.html(bookmarkletPage(bookmarklet(captureUrls((await settings.get()).publicOrigin).capture,await captureSecret())));});
   bb.http.route('GET','/content/preview',async c=>{
     c.header('Cache-Control','private, no-store');c.header('X-Content-Type-Options','nosniff');
     try{const bytes=await (await content()).preview(c.req.query('id')??'',c.req.query('renderId')??'',Number(c.req.query('index')??'invalid'));c.header('Content-Type','image/png');return c.body(new Uint8Array(bytes));}catch{return c.text('Preview unavailable. Regenerate this draft.',404);}

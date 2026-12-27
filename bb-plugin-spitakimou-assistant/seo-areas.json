@@ -1,0 +1,3796 @@
+[
+ {
+  "city": "nicosia",
+  "area": "all",
+  "label": "Nicosia",
+  "labelGR": "Λευκωσία",
+  "type": "city"
+ },
+ {
+  "city": "limassol",
+  "area": "all",
+  "label": "Limassol",
+  "labelGR": "Λεμεσός",
+  "type": "city"
+ },
+ {
+  "city": "paphos",
+  "area": "all",
+  "label": "Paphos",
+  "labelGR": "Πάφος",
+  "type": "city"
+ },
+ {
+  "city": "famagusta",
+  "area": "all",
+  "label": "Famagusta",
+  "labelGR": "Αμμόχωστος",
+  "type": "city"
+ },
+ {
+  "city": "larnaca",
+  "area": "all",
+  "label": "Larnaca",
+  "labelGR": "Λάρνακα",
+  "type": "city"
+ },
+ {
+  "city": "nicosia",
+  "area": "acropolis",
+  "label": "Acropolis, Strovolos, Nicosia",
+  "labelGR": "Ακρόπολις, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "ag konst and elenis",
+  "label": "Ag Konst and Elenis, Nicosia",
+  "labelGR": "Άγιοι Κωνσταντίνος και Ελένη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "ag. antonios",
+  "label": "Agios Antonios, Nicosia",
+  "labelGR": "Άγιος Αντώνιος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agia eirini",
+  "label": "Agia Eirini, Nicosia",
+  "labelGR": "Αγία Ειρήνη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agia marina",
+  "label": "Agia Marina, Nicosia",
+  "labelGR": "Αγία Μαρίνα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agia marina xyliatou",
+  "label": "Agia Marina Xyliatou, Nicosia",
+  "labelGR": "Αγία Μαρίνα Ξυλιάτου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lakatameia agia paraskevi",
+  "label": "Agia Paraskevi, Lakatameia, Nicosia",
+  "labelGR": "Αγία Παρασκευή, Λακατάμια, Λευκωσία",
+  "type": "area",
+  "parent": "lakatameia"
+ },
+ {
+  "city": "nicosia",
+  "area": "agia varvara",
+  "label": "Agia Varvara, Nicosia",
+  "labelGR": "Αγία Βαρβάρα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agioi iliofotoi",
+  "label": "Agioi Iliofotoi, Nicosia",
+  "labelGR": "Άγιοι Ηλιόφωτοι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agioi omologites",
+  "label": "Agioi Omologites, Nicosia",
+  "labelGR": "Άγιοι Ομολογητές, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agioi trimithias",
+  "label": "Agioi Trimithias, Nicosia",
+  "labelGR": "Άγιοι Τριμιθιάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios andreas",
+  "label": "Agios Andreas, Nicosia",
+  "labelGR": "Άγιος Ανδρέας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "spilia agios antonios",
+  "label": "Agios Antonios, Spilia, Nicosia",
+  "labelGR": "Άγιος Αντώνιος, Σπήλια, Λευκωσία",
+  "type": "area",
+  "parent": "spilia"
+ },
+ {
+  "city": "nicosia",
+  "area": "strovolos agios dimitrios",
+  "label": "Agios Dimitrios, Strovolos, Nicosia",
+  "labelGR": "Άγιος Δημήτριος, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios dometios",
+  "label": "Agios Dometios, Nicosia",
+  "labelGR": "Άγιος Δομέτιος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "latsia agios eleftherios",
+  "label": "Agios Eleftherios, Latsia, Nicosia",
+  "labelGR": "Άγιος Ελευθέριος, Λατσιά, Λευκωσία",
+  "type": "area",
+  "parent": "latsia"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios epifanios oreinis",
+  "label": "Agios Epifanios Oreinis, Nicosia",
+  "labelGR": "Άγιος Επιφάνιος Ορεινής, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios epifanios",
+  "label": "Agios Epifanios, Nicosia",
+  "labelGR": "Άγιος Επιφάνιος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios georgios kafkalou",
+  "label": "Agios Georgios Kafkalou, Nicosia",
+  "labelGR": "Άγιος Γεώργιος (Καυκάλλου), Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "latsia agios georgios",
+  "label": "Agios Georgios, Latsia, Nicosia",
+  "labelGR": "Άγιος Γεώργιος, Λατσιά, Λευκωσία",
+  "type": "area",
+  "parent": "latsia"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios ioannis malountas",
+  "label": "Agios Ioannis Malountas, Nicosia",
+  "labelGR": "Άγιος Ιωάννης Μαλούντας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios ioannis",
+  "label": "Agios Ioannis, Nicosia",
+  "labelGR": "Άγιος Ιωάννης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lakatameia agios mamas",
+  "label": "Agios Mamas, Lakatameia, Nicosia",
+  "labelGR": "Άγιος Μάμας, Λακατάμια, Λευκωσία",
+  "type": "area",
+  "parent": "lakatameia"
+ },
+ {
+  "city": "nicosia",
+  "area": "lakatameia agios nikolaos",
+  "label": "Agios Nikolaos, Lakatameia, Nicosia",
+  "labelGR": "Άγιος Νικόλαος, Λακατάμια, Λευκωσία",
+  "type": "area",
+  "parent": "lakatameia"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios savvas",
+  "label": "Agios Savvas, Nicosia",
+  "labelGR": "Άγιος Σάββας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios sozomenos",
+  "label": "Agios Sozomenos, Nicosia",
+  "labelGR": "Άγιος Σωζόμενος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios theodoros soleas",
+  "label": "Agios Theodoros Soleas, Nicosia",
+  "labelGR": "Άγιος Θεόδωρος Σολέας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agios vasileios",
+  "label": "Agios Vasileios, Strovolos, Nicosia",
+  "labelGR": "Άγιος Βασίλειος, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "aglantzia",
+  "label": "Aglantzia, Nicosia",
+  "labelGR": "Αγλαντζιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "agrokipia",
+  "label": "Agrokipia, Nicosia",
+  "labelGR": "Αγροκηπιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "akaki",
+  "label": "Akaki, Nicosia",
+  "labelGR": "Ακάκι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "alampra",
+  "label": "Alampra, Nicosia",
+  "labelGR": "Αλάμπρα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "alona",
+  "label": "Alona, Nicosia",
+  "labelGR": "Άλωνα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "anageia",
+  "label": "Anageia, Nicosia",
+  "labelGR": "Ανάγεια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "analiontas",
+  "label": "Analiontas, Nicosia",
+  "labelGR": "Αναλιόντας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "anthoupolis",
+  "label": "Anthoupolis, Lakatameia, Nicosia",
+  "labelGR": "Ανθούπολη, Λακατάμια, Λευκωσία",
+  "type": "area",
+  "parent": "lakatameia"
+ },
+ {
+  "city": "nicosia",
+  "area": "strovolos ap varnavas and ag makarios",
+  "label": "Ap. Varnavas and Ag. Makarios, Strovolos, Nicosia",
+  "labelGR": "Απ. Βαρνάβας και Αγ. Μακάριος, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "archangelos",
+  "label": "Archangelos, Strovolos, Nicosia",
+  "labelGR": "Αρχάγγελος, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "arediou",
+  "label": "Arediou, Nicosia",
+  "labelGR": "Αρεδιού, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "askas",
+  "label": "Askas, Nicosia",
+  "labelGR": "Ασκάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "astromeritis",
+  "label": "Astromeritis, Nicosia",
+  "labelGR": "Αστρομερίτης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "chrysaliniotissa",
+  "label": "Chrysaliniotissa, Nicosia",
+  "labelGR": "Χρυσαλινιώτισσα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "strovolos chryseleousa",
+  "label": "Chryseleousa, Strovolos, Nicosia",
+  "labelGR": "Χρυσελεούσα, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "city center",
+  "label": "City Center, Nicosia",
+  "labelGR": "Κέντρο Πόλης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "dali",
+  "label": "Dali, Nicosia",
+  "labelGR": "Δάλι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "dasoupolis",
+  "label": "Dasoupolis, Strovolos, Nicosia",
+  "labelGR": "Δασούπολη, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "deftera kato",
+  "label": "Kato Deftera, Nicosia",
+  "labelGR": "Κάτω Δευτερά, Λευκωσία",
+  "type": "area",
+  "parent": "deftera"
+ },
+ {
+  "city": "nicosia",
+  "area": "deftera pano",
+  "label": "Pano Deftera, Nicosia",
+  "labelGR": "Πάνω Δευτερά, Λευκωσία",
+  "type": "area",
+  "parent": "deftera"
+ },
+ {
+  "city": "nicosia",
+  "area": "deftera",
+  "label": "Deftera, Nicosia",
+  "labelGR": "Δευτερά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "deneia",
+  "label": "Deneia, Nicosia",
+  "labelGR": "Δένεια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "egkomi",
+  "label": "Egkomi, Nicosia",
+  "labelGR": "Έγκωμη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "episkopeio",
+  "label": "Episkopeio, Nicosia",
+  "labelGR": "Επισκοπειό, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "ergates",
+  "label": "Ergates, Nicosia",
+  "labelGR": "Εργάτες, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "evrychou",
+  "label": "Evrychou, Nicosia",
+  "labelGR": "Ευρύχου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "faneromeni",
+  "label": "Faneromeni, Nicosia",
+  "labelGR": "Φανερωμένη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "farmakas",
+  "label": "Farmakas, Nicosia",
+  "labelGR": "Φαρμακάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "fikardou",
+  "label": "Fikardou, Nicosia",
+  "labelGR": "Φικάρδου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "flasou kato",
+  "label": "Kato Flasou, Nicosia",
+  "labelGR": "Κάτω Φλάσου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "fterikoudi",
+  "label": "Fterikoudi, Nicosia",
+  "labelGR": "Φτερικούδι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "galata",
+  "label": "Galata, Nicosia",
+  "labelGR": "Γαλάτα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "geri",
+  "label": "Geri, Nicosia",
+  "labelGR": "Γέρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "gourri",
+  "label": "Gourri, Nicosia",
+  "labelGR": "Γούρρη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "gsp area",
+  "label": "GSP Area, Nicosia",
+  "labelGR": "Στάδιο ΓΣΠ, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "ilioupoli",
+  "label": "Ilioupoli, Nicosia",
+  "labelGR": "Ηλιούπολη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kaimakli",
+  "label": "Kaimakli, Nicosia",
+  "labelGR": "Καϊμακλί, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kakopetria",
+  "label": "Kakopetria, Nicosia",
+  "labelGR": "Κακοπετριά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kaliana",
+  "label": "Kaliana, Nicosia",
+  "labelGR": "Καλιάνα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kalithea",
+  "label": "Kalithea, Nicosia",
+  "labelGR": "Καλλιθέα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kalo chorio",
+  "label": "Kalo Chorio, Nicosia",
+  "labelGR": "Καλό Χωριό, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kalopanagiotis",
+  "label": "Kalopanagiotis, Nicosia",
+  "labelGR": "Καλοπαναγιώτης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kampi",
+  "label": "Kampi, Nicosia",
+  "labelGR": "Καμπί, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kampia",
+  "label": "Kampia, Nicosia",
+  "labelGR": "Καμπιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kampos",
+  "label": "Kampos, Nicosia",
+  "labelGR": "Κάμπος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kannavia",
+  "label": "Kannavia, Nicosia",
+  "labelGR": "Καννάβια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kapedes",
+  "label": "Kapedes, Nicosia",
+  "labelGR": "Καπέδες, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "klirou",
+  "label": "Klirou, Nicosia",
+  "labelGR": "Κλήρου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kokkinotrimithia",
+  "label": "Kokkinotrimithia, Nicosia",
+  "labelGR": "Κοκκινοτριμιθιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "korakou",
+  "label": "Korakou, Nicosia",
+  "labelGR": "Κοράκου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "kourdali",
+  "label": "Kourdali, Spilia, Nicosia",
+  "labelGR": "Κούρδαλι, Σπήλια, Λευκωσία",
+  "type": "area",
+  "parent": "spilia"
+ },
+ {
+  "city": "nicosia",
+  "area": "koutrafas kato",
+  "label": "Kato Koutrafas, Nicosia",
+  "labelGR": "Κάτω Κουτραφάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lagoudera",
+  "label": "Lagoudera, Nicosia",
+  "labelGR": "Λαγουδερά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lakatameia",
+  "label": "Lakatameia, Nicosia",
+  "labelGR": "Λακατάμια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "latsia",
+  "label": "Latsia, Nicosia",
+  "labelGR": "Λατσιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lazanias",
+  "label": "Lazanias, Nicosia",
+  "labelGR": "Λαζανιάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "linou",
+  "label": "Linou, Nicosia",
+  "labelGR": "Λινού, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lykabittos",
+  "label": "Lykabittos, Nicosia",
+  "labelGR": "Λυκαβηττός, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lympia",
+  "label": "Lympia, Nicosia",
+  "labelGR": "Λύμπια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "lythrodontas",
+  "label": "Lythrodontas, Nicosia",
+  "labelGR": "Λυθροδόντας, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "makedonitissa",
+  "label": "Makedonitissa, Nicosia",
+  "labelGR": "Μακεδονίτισσα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "malounta",
+  "label": "Malounta, Nicosia",
+  "labelGR": "Μαλούντα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "mammari",
+  "label": "Mammari, Nicosia",
+  "labelGR": "Μάμμαρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "margi",
+  "label": "Margi, Nicosia",
+  "labelGR": "Μαρκί, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "mathiatis",
+  "label": "Mathiatis, Nicosia",
+  "labelGR": "Μαθιάτης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "meniko",
+  "label": "Meniko, Nicosia",
+  "labelGR": "Μένικο, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "mitsero",
+  "label": "Mitsero, Nicosia",
+  "labelGR": "Μιτσερό, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "moni kato",
+  "label": "Kato Moni, Nicosia",
+  "labelGR": "Κάτω Μονή, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "moutoullas",
+  "label": "Moutoullas, Nicosia",
+  "labelGR": "Μουτουλλάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "mylikouri",
+  "label": "Mylikouri, Nicosia",
+  "labelGR": "Μυλικούρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "nea ledras",
+  "label": "Nea Ledras, Nicosia",
+  "labelGR": "Νέα Λήδρα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "nikitari",
+  "label": "Nikitari, Nicosia",
+  "labelGR": "Νικητάρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "nisou",
+  "label": "Nisou, Nicosia",
+  "labelGR": "Νήσου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "oikos",
+  "label": "Oikos, Nicosia",
+  "labelGR": "Οίκος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "orounta",
+  "label": "Orounta, Nicosia",
+  "labelGR": "Ορούντα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pachyammos",
+  "label": "Pachyammos, Nicosia",
+  "labelGR": "Παχύαμμος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "palaichori morfou",
+  "label": "Palaichori Morfou, Nicosia",
+  "labelGR": "Παλαιχώρι Μόρφου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "palaichori oreinis",
+  "label": "Palaichori Oreinis, Nicosia",
+  "labelGR": "Παλαιχώρι Ορεινής, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "palaiometocho",
+  "label": "Palaiometocho, Nicosia",
+  "labelGR": "Παλαιομέτοχο, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "palouriotissa",
+  "label": "Palouriotissa, Nicosia",
+  "labelGR": "Παλουριώτισσα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "dali panag evangelistria",
+  "label": "Panag. Evangelistria, Dali, Nicosia",
+  "labelGR": "Παναγία Ευαγγελίστρια, Δάλι, Λευκωσία",
+  "type": "area",
+  "parent": "dali"
+ },
+ {
+  "city": "nicosia",
+  "area": "panagia",
+  "label": "Panagia, Nicosia",
+  "labelGR": "Παναγία, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "parissinos",
+  "label": "Parissinos, Egkomi, Nicosia",
+  "labelGR": "Παρισσινός, Έγκωμη, Λευκωσία",
+  "type": "area",
+  "parent": "egkomi"
+ },
+ {
+  "city": "nicosia",
+  "area": "pedoulas",
+  "label": "Pedoulas, Nicosia",
+  "labelGR": "Πεδουλάς, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pera chorio",
+  "label": "Pera Chorio, Nicosia",
+  "labelGR": "Πέρα Χωριό, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pera oreinis",
+  "label": "Pera Oreinis, Nicosia",
+  "labelGR": "Πέρα Ορεινής, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pera",
+  "label": "Pera, Nicosia",
+  "labelGR": "Πέρα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "peristerona",
+  "label": "Peristerona, Nicosia",
+  "labelGR": "Περιστερώνα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "peristeronari",
+  "label": "Peristeronari, Nicosia",
+  "labelGR": "Περιστερωνάρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pigenia",
+  "label": "Pigenia, Nicosia",
+  "labelGR": "Πηγένια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "platanistasa",
+  "label": "Platanistasa, Nicosia",
+  "labelGR": "Πλατανιστάσα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "politiko",
+  "label": "Politiko, Nicosia",
+  "labelGR": "Πολιτικό, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "polystypos",
+  "label": "Polystypos, Nicosia",
+  "labelGR": "Πολύστυπος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "potami",
+  "label": "Potami, Nicosia",
+  "labelGR": "Ποτάμι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "potamia",
+  "label": "Potamia, Nicosia",
+  "labelGR": "Ποταμιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "psimolofou",
+  "label": "Psimolofou, Nicosia",
+  "labelGR": "Ψιμολόφου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pyrgos kato",
+  "label": "Kato Pyrgos, Nicosia",
+  "labelGR": "Κάτω Πύργος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "pyrgos pano",
+  "label": "Pano Pyrgos, Nicosia",
+  "labelGR": "Πάνω Πύργος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "saranti",
+  "label": "Saranti, Nicosia",
+  "labelGR": "Σαράντι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "sia",
+  "label": "Sia, Nicosia",
+  "labelGR": "Σιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "sina oros",
+  "label": "Sina Oros, Nicosia",
+  "labelGR": "Σινά Όρος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "sopaz",
+  "label": "Sopaz, Nicosia",
+  "labelGR": "ΣΟΠΑΖ, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "spilia",
+  "label": "Spilia, Nicosia",
+  "labelGR": "Σπήλια, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "strovolos stavros",
+  "label": "Stavros, Strovolos, Nicosia",
+  "labelGR": "Σταυρός, Στρόβολος, Λευκωσία",
+  "type": "area",
+  "parent": "strovolos"
+ },
+ {
+  "city": "nicosia",
+  "area": "stelmek area",
+  "label": "Stelmek Area, Nicosia",
+  "labelGR": "Stelmek Area, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "strovolos",
+  "label": "Strovolos, Nicosia",
+  "labelGR": "Στρόβολος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "synoikismos",
+  "label": "Synoikismos, Nicosia",
+  "labelGR": "Συνοικισμός, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "temvria",
+  "label": "Temvria, Nicosia",
+  "labelGR": "Τεμβριά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "trypiotis",
+  "label": "Trypiotis, Nicosia",
+  "labelGR": "Τρυπιώτης, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "tsakistra",
+  "label": "Tsakistra, Nicosia",
+  "labelGR": "Τσακίστρα, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "tseri",
+  "label": "Tseri, Nicosia",
+  "labelGR": "Τσέρι, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "tymbou",
+  "label": "Tymbou, Nicosia",
+  "labelGR": "Τύμβου, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "vyzakia",
+  "label": "Vyzakia, Nicosia",
+  "labelGR": "Βυζακιά, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "walled old city",
+  "label": "Walled Old City, Nicosia",
+  "labelGR": "Εντός των Τειχών Παλαιά Πόλη, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "nicosia",
+  "area": "xyliatos",
+  "label": "Xyliatos, Nicosia",
+  "labelGR": "Ξυλιάτος, Λευκωσία",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agia fyla",
+  "label": "Agia Fyla, Limassol",
+  "labelGR": "Αγία Φύλα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agia napa",
+  "label": "Agia Napa, Limassol",
+  "labelGR": "Αγία Νάπα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agia paraskevi",
+  "label": "Agia Paraskevi, Limassol",
+  "labelGR": "Αγία Παρασκευή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agia triada",
+  "label": "Agia Triada, Limassol",
+  "labelGR": "Αγία Τριάδα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agia zoni",
+  "label": "Agia Zoni, Limassol",
+  "labelGR": "Αγία Ζώνη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios amvrosios",
+  "label": "Agios Amvrosios, Limassol",
+  "labelGR": "Άγιος Αμβρόσιος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios antonios",
+  "label": "Agios Antonios, Limassol",
+  "labelGR": "Άγιος Αντώνιος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios athanasios",
+  "label": "Agios Athanasios, Limassol",
+  "labelGR": "Άγιος Αθανάσιος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios dimitrios",
+  "label": "Agios Dimitrios, Limassol",
+  "labelGR": "Άγιος Δημήτριος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios georgios",
+  "label": "Agios Georgios, Limassol",
+  "labelGR": "Άγιος Γεώργιος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios ioannis",
+  "label": "Agios Ioannis, Limassol",
+  "labelGR": "Άγιος Ιωάννης, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios konstantinos",
+  "label": "Agios Konstantinos, Limassol",
+  "labelGR": "Άγιος Κωνσταντίνος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kolossi agios loukas",
+  "label": "Agios Loukas, Kolossi, Limassol",
+  "labelGR": "Άγιος Λουκάς, Κολόσσι, Λεμεσός",
+  "type": "area",
+  "parent": "kolossi"
+ },
+ {
+  "city": "limassol",
+  "area": "agios mamas",
+  "label": "Agios Mamas, Limassol",
+  "labelGR": "Άγιος Μάμας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios nektarios",
+  "label": "Agios Nektarios, Limassol",
+  "labelGR": "Άγιος Νεκτάριος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios nicolaos",
+  "label": "Agios Nicolaos, Limassol",
+  "labelGR": "Άγιος Νικόλαος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "polemidia agios nikolaos",
+  "label": "Agios Nikolaos, Polemidia, Limassol",
+  "labelGR": "Άγιος Νικόλαος, Πολεμίδια, Λεμεσός",
+  "type": "area",
+  "parent": "polemidia"
+ },
+ {
+  "city": "limassol",
+  "area": "agios pavlos",
+  "label": "Agios Pavlos, Limassol",
+  "labelGR": "Άγιος Παύλος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios spyridon",
+  "label": "Agios Spyridon, Limassol",
+  "labelGR": "Άγιος Σπυρίδωνας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios stylianos",
+  "label": "Agios Stylianos, Limassol",
+  "labelGR": "Άγιος Στυλιανός, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios sylas",
+  "label": "Agios Sylas, Limassol",
+  "labelGR": "Άγιος Συλάς, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios theodoros",
+  "label": "Agios Theodoros, Limassol",
+  "labelGR": "Άγιος Θεόδωρος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios therapon",
+  "label": "Agios Therapon, Limassol",
+  "labelGR": "Άγιος Θεράπων, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios tychon tourist area",
+  "label": "Agios Tychon Tourist Area, Limassol",
+  "labelGR": "Άγιος Τύχων Τουριστική Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agios tychon",
+  "label": "Agios Tychon, Limassol",
+  "labelGR": "Άγιος Τύχων, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agridia",
+  "label": "Agridia, Limassol",
+  "labelGR": "Αγρίδια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "agros",
+  "label": "Agros, Limassol",
+  "labelGR": "Αγρός, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "akapnou",
+  "label": "Akapnou, Limassol",
+  "labelGR": "Ακαπνού, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "akrotiri",
+  "label": "Akrotiri, Limassol",
+  "labelGR": "Ακρωτήρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "akrounta",
+  "label": "Akrounta, Limassol",
+  "labelGR": "Ακρούντα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "alassa",
+  "label": "Alassa, Limassol",
+  "labelGR": "Άλασσα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "alektora",
+  "label": "Alektora, Limassol",
+  "labelGR": "Αλέκτορα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "amara",
+  "label": "Amara, Limassol",
+  "labelGR": "Αμαρά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "amiantos kato",
+  "label": "Kato Amiantos, Limassol",
+  "labelGR": "Κάτω Αμίαντος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "amiantos",
+  "label": "Amiantos, Limassol",
+  "labelGR": "Αμίαντος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "anogyra",
+  "label": "Anogyra, Limassol",
+  "labelGR": "Ανώγυρα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "apesia",
+  "label": "Apesia, Limassol",
+  "labelGR": "Απεσιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "apostolos andreas",
+  "label": "Apostolos Andreas, Limassol",
+  "labelGR": "Απόστολος Ανδρέας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "apsiou",
+  "label": "Apsiou, Limassol",
+  "labelGR": "Αψιού, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "arakapas",
+  "label": "Arakapas, Limassol",
+  "labelGR": "Αρακαπάς, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "armenochori",
+  "label": "Armenochori, Limassol",
+  "labelGR": "Αρμενοχώρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "arnaoutogeitonia",
+  "label": "Arnaoutogeitonia, Limassol",
+  "labelGR": "Αρναουτογειτονιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "arsos lemesou",
+  "label": "Arsos Lemesou, Limassol",
+  "labelGR": "Άρσος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "asgata",
+  "label": "Asgata, Limassol",
+  "labelGR": "Ασγάτα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "asomatos",
+  "label": "Asomatos, Limassol",
+  "labelGR": "Ασώματος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "avdimou",
+  "label": "Avdimou, Limassol",
+  "labelGR": "Αυδήμου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "chalkoutsa",
+  "label": "Chalkoutsa, Limassol",
+  "labelGR": "Χαλκούτσα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "chandria",
+  "label": "Chandria, Limassol",
+  "labelGR": "Χανδριά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "city center",
+  "label": "City Center, Limassol",
+  "labelGR": "Κέντρο Πόλης, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "columbia",
+  "label": "Columbia, Limassol",
+  "labelGR": "Κολούμπια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "dierona",
+  "label": "Dierona, Limassol",
+  "labelGR": "Διερώνα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "dora",
+  "label": "Dora, Limassol",
+  "labelGR": "Δωρά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "doros",
+  "label": "Doros, Limassol",
+  "labelGR": "Δωρός, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "dymes",
+  "label": "Dymes, Limassol",
+  "labelGR": "Δύμες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "ekali",
+  "label": "Ekali, Limassol",
+  "labelGR": "Εκάλη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "episkopi",
+  "label": "Episkopi, Limassol",
+  "labelGR": "Επισκοπή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "eptagoneia",
+  "label": "Eptagoneia, Limassol",
+  "labelGR": "Επταγώνεια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "erimi",
+  "label": "Erimi, Limassol",
+  "labelGR": "Ερήμη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "fasoula",
+  "label": "Fasoula, Limassol",
+  "labelGR": "Φασούλα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "fasouri",
+  "label": "Fasouri, Limassol",
+  "labelGR": "Φασούρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "foini",
+  "label": "Foini, Limassol",
+  "labelGR": "Φοινί, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "foinikaria",
+  "label": "Foinikaria, Limassol",
+  "labelGR": "Φοινικάρια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "gerasa",
+  "label": "Gerasa, Limassol",
+  "labelGR": "Γέρασα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "germasogeia tourist area",
+  "label": "Germasogeia Tourist Area, Limassol",
+  "labelGR": "Γερμασόγεια Τουριστική Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "germasogeia",
+  "label": "Germasogeia, Limassol",
+  "labelGR": "Γερμασόγεια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "green area",
+  "label": "Green Area, Limassol",
+  "labelGR": "Πράσινη Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "havouza",
+  "label": "Havouza, Limassol",
+  "labelGR": "Χαβούζα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "historical center",
+  "label": "Historical Center, Limassol",
+  "labelGR": "Ιστορικό Κέντρο, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kalo chorio",
+  "label": "Kalo Chorio, Limassol",
+  "labelGR": "Καλό Χωριό, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kalogiri",
+  "label": "Kalogiri, Limassol",
+  "labelGR": "Καλόγηροι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kaminaria",
+  "label": "Kaminaria, Limassol",
+  "labelGR": "Καμινάρια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kapilio",
+  "label": "Kapilio, Limassol",
+  "labelGR": "Καπηλειό, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kapsalos",
+  "label": "Kapsalos, Limassol",
+  "labelGR": "Κάψαλος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "karnagio",
+  "label": "Karnagio, Limassol",
+  "labelGR": "Καρνάγιο, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "katholiki",
+  "label": "Katholiki, Limassol",
+  "labelGR": "Καθολική, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kellaki",
+  "label": "Kellaki, Limassol",
+  "labelGR": "Κελλάκι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kissousa",
+  "label": "Kissousa, Limassol",
+  "labelGR": "Κισσούσα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kivides kato",
+  "label": "Kato Kivides, Limassol",
+  "labelGR": "Κάτω Κιβίδες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kivides pano",
+  "label": "Pano Kivides, Limassol",
+  "labelGR": "Πάνω Κιβίδες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kivides",
+  "label": "Kivides, Limassol",
+  "labelGR": "Κιβίδες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "klonari",
+  "label": "Klonari, Limassol",
+  "labelGR": "Κλωνάρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "koilani",
+  "label": "Koilani, Limassol",
+  "labelGR": "Κοιλάνι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kolossi",
+  "label": "Kolossi, Limassol",
+  "labelGR": "Κολόσσι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kontovathkeia",
+  "label": "Kontovathkeia, Limassol",
+  "labelGR": "Κοντοβαθκειά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "korfi",
+  "label": "Korfi, Limassol",
+  "labelGR": "Κορφή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kouka",
+  "label": "Kouka, Limassol",
+  "labelGR": "Κουκά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "kyperounta",
+  "label": "Kyperounta, Limassol",
+  "labelGR": "Κυπερούντα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "laiki lefkothea",
+  "label": "Laiki Lefkothea, Limassol",
+  "labelGR": "Λαϊκή Λευκοθέα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "laneia",
+  "label": "Laneia, Limassol",
+  "labelGR": "Λάνεια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "lemithou",
+  "label": "Lemithou, Limassol",
+  "labelGR": "Λεμύθου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "limnatis",
+  "label": "Limnatis, Limassol",
+  "labelGR": "Λιμνάτης, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "linopetra",
+  "label": "Linopetra, Limassol",
+  "labelGR": "Λινόπετρα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "lofou",
+  "label": "Lofou, Limassol",
+  "labelGR": "Λόφου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "louvaras",
+  "label": "Louvaras, Limassol",
+  "labelGR": "Λουβαράς, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "malia",
+  "label": "Malia, Limassol",
+  "labelGR": "Μαλιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mandria",
+  "label": "Mandria, Limassol",
+  "labelGR": "Μανδριά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "marina",
+  "label": "Marina, Limassol",
+  "labelGR": "Μαρίνα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mathikoloni",
+  "label": "Mathikoloni, Limassol",
+  "labelGR": "Μαθηκολώνη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mesa geitonia",
+  "label": "Mesa Geitonia, Limassol",
+  "labelGR": "Μέσα Γειτονιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mesovounia",
+  "label": "Mesovounia, Limassol",
+  "labelGR": "Μεσοβούνια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "molos",
+  "label": "Molos, Limassol",
+  "labelGR": "Μόλος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "monagri",
+  "label": "Monagri, Limassol",
+  "labelGR": "Μονάγρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "monagroulli",
+  "label": "Monagroulli, Limassol",
+  "labelGR": "Μοναγρούλλι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "moni agiou georgiou alamanou",
+  "label": "Moni Agiou Georgiou Alamanou, Limassol",
+  "labelGR": "Ιερά Μονή Αγίου Γεωργίου του Αλαμάνου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "moni",
+  "label": "Moni, Limassol",
+  "labelGR": "Μονή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "moniatis",
+  "label": "Moniatis, Limassol",
+  "labelGR": "Μονιάτης, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mouttagiaka tourist area",
+  "label": "Mouttagiaka Tourist Area, Limassol",
+  "labelGR": "Μουτταγιάκα Τουριστική Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mouttagiaka",
+  "label": "Mouttagiaka, Limassol",
+  "labelGR": "Μουτταγιάκα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "mylos kato",
+  "label": "Kato Mylos, Limassol",
+  "labelGR": "Κάτω Μύλος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "naafi",
+  "label": "Naafi, Limassol",
+  "labelGR": "ΝΑΑΦΙ, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "neapolis",
+  "label": "Neapolis, Limassol",
+  "labelGR": "Νεάπολη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "omodos",
+  "label": "Omodos, Limassol",
+  "labelGR": "Όμοδος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "omonia",
+  "label": "Omonia, Limassol",
+  "labelGR": "Ομόνοια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pachna",
+  "label": "Pachna, Limassol",
+  "labelGR": "Πάχνα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "palaiomylos",
+  "label": "Palaiomylos, Limassol",
+  "labelGR": "Παλαιόμυλος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "palodeia",
+  "label": "Palodeia, Limassol",
+  "labelGR": "Παλώδια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "panag. evangelistria",
+  "label": "Panag. Evangelistria, Limassol",
+  "labelGR": "Παναγία Ευαγγελίστρια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "paniotis",
+  "label": "Paniotis, Limassol",
+  "labelGR": "Πανιώτης, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "panorea",
+  "label": "Panorea, Limassol",
+  "labelGR": "Πανωραία, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "panthea",
+  "label": "Panthea, Limassol",
+  "labelGR": "Πάνθεα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "paramali",
+  "label": "Paramali, Limassol",
+  "labelGR": "Παραμάλι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "paramytha",
+  "label": "Paramytha, Limassol",
+  "labelGR": "Παραμύθα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "parekklisia tourist area",
+  "label": "Parekklisia Tourist Area, Limassol",
+  "labelGR": "Παρεκκλησιά Τουριστική Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "parekklisia",
+  "label": "Parekklisia, Limassol",
+  "labelGR": "Παρεκκλησιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pelendri",
+  "label": "Pelendri, Limassol",
+  "labelGR": "Πελένδρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pentakomo",
+  "label": "Pentakomo, Limassol",
+  "labelGR": "Πεντάκωμο, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pera pedi",
+  "label": "Pera Pedi, Limassol",
+  "labelGR": "Πέρα Πεδί, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "petrou kai pavlou",
+  "label": "Petrou Kai Pavlou, Limassol",
+  "labelGR": "Πέτρου και Παύλου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pissouri",
+  "label": "Pissouri, Limassol",
+  "labelGR": "Πισσούρι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "platanisteia",
+  "label": "Platanisteia, Limassol",
+  "labelGR": "Πλατανίστεια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "platres kato",
+  "label": "Kato Platres, Limassol",
+  "labelGR": "Κάτω Πλάτρες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "platres pano",
+  "label": "Pano Platres, Limassol",
+  "labelGR": "Πάνω Πλάτρες, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "polemidia kato",
+  "label": "Kato Polemidia, Limassol",
+  "labelGR": "Κάτω Πολεμίδια, Λεμεσός",
+  "type": "area",
+  "parent": "polemidia"
+ },
+ {
+  "city": "limassol",
+  "area": "polemidia pano",
+  "label": "Pano Polemidia, Limassol",
+  "labelGR": "Πάνω Πολεμίδια, Λεμεσός",
+  "type": "area",
+  "parent": "polemidia"
+ },
+ {
+  "city": "limassol",
+  "area": "polemidia",
+  "label": "Polemidia, Limassol",
+  "labelGR": "Πολεμίδια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "potamiou",
+  "label": "Potamiou, Limassol",
+  "labelGR": "Ποταμιού, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "potamitissa",
+  "label": "Potamitissa, Limassol",
+  "labelGR": "Ποταμίτισσα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "potamos germasogeias",
+  "label": "Potamos Germasogeias, Limassol",
+  "labelGR": "Ποταμός της Γερμασόγειας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "prastio avdimou",
+  "label": "Prastio Avdimou, Limassol",
+  "labelGR": "Πραστειό Αυδήμου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "prastio kellakiou",
+  "label": "Prastio Kellakiou, Limassol",
+  "labelGR": "Πραστειό Κελλακίου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "prodromos",
+  "label": "Prodromos, Limassol",
+  "labelGR": "Πρόδρομος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pyrgos tourist area",
+  "label": "Pyrgos Tourist Area, Limassol",
+  "labelGR": "Πύργος Τουριστική Περιοχή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "pyrgos",
+  "label": "Pyrgos, Limassol",
+  "labelGR": "Πύργος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "saittas",
+  "label": "Saittas, Limassol",
+  "labelGR": "Σαΐττας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "sanida",
+  "label": "Sanida, Limassol",
+  "labelGR": "Σανίδα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "sfalagiotissa",
+  "label": "Sfalagiotissa, Limassol",
+  "labelGR": "Σφαλαγγιώτισσα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "silikou",
+  "label": "Silikou, Limassol",
+  "labelGR": "Συλίκου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "sotira",
+  "label": "Sotira, Limassol",
+  "labelGR": "Σωτήρα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "souni zanakia",
+  "label": "Souni-Zanakia, Limassol",
+  "labelGR": "Σούνι-Ζανακιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "souni",
+  "label": "Souni, Limassol",
+  "labelGR": "Σούνι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "spitali",
+  "label": "Spitali, Limassol",
+  "labelGR": "Σπιτάλι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "sykopetra",
+  "label": "Sykopetra, Limassol",
+  "labelGR": "Συκόπετρα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "timiou prodromou mesa geitonias",
+  "label": "Timiou Prodromou Mesa Geitonias, Limassol",
+  "labelGR": "Τίμιος Πρόδρομος Μέσα Γειτονιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "trachoni lemesou",
+  "label": "Trachoni Lemesou, Limassol",
+  "labelGR": "Τραχώνι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "treis elies",
+  "label": "Treis Elies, Limassol",
+  "labelGR": "Τρεις Ελιές, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "trimiklini",
+  "label": "Trimiklini, Limassol",
+  "labelGR": "Τριμίκλινη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "troodos",
+  "label": "Troodos, Limassol",
+  "labelGR": "Τρόοδος, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "tserkezoi",
+  "label": "Tserkezoi, Limassol",
+  "labelGR": "Τσερκέζοι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "tsiflikoudia",
+  "label": "Tsiflikoudia, Limassol",
+  "labelGR": "Τσιφλικούδια, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "tsirion",
+  "label": "Tsirion, Limassol",
+  "labelGR": "Τσίρειο Στάδιο, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "tzami tzentit",
+  "label": "Tzami Tzentit, Limassol",
+  "labelGR": "Τζαμί Τζεντίτ, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "vasa kellakiou",
+  "label": "Vasa Kellakiou, Limassol",
+  "labelGR": "Βάσα Κελλακίου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "vasa koilaniou",
+  "label": "Vasa Koilaniou, Limassol",
+  "labelGR": "Βάσα Κοιλανίου, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "vikla",
+  "label": "Vikla, Limassol",
+  "labelGR": "Βίκλα, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "vouni",
+  "label": "Vouni, Limassol",
+  "labelGR": "Βουνί, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "ypsonas",
+  "label": "Ypsonas, Limassol",
+  "labelGR": "Ύψωνας, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "ypsoupoli",
+  "label": "Ypsoupoli, Limassol",
+  "labelGR": "Υψούπολη, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "zakaki",
+  "label": "Zakaki, Limassol",
+  "labelGR": "Ζακάκι, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "zanakia",
+  "label": "Zanakia, Limassol",
+  "labelGR": "Ζανακιά, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "limassol",
+  "area": "zoopigi",
+  "label": "Zoopigi, Limassol",
+  "labelGR": "Ζωοπηγή, Λεμεσός",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "acheleia",
+  "label": "Acheleia, Paphos",
+  "labelGR": "Αχέλεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agia marina chrysochous",
+  "label": "Agia Marina Chrysochous, Paphos",
+  "labelGR": "Αγία Μαρίνα Χρυσοχούς, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agia marina kelokedaron",
+  "label": "Agia Marina Kelokedaron, Paphos",
+  "labelGR": "Αγία Μαρίνα Κελοκεδάρων, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agia marinouda",
+  "label": "Agia Marinouda, Paphos",
+  "labelGR": "Αγία Μαρινούδα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agia varvara",
+  "label": "Agia Varvara, Paphos",
+  "labelGR": "Αγία Βαρβάρα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agios dimitrianos",
+  "label": "Agios Dimitrianos, Paphos",
+  "labelGR": "Άγιος Δημητριανός , Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "statos agios fotios",
+  "label": "Agios Fotios, Statos, Paphos",
+  "labelGR": "Άγιος Φώτιος, Στατός, Πάφος",
+  "type": "area",
+  "parent": "statos"
+ },
+ {
+  "city": "paphos",
+  "area": "agios georgios",
+  "label": "Agios Georgios, Paphos",
+  "labelGR": "Άγιος Γεώργιος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agios isidoros",
+  "label": "Agios Isidoros, Paphos",
+  "labelGR": "Άγιος Ισίδωρος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agios pavlos",
+  "label": "Agios Pavlos, Paphos",
+  "labelGR": "Άγιος Παύλος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "agios theodoros",
+  "label": "Agios Theodoros, Paphos",
+  "labelGR": "Άγιος Θεόδωρος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "akamas",
+  "label": "Akamas, Paphos",
+  "labelGR": "Ακάμας, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "akourdaleia kato",
+  "label": "Kato Akourdaleia, Paphos",
+  "labelGR": "Κάτω Ακουρδάλεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "akourdaleia pano",
+  "label": "Pano Akourdaleia, Paphos",
+  "labelGR": "Πάνω Ακουρδάλεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "akoursos",
+  "label": "Akoursos, Paphos",
+  "labelGR": "Ακουρσός, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "amargeti",
+  "label": "Amargeti, Paphos",
+  "labelGR": "Αμαργέτη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "anarita",
+  "label": "Anarita, Paphos",
+  "labelGR": "Αναρίτα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "anavargos",
+  "label": "Anavargos, Paphos",
+  "labelGR": "Αναβαργός, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "androlikou",
+  "label": "Androlikou, Paphos",
+  "labelGR": "Ανδρολύκου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "aphrodite hills kouklia",
+  "label": "Aphrodite hills Kouklia, Paphos",
+  "labelGR": "Αφροδίτη Χίλς Κούκλια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "archimandrita kato",
+  "label": "Kato Archimandrita, Paphos",
+  "labelGR": "Κάτω Αρχιμανδρίτα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "archimandrita pano",
+  "label": "Pano Archimandrita, Paphos",
+  "labelGR": "Πάνω Αρχιμανδρίτα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "argaka",
+  "label": "Argaka, Paphos",
+  "labelGR": "Αργάκα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "arminou",
+  "label": "Arminou, Paphos",
+  "labelGR": "Αρμίνου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "armou",
+  "label": "Armou, Paphos",
+  "labelGR": "Άρμου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "arodes kato",
+  "label": "Kato Arodes, Paphos",
+  "labelGR": "Κάτω Αρόδες, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "arodes pano",
+  "label": "Pano Arodes, Paphos",
+  "labelGR": "Πάνω Αρόδες, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "axylou",
+  "label": "Axylou, Paphos",
+  "labelGR": "Αξύλου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "chlorakas",
+  "label": "Chlorakas, Paphos",
+  "labelGR": "Χλώρακα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "choletria",
+  "label": "Choletria, Paphos",
+  "labelGR": "Χολέτρια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "choli",
+  "label": "Choli, Paphos",
+  "labelGR": "Χολή, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "choulou",
+  "label": "Choulou, Paphos",
+  "labelGR": "Χούλου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "chrysochou",
+  "label": "Chrysochou, Paphos",
+  "labelGR": "Χρυσοχού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "city center",
+  "label": "City Center, Paphos",
+  "labelGR": "Κέντρο Πόλης, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "drouseia",
+  "label": "Drouseia, Paphos",
+  "labelGR": "Δρούσεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "drymou",
+  "label": "Drymou, Paphos",
+  "labelGR": "Δρύμου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "empa",
+  "label": "Empa, Paphos",
+  "labelGR": "Έμπα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "episkopi",
+  "label": "Episkopi, Paphos",
+  "labelGR": "Επισκοπή, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "filousa chrysochous",
+  "label": "Filousa Chrysochous, Paphos",
+  "labelGR": "Φιλούσα Χρυσοχούς, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "filousa kelokedaron",
+  "label": "Filousa Kelokedaron, Paphos",
+  "labelGR": "Φιλούσα Κελοκεδάρων, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "fyti",
+  "label": "Fyti, Paphos",
+  "labelGR": "Φύτη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "galataria",
+  "label": "Galataria, Paphos",
+  "labelGR": "Γαλαταριά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "geroskipou",
+  "label": "Geroskipou, Paphos",
+  "labelGR": "Γεροσκήπου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "gialia kato",
+  "label": "Kato Gialia, Paphos",
+  "labelGR": "Κάτω Γιαλιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "giolou",
+  "label": "Giolou, Paphos",
+  "labelGR": "Γιόλου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "goudi",
+  "label": "Goudi, Paphos",
+  "labelGR": "Γουδί, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "ineia",
+  "label": "Ineia, Paphos",
+  "labelGR": "Ίνεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kallepeia",
+  "label": "Kallepeia, Paphos",
+  "labelGR": "Καλλέπεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kamares",
+  "label": "Kamares, Paphos",
+  "labelGR": "Καμάρες, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kannaviou",
+  "label": "Kannaviou, Paphos",
+  "labelGR": "Κανναβιού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kathikas",
+  "label": "Kathikas, Paphos",
+  "labelGR": "Κάθικας, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kato paphos",
+  "label": "Kato Paphos, Paphos",
+  "labelGR": "Κάτω Πάφος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kedares",
+  "label": "Kedares, Paphos",
+  "labelGR": "Κεδάρες, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kelokedara",
+  "label": "Kelokedara, Paphos",
+  "labelGR": "Κελοκέδαρα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kissonerga",
+  "label": "Kissonerga, Paphos",
+  "labelGR": "Κισσόνεργα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "koili",
+  "label": "Koili, Paphos",
+  "labelGR": "Κοίλη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "koilineia",
+  "label": "Koilineia, Paphos",
+  "labelGR": "Κοιλίνεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "koloni",
+  "label": "Koloni, Paphos",
+  "labelGR": "Κολώνη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "konia",
+  "label": "Konia, Paphos",
+  "labelGR": "Κονιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kouklia",
+  "label": "Kouklia, Paphos",
+  "labelGR": "Κούκλια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kourdaka",
+  "label": "Kourdaka, Paphos",
+  "labelGR": "Κούρδακα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kritou marottou",
+  "label": "Kritou Marottou, Paphos",
+  "labelGR": "Κρήτου Μαρόττου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kritou tera",
+  "label": "Kritou Tera, Paphos",
+  "labelGR": "Κρήτου Τέρρα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "kynousa",
+  "label": "Kynousa, Paphos",
+  "labelGR": "Κυνούσα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "lasa",
+  "label": "Lasa, Paphos",
+  "labelGR": "Λάσα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "latsi",
+  "label": "Latsi, Paphos",
+  "labelGR": "Λατσί, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "lemona",
+  "label": "Lemona, Paphos",
+  "labelGR": "Λεμώνα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "lempa",
+  "label": "Lempa, Paphos",
+  "labelGR": "Λέμπα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "letymvou",
+  "label": "Letymvou, Paphos",
+  "labelGR": "Λετύμπου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "loukrounou",
+  "label": "Loukrounou, Paphos",
+  "labelGR": "Λουκρούνου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "lysos",
+  "label": "Lysos, Paphos",
+  "labelGR": "Λυσός, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "makounta",
+  "label": "Makounta, Paphos",
+  "labelGR": "Μακούντα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mamonia",
+  "label": "Mamonia, Paphos",
+  "labelGR": "Μαμώνια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mandria",
+  "label": "Mandria, Paphos",
+  "labelGR": "Μανδριά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "marathounta",
+  "label": "Marathounta, Paphos",
+  "labelGR": "Μαραθούντα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "meladeia",
+  "label": "Meladeia, Paphos",
+  "labelGR": "Μελάδεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mesa chorio",
+  "label": "Mesa Chorio, Paphos",
+  "labelGR": "Μέσα Χωριό , Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mesana",
+  "label": "Mesana, Paphos",
+  "labelGR": "Μέσανα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mesogi",
+  "label": "Mesogi, Paphos",
+  "labelGR": "Μεσόγη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "milia",
+  "label": "Milia, Paphos",
+  "labelGR": "Μηλιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "miliou",
+  "label": "Miliou, Paphos",
+  "labelGR": "Μηλιού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "mousere",
+  "label": "Mousere, Paphos",
+  "labelGR": "Μούσερε, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "moutallos",
+  "label": "Moutallos, Paphos",
+  "labelGR": "Μούτταλλος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "nata",
+  "label": "Nata, Paphos",
+  "labelGR": "Νατά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "nea dimmata",
+  "label": "Nea Dimmata, Paphos",
+  "labelGR": "Νέα Δήμματα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "neo chorio",
+  "label": "Neo Chorio, Paphos",
+  "labelGR": "Νέο Χωριό, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "nikokleia",
+  "label": "Nikokleia, Paphos",
+  "labelGR": "Νικόκλεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "panagia kato",
+  "label": "Kato Panagia, Paphos",
+  "labelGR": "Κάτω Παναγιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pano paphos",
+  "label": "Pano Paphos, Paphos",
+  "labelGR": "Πάνω Πάφος, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pegeia",
+  "label": "Pegeia, Paphos",
+  "labelGR": "Πέγεια, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pelathousa",
+  "label": "Pelathousa, Paphos",
+  "labelGR": "Πελαθούσα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pentalia",
+  "label": "Pentalia, Paphos",
+  "labelGR": "Πενταλιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "peristerona",
+  "label": "Peristerona, Paphos",
+  "labelGR": "Περιστερώνα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pitargou",
+  "label": "Pitargou, Paphos",
+  "labelGR": "Πιταρκού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "polemi",
+  "label": "Polemi, Paphos",
+  "labelGR": "Πολέμι, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "polis chrysochous",
+  "label": "Polis Chrysochous, Paphos",
+  "labelGR": "Πόλη Χρυσοχούς, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "pomos",
+  "label": "Pomos, Paphos",
+  "labelGR": "Πωμός, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "praitori",
+  "label": "Praitori, Paphos",
+  "labelGR": "Πραιτώρι, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "prastio",
+  "label": "Prastio, Paphos",
+  "labelGR": "Πραστιό, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "prodromi",
+  "label": "Prodromi, Paphos",
+  "labelGR": "Προδρόμι, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "psathi",
+  "label": "Psathi, Paphos",
+  "labelGR": "Ψάθι, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "salamiou",
+  "label": "Salamiou, Paphos",
+  "labelGR": "Σαλαμιού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "simou",
+  "label": "Simou, Paphos",
+  "labelGR": "Σίμου, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "skoulli",
+  "label": "Skoulli, Paphos",
+  "labelGR": "Σκούλλη, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "souskiou",
+  "label": "Souskiou, Paphos",
+  "labelGR": "Σουσκιού, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "statos",
+  "label": "Statos, Paphos",
+  "labelGR": "Στατός, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "steni",
+  "label": "Steni, Paphos",
+  "labelGR": "Στενή, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "stroumpi kato",
+  "label": "Kato Stroumpi, Paphos",
+  "labelGR": "Κάτω Στρουμπί, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "stroumpi pano",
+  "label": "Pano Stroumpi, Paphos",
+  "labelGR": "Πάνω Στρουμπί, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "stroumpi",
+  "label": "Stroumpi, Paphos",
+  "labelGR": "Στρουμπί, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "tala",
+  "label": "Tala, Paphos",
+  "labelGR": "Τάλα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "tera",
+  "label": "Tera, Paphos",
+  "labelGR": "Τέρρα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "theletra",
+  "label": "Theletra, Paphos",
+  "labelGR": "Θελέτρα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "thrinia",
+  "label": "Thrinia, Paphos",
+  "labelGR": "Θρινιά, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "timi",
+  "label": "Timi, Paphos",
+  "labelGR": "Τιμή, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "tombs of the kings",
+  "label": "Tombs Of the Kings, Paphos",
+  "labelGR": "Τάφοι των Βασιλέων, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "trachypedoula",
+  "label": "Trachypedoula, Paphos",
+  "labelGR": "Τραχυπέδουλα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "tremithousa",
+  "label": "Tremithousa, Paphos",
+  "labelGR": "Τρεμιθούσα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "tsada",
+  "label": "Tsada, Paphos",
+  "labelGR": "Τσάδα, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "universal",
+  "label": "Universal, Paphos",
+  "labelGR": "Universal, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "paphos",
+  "area": "vasiliko",
+  "label": "Vasiliko, Paphos",
+  "labelGR": "Βασιλικό, Πάφος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "acheritou",
+  "label": "Acheritou, Famagusta",
+  "labelGR": "Αχερίτου, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "achna",
+  "label": "Achna, Famagusta",
+  "labelGR": "Άχνα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "agia napa marina",
+  "label": "Agia Napa Marina, Famagusta",
+  "labelGR": "Μαρίνα Αγίας Νάπας, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "agia napa",
+  "label": "Agia Napa, Famagusta",
+  "labelGR": "Αγία Νάπα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "agia thekla",
+  "label": "Agia Thekla, Famagusta",
+  "labelGR": "Αγία Θέκλα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "agia triada",
+  "label": "Agia Triada, Famagusta",
+  "labelGR": "Αγία Τριάδα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "avgorou",
+  "label": "Avgorou, Famagusta",
+  "labelGR": "Αυγόρου, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "cape greko",
+  "label": "Cape Greko, Famagusta",
+  "labelGR": "Κάβο Γκρέκο, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "deryneia",
+  "label": "Deryneia, Famagusta",
+  "labelGR": "Δερύνεια, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "frenaros",
+  "label": "Frenaros, Famagusta",
+  "labelGR": "Φρέναρος, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "kapparis",
+  "label": "Kapparis, Famagusta",
+  "labelGR": "Κάππαρη, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "kokkinogremos",
+  "label": "Kokkinogremos, Famagusta",
+  "labelGR": "Κοκκινόγρεμος, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "konnos",
+  "label": "Konnos, Famagusta",
+  "labelGR": "Κόννος, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "liopetri",
+  "label": "Liopetri, Famagusta",
+  "labelGR": "Λιοπέτρι, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "paralimni",
+  "label": "Paralimni, Famagusta",
+  "labelGR": "Παραλίμνι, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "pernera",
+  "label": "Pernera, Famagusta",
+  "labelGR": "Περνέρα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "profitis elias",
+  "label": "Profitis Elias, Famagusta",
+  "labelGR": "Προφήτης Ηλίας, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "protaras",
+  "label": "Protaras, Famagusta",
+  "labelGR": "Πρωταράς, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "sotira",
+  "label": "Sotira, Famagusta",
+  "labelGR": "Σωτήρα, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "famagusta",
+  "area": "vrysoulles",
+  "label": "Vrysoulles, Famagusta",
+  "labelGR": "Βρυσούλλες, Αμμόχωστος",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agia anna",
+  "label": "Agia Anna, Larnaca",
+  "labelGR": "Αγία Άννα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agioi anargyroi i",
+  "label": "Agioi Anargyroi I, Larnaca",
+  "labelGR": "Άγιοι Ανάργυροι Ι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agioi anargyroi ii",
+  "label": "Agioi Anargyroi II, Larnaca",
+  "labelGR": "Άγιοι Ανάργυροι ΙΙ, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agioi vavatsinias",
+  "label": "Agioi Vavatsinias, Larnaca",
+  "labelGR": "Άγιοι Βαβατσινιάς, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "aradippou agios fanourios",
+  "label": "Agios Fanourios, Aradippou, Larnaca",
+  "labelGR": "Άγιος Φανούριος, Αραδίππου, Λάρνακα",
+  "type": "area",
+  "parent": "aradippou"
+ },
+ {
+  "city": "larnaca",
+  "area": "agios georgios",
+  "label": "Agios Georgios, Larnaca",
+  "labelGR": "Άγιος Γεώργιος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agios nikolaos",
+  "label": "Agios Nikolaos, Larnaca",
+  "labelGR": "Άγιος Νικόλαος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "agios theodoros",
+  "label": "Agios Theodoros, Larnaca",
+  "labelGR": "Άγιος Θεόδωρος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "alaminos",
+  "label": "Alaminos, Larnaca",
+  "labelGR": "Αλαμινός, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "alethriko",
+  "label": "Alethriko, Larnaca",
+  "labelGR": "Αλεθρικό, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "anafotida",
+  "label": "Anafotida, Larnaca",
+  "labelGR": "Αναφωτίδα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "anglikos stratos dekeleias",
+  "label": "Anglikos Stratos Dekeleias, Larnaca",
+  "labelGR": "Αγγλικός Στρατός Δεκέλειας, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "anglisides",
+  "label": "Anglisides, Larnaca",
+  "labelGR": "Αγγλισίδες, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "aradippou apostolos loukas",
+  "label": "Apostolos Loukas, Aradippou, Larnaca",
+  "labelGR": "Απόστολος Λουκάς, Αραδίππου, Λάρνακα",
+  "type": "area",
+  "parent": "aradippou"
+ },
+ {
+  "city": "larnaca",
+  "area": "aradippou",
+  "label": "Aradippou, Larnaca",
+  "labelGR": "Αραδίππου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "arch makarios iii",
+  "label": "Arch Makarios III, Larnaca",
+  "labelGR": "Αρχιεπισκόπου Μακαρίου Γ΄, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "athienou",
+  "label": "Athienou, Larnaca",
+  "labelGR": "Αθηένου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "avdellero",
+  "label": "Avdellero, Larnaca",
+  "labelGR": "Αβδελλερό, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "choirokoitia",
+  "label": "Choirokoitia, Larnaca",
+  "labelGR": "Χοιροκοιτία, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "chrysopolitissa",
+  "label": "Chrysopolitissa, Larnaca",
+  "labelGR": "Παναγία Χρυσοπολίτισσα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "chrysospiliotissa",
+  "label": "Chrysospiliotissa, Larnaca",
+  "labelGR": "Χρυσοσπηλιώτισσα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "city center",
+  "label": "City Center, Larnaca",
+  "labelGR": "Κέντρο Πόλης, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "dekeleia",
+  "label": "Dekeleia, Larnaca",
+  "labelGR": "Δεκέλεια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "dromolaxia",
+  "label": "Dromolaxia, Larnaca",
+  "labelGR": "Δρομολαξιά, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "drosia",
+  "label": "Drosia, Larnaca",
+  "labelGR": "Δρόσια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "drys kato",
+  "label": "Kato Drys, Larnaca",
+  "labelGR": "Κάτω Δρυς, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "faneromeni",
+  "label": "Faneromeni, Larnaca",
+  "labelGR": "Φανερωμένη, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "finikoudes",
+  "label": "Finikoudes, Larnaca",
+  "labelGR": "Φοινικούδες, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "harbor",
+  "label": "Harbor, Larnaca",
+  "labelGR": "Λιμάνι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kalavasos",
+  "label": "Kalavasos, Larnaca",
+  "labelGR": "Καλαβασός, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kalo chorio",
+  "label": "Kalo Chorio, Larnaca",
+  "labelGR": "Καλό Χωριό, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kamares",
+  "label": "Kamares, Larnaca",
+  "labelGR": "Καμάρες, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kellia",
+  "label": "Kellia, Larnaca",
+  "labelGR": "Κελλιά, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kiti",
+  "label": "Kiti, Larnaca",
+  "labelGR": "Κίτι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kivisili",
+  "label": "Kivisili, Larnaca",
+  "labelGR": "Κιβισίλι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kofinou",
+  "label": "Kofinou, Larnaca",
+  "labelGR": "Κοφίνου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kokkines",
+  "label": "Kokkines, Larnaca",
+  "labelGR": "Κόκκινες, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kornos",
+  "label": "Kornos, Larnaca",
+  "labelGR": "Κόρνος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "kosi",
+  "label": "Kosi, Larnaca",
+  "labelGR": "Κόση, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "krasa",
+  "label": "Krasa, Aradippou, Larnaca",
+  "labelGR": "Κρασά, Αραδίππου, Λάρνακα",
+  "type": "area",
+  "parent": "aradippou"
+ },
+ {
+  "city": "larnaca",
+  "area": "lageia",
+  "label": "Lageia, Larnaca",
+  "labelGR": "Λάγεια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "larnaca marina",
+  "label": "Larnaca Marina, Larnaca",
+  "labelGR": "Μαρίνα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "lefkara kato",
+  "label": "Kato Lefkara, Larnaca",
+  "labelGR": "Κάτω Λεύκαρα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "lefkara pano",
+  "label": "Pano Lefkara, Larnaca",
+  "labelGR": "Πάνω Λεύκαρα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "lefkara",
+  "label": "Lefkara, Larnaca",
+  "labelGR": "Λεύκαρα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "livadia",
+  "label": "Livadia, Larnaca",
+  "labelGR": "Λιβάδια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "makenzy",
+  "label": "Makenzy, Larnaca",
+  "labelGR": "Μακένζυ, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "mari",
+  "label": "Mari, Larnaca",
+  "labelGR": "Μάρι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "maroni",
+  "label": "Maroni, Larnaca",
+  "labelGR": "Μαρώνι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "mazotos",
+  "label": "Mazotos, Larnaca",
+  "labelGR": "Μαζωτός, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "melini",
+  "label": "Melini, Larnaca",
+  "labelGR": "Μελίνη, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "meneou",
+  "label": "Meneou, Larnaca",
+  "labelGR": "Μενεού, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "mosfiloti",
+  "label": "Mosfiloti, Larnaca",
+  "labelGR": "Μοσφιλωτή, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "odou",
+  "label": "Odou, Larnaca",
+  "labelGR": "Οδού, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "ora",
+  "label": "Ora, Larnaca",
+  "labelGR": "Ορά, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "ormideia",
+  "label": "Ormideia, Larnaca",
+  "labelGR": "Ορμήδεια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "oroklini",
+  "label": "Oroklini, Larnaca",
+  "labelGR": "Ορόκλινη, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "perivolia",
+  "label": "Perivolia, Larnaca",
+  "labelGR": "Περβόλια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "petrofani",
+  "label": "Petrofani, Larnaca",
+  "labelGR": "Πετροφάνι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "psematismenos",
+  "label": "Psematismenos, Larnaca",
+  "labelGR": "Ψεματισμένος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "psevdas",
+  "label": "Psevdas, Larnaca",
+  "labelGR": "Ψευδάς, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "pyla",
+  "label": "Pyla, Larnaca",
+  "labelGR": "Πύλα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "pyrga",
+  "label": "Pyrga, Larnaca",
+  "labelGR": "Πυργά, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "skala",
+  "label": "Skala, Larnaca",
+  "labelGR": "Σκάλα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "skarinou",
+  "label": "Skarinou, Larnaca",
+  "labelGR": "Σκαρίνου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "softades",
+  "label": "Softades, Larnaca",
+  "labelGR": "Σοφτάδες, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "sotiros",
+  "label": "Sotiros, Larnaca",
+  "labelGR": "Σωτήρος, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "stathmos skarinou",
+  "label": "Stathmos Skarinou, Larnaca",
+  "labelGR": "Σταθμός Σκαρίνου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "tersefanou",
+  "label": "Tersefanou, Larnaca",
+  "labelGR": "Τερσεφάνου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "timagia",
+  "label": "Timagia, Larnaca",
+  "labelGR": "Τιμάγια, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "tochni",
+  "label": "Tochni, Larnaca",
+  "labelGR": "Τόχνη, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "troulloi",
+  "label": "Troulloi, Larnaca",
+  "labelGR": "Τρούλλοι, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "tsakilero",
+  "label": "Tsakilero, Larnaca",
+  "labelGR": "Τσακιλερό, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "vavatsinia",
+  "label": "Vavatsinia, Larnaca",
+  "labelGR": "Βαβατσινιά, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "vavla",
+  "label": "Vavla, Larnaca",
+  "labelGR": "Βάβλα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "vergina",
+  "label": "Vergina, Larnaca",
+  "labelGR": "Βεργίνα, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "xylofagou",
+  "label": "Xylofagou, Larnaca",
+  "labelGR": "Ξυλοφάγου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "xylotymvou",
+  "label": "Xylotymvou, Larnaca",
+  "labelGR": "Ξυλοτύμπου, Λάρνακα",
+  "type": "area"
+ },
+ {
+  "city": "larnaca",
+  "area": "zygi",
+  "label": "Zygi, Larnaca",
+  "labelGR": "Ζύγι, Λάρνακα",
+  "type": "area"
+ }
+]

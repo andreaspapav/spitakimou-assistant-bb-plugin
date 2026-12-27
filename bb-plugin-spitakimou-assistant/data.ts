@@ -94,3 +94,6 @@ export async function loadDashboard(root: string) {
     previousStartDate:google?.periods?.previous?.startDate??null,previousEndDate:google?.periods?.previous?.endDate??null,
     metrics,reports,health,audit,alerts,connections,warnings,social:social??null};
 }
+export async function loadRankings(root: string) {
+  return await readJson(root, 'reports/seo-ranking-latest.json');
+}
