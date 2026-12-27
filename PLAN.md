@@ -149,3 +149,7 @@ Default weekly plan is now **seven daily listing posts (18:00 Europe/Nicosia) pl
 
 Pending: a read-only database credential supplied by the owner would allow true listing dates, status, photo counts, views and per-agency queries without scraping. Not implemented; no credential has been supplied. Performance analysis steps (normalised scores, learnings, experiment quota) wait for about 30 managed posts.
 
+
+## Monthly property price report · 21 December 2026
+
+First edition prepared, not published. Procedure, rules and owner decisions: `bb-plugin-spitakimou-assistant/MARKET-REPORT.md`. The owner exported 20,053 live listings and 27,190 sold/let records (December 2026); `business-ops/market_report.py` analysed 18,396 after removing 1,657. Bilingual article `property-prices/cyprus-property-asking-prices-rents-december-2026`, insert SQL, previews and press drafts are in ignored `business-ops/market-data/`. The insert SQL and both export queries were run against a throwaway local PostgreSQL with synthetic rows; a rerun of the insert fails cleanly. Two `news` carousel drafts (EN `d2028d53-a6e2-4806-a509-d3eb578c755b`, EL `9677fa45-c813-4da5-aa8a-49767c180c91`) are rendered, `needs-review`, unapproved and unscheduled. Pending: owner review, running the insert, website category label/intro and indexing follow-ups, journalist contacts at Phileleftheros, in-cyprus, Kathimerini and Stockwatch, and confirming what the feed sync's `sold` flag means.
